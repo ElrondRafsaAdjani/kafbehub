@@ -29,7 +29,7 @@
       <label for="email">Email admin utama</label>
       <input type="email" id="email" name="email" required autocomplete="username" placeholder="nama@contoh.com" />
 
-      <label for="sandi">Kata sandi</label>
+      <label for="sandi">Password</label>
       <input type="password" id="sandi" name="sandi" required autocomplete="current-password" />
 
       <button type="submit" class="btn btn-primary op-penuh" id="tombolMasuk">Masuk</button>
@@ -88,7 +88,7 @@
     </div>
 
     <nav class="op-tab" role="tablist">
-      <button class="op-tab-btn active" data-tab="dasbor" role="tab">Dasbor</button>
+      <button class="op-tab-btn active" data-tab="dasbor" role="tab">Dashboard</button>
       <button class="op-tab-btn" data-tab="tampilan" role="tab">Tampilan Situs</button>
       <button class="op-tab-btn" data-tab="status" role="tab">Status Situs</button>
       <button class="op-tab-btn" data-tab="catatan" role="tab">Catatan Versi</button>
@@ -98,11 +98,11 @@
     <section class="op-panel" id="panel-dasbor">
       <div class="op-panel-kepala">
         <div>
-          <h2>Dasbor Kunjungan</h2>
+          <h2>Dashboard Kunjungan</h2>
           <p>Catatan kunjungan halaman publik. Halaman pengurus tidak ikut dihitung.</p>
         </div>
         <div class="op-tombol-baris">
-          <button type="button" class="btn btn-ghost op-kecil" id="dasborMuatUlang">Muat ulang</button>
+          <button type="button" class="btn btn-ghost op-kecil" id="dasborMuatUlang">Refresh</button>
         </div>
       </div>
 
@@ -146,17 +146,17 @@
         </div>
         <div class="op-tombol-baris">
           <button type="button" class="btn btn-ghost op-kecil" id="tombolUrutanBawaan">Kembalikan urutan</button>
-          <button type="button" class="btn btn-ghost op-kecil" id="tombolMuatUlang">Muat ulang dari situs</button>
+          <button type="button" class="btn btn-ghost op-kecil" id="tombolMuatUlang">Refresh dari situs</button>
           <button type="button" class="btn btn-primary op-kecil" id="tombolSimpanTampilan">Simpan perubahan</button>
         </div>
       </div>
 
       <p class="op-catatan">
         Tekan <strong>Ubah</strong> pada sebuah kartu untuk menyunting judul,
-        keterangan, dan statusnya. Seret kartu lewat pegangan
+        keterangan, dan statusnya. Drag kartu lewat pegangan
         <span class="ak-genggam-contoh">&#10495;</span> untuk menukar urutannya.
         Yang bisa dipindah hanya urutan, bukan posisi atau ukuran, supaya tata
-        letaknya tetap rapi dari layar ponsel sampai layar lebar.
+        letaknya tetap rapi dari layar smartphone sampai layar lebar.
       </p>
 
       <h3 class="ak-judul-kecil">Elemen Bersama</h3>
@@ -170,7 +170,7 @@
           <input type="checkbox" id="elemenHeader" />
           <span>
             <strong>Kepala navigasi</strong>
-            Bilah menu di bagian atas halaman, berisi lambang dan tautan antar bagian situs.
+            Navigation bar di bagian atas halaman, berisi lambang dan link antar bagian situs.
           </span>
         </label>
         <label class="ak-saklar">
@@ -213,7 +213,7 @@
         <div>
           <h2>Status Situs</h2>
           <p>
-            Saat berstatus pemeliharaan, seluruh halaman publik diganti layar
+            Saat berstatus maintenance, seluruh halaman publik diganti layar
             pemberitahuan. Halaman ini dan halaman operasional tetap bisa dibuka.
           </p>
         </div>
@@ -231,7 +231,7 @@
           <label class="ak-pilih">
             <input type="radio" name="statusSitus" value="maintenance" />
             <span>
-              <strong>Pemeliharaan</strong>
+              <strong>Maintenance</strong>
               Pengunjung melihat layar pemberitahuan. Naskah dan status fitur bisa diubah.
             </span>
           </label>
@@ -245,18 +245,18 @@
 
       <hr class="op-garis" />
 
-      <h3>Naskah layar pemeliharaan</h3>
+      <h3>Naskah layar maintenance</h3>
       <p class="op-catatan">
         Yang dibaca pengunjung selama situs ditutup. Kosongkan untuk menggunakan
         kalimat bawaan. Seperti naskah lain, ini hanya bisa disimpan saat situs
-        berstatus pemeliharaan.
+        berstatus maintenance.
       </p>
 
       <form class="op-form" id="formPesanTutup">
         <div class="op-baris">
           <div class="op-field op-lebar">
             <label for="mtJudul">Judul (Indonesia)</label>
-            <input type="text" id="mtJudul" maxlength="120" placeholder="Situs sedang dalam pemeliharaan" />
+            <input type="text" id="mtJudul" maxlength="120" placeholder="Situs sedang dalam maintenance" />
           </div>
           <div class="op-field op-lebar">
             <label for="mtJudulEn">Judul (Inggris)</label>
@@ -274,7 +274,7 @@
           </div>
         </div>
         <div class="op-aksi">
-          <button type="submit" class="btn btn-primary op-kecil">Simpan naskah pemeliharaan</button>
+          <button type="submit" class="btn btn-primary op-kecil">Simpan naskah maintenance</button>
         </div>
         <p class="op-pesan" id="pesanTutup" role="alert"></p>
       </form>

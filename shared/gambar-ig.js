@@ -684,7 +684,7 @@ async function unduh(i){
 
 async function salin(i){
   if(!navigator.clipboard || typeof ClipboardItem === 'undefined'){
-    pesanIg('Peramban ini belum bisa menyalin gambar. Gunakan tombol Unduh.', 'salah');
+    pesanIg('Browser ini belum bisa menyalin gambar. Gunakan tombol Download.', 'salah');
     return;
   }
   try{
@@ -696,7 +696,7 @@ async function salin(i){
     pesanIg(`Gambar ${kini.kanvas.length > 1 ? (i + 1) + ' ' : ''}tersalin. Tempelkan di tempat tujuan.`, 'benar');
   }catch(err){
     console.error(err);
-    pesanIg('Gagal menyalin gambar: ' + err.message + '. Gunakan tombol Unduh.', 'salah');
+    pesanIg('Gagal menyalin gambar: ' + err.message + '. Gunakan tombol Download.', 'salah');
   }
 }
 
@@ -727,7 +727,7 @@ function tombolAksi(i, banyak, bagi){
   aksi.className = 'op-tombol-baris op-ig-aksi';
   aksi.innerHTML = `
     ${banyak ? `<span class="op-samar">${i + 1}/${kini.kanvas.length}</span>` : ''}
-    <button type="button" class="op-mini" data-ig="unduh">Unduh</button>
+    <button type="button" class="op-mini" data-ig="unduh">Download</button>
     <button type="button" class="op-mini" data-ig="salin">Salin</button>
     ${bagi ? '<button type="button" class="op-mini" data-ig="bagikan">Bagikan</button>' : ''}`;
   aksi.querySelector('[data-ig="unduh"]').addEventListener('click', () => unduh(i));
@@ -769,7 +769,7 @@ async function gambarUlang(){
     fig.className = 'op-ig-hasil';
     const img = document.createElement('img');
     img.src = k.toDataURL('image/png');
-    img.alt = `Pratinjau story ${n + 2}`;
+    img.alt = `Preview story ${n + 2}`;
     fig.append(img, tombolAksi(n + 1, banyak, bagi));
     lain.appendChild(fig);
   });

@@ -111,7 +111,7 @@ $('formMasuk').addEventListener('submit', async (e) => {
   tombol.disabled = true;
   tombol.textContent = 'Memeriksa…';
   try{
-    diag('Mengirim email dan kata sandi ke Firebase…');
+    diag('Mengirim email dan password ke Firebase…');
     await signInWithEmailAndPassword(auth, $('email').value.trim(), $('sandi').value);
     diag('Kredensial diterima Firebase.');
     $('sandi').value = '';
@@ -547,7 +547,7 @@ async function bukaTopik(mk, topik){
     pesan($('pgPesan'),
       'Halaman materinya tidak bisa dibuka untuk dibaca naskah aslinya.<br>'
       + `Pesan aslinya: <code>${esc(err.message || 'tidak diketahui')}</code><br><br>`
-      + 'Coba muat ulang halaman ini. Jika tetap gagal, kemungkinan halaman '
+      + 'Coba refresh halaman ini. Jika tetap gagal, kemungkinan halaman '
       + 'materinya belum memuat <code>shared/materi.js</code>.',
       'salah');
     return;

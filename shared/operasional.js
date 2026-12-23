@@ -181,17 +181,17 @@ function pesanAuth(kode){
     case 'auth/user-not-found':
     case 'auth/wrong-password':
     case 'auth/invalid-credential':
-      return 'Email atau kata sandi salah.';
+      return 'Email atau password salah.';
     case 'auth/too-many-requests':
       return 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.';
     case 'auth/network-request-failed':
       return 'Gagal menghubungi server. Periksa koneksi internet Anda.';
     case 'auth/configuration-not-found':
-      return 'Metode masuk email dan kata sandi belum diaktifkan di Firebase Console.';
+      return 'Metode masuk email dan password belum diaktifkan di Firebase Console.';
     case 'auth/email-already-in-use':
-      return 'Email ini sudah punya akun. Masuk dengan kata sandinya, atau hubungi pengurus kalau lupa.';
+      return 'Email ini sudah punya akun. Masuk dengan password lama, atau hubungi pengurus kalau lupa.';
     case 'auth/weak-password':
-      return 'Kata sandi terlalu pendek. Pakai paling sedikit 8 karakter.';
+      return 'Password terlalu pendek. Pakai paling sedikit 8 karakter.';
     default:
       return 'Tidak bisa masuk (' + kode + ').';
   }
@@ -204,7 +204,7 @@ $('formMasuk').addEventListener('submit', async (e) => {
   tombol.disabled = true;
   tombol.textContent = 'Memeriksa…';
   try{
-    diag('Mengirim email dan kata sandi ke Firebase…');
+    diag('Mengirim email dan password ke Firebase…');
     await signInWithEmailAndPassword(auth, $('email').value.trim(), $('sandi').value);
     diag('Kredensial diterima Firebase.');
     $('sandi').value = '';
@@ -291,8 +291,8 @@ $('formDaftar').addEventListener('submit', async (e) => {
   if(!/^[0-9]{6,15}$/.test(nrp)) salah.push('NRP harus berupa angka, 6 sampai 15 digit.');
   if(!akunLanjutan){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) salah.push('Format email tidak benar.');
-    if(sandi.length < 8) salah.push('Kata sandi paling sedikit 8 karakter.');
-    if(sandi !== sandi2) salah.push('Kata sandi dan ulangannya tidak sama.');
+    if(sandi.length < 8) salah.push('Password paling sedikit 8 karakter.');
+    if(sandi !== sandi2) salah.push('Password dan ulangannya tidak sama.');
   }
   if(salah.length){ pesan(el, daftarKesalahan('Belum bisa dikirim:', salah), 'salah'); return; }
 
@@ -330,7 +330,7 @@ $('formDaftar').addEventListener('submit', async (e) => {
     tampilkanDaftar(false);
     pesan($('pesanMasuk'),
       `Pengajuan atas nama <strong>${esc(nama)}</strong> sudah terkirim. `
-      + 'Tunggu pengurus yang sudah ada menerimanya, lalu masuk seperti biasa dengan email dan kata sandi tadi.',
+      + 'Tunggu pengurus yang sudah ada menerimanya, lalu masuk seperti biasa dengan email dan password tadi.',
       'benar');
   }catch(err){
     diag('GAGAL mendaftar: ' + (err.code || err.message));
@@ -699,7 +699,7 @@ const KOLOM_LOG = {
 
 const LABEL_TIPE_LOG = {
   libur: 'ditiadakan',
-  daring: 'daring',
+  daring: 'online',
   pindah: 'dipindah',
   menyusul: 'dipindah, jadwal menyusul',
   ruang: 'pindah ruang',
@@ -731,7 +731,7 @@ function uraiPerubahan(p){
     case 'libur':
       return `${kelas} ditiadakan pada ${asal}`;
     case 'daring':
-      return `${kelas} menjadi daring pada ${asal}`;
+      return `${kelas} menjadi online pada ${asal}`;
     case 'ruang':
       return `${kelas} pada ${tanggalPanjang(p.tanggal)}${jamAsli} pindah ruang dari ${ruangAsli} ke ${p.ruangBaru || 'ruang yang belum diisi'}`;
     case 'pindah':
@@ -1377,7 +1377,7 @@ function gambarPerubahan(){
         ket = `Ke ${kapan}, di ${tempat}`
             + (p.catatan ? `<br><span class="op-samar">${esc(p.catatan)}</span>` : '');
       }else if(p.tipe === 'daring'){
-        ket = 'Kelas berlangsung daring'
+        ket = 'Kelas berlangsung online'
             + (p.catatan ? `<br><span class="op-samar">${esc(p.catatan)}</span>` : '');
       }
       if(p.kelompok){
@@ -1499,7 +1499,7 @@ function butirSementara(p){
   let hasil;
   switch(p.tipe){
     case 'libur':  hasil = '**Ditiadakan**'; break;
-    case 'daring': hasil = '**Online (daring)**'; break;
+    case 'daring': hasil = '**Online**'; break;
     case 'ruang':  hasil = `Menjadi: **ruang ${p.ruangBaru || 'menyusul'}**`; break;
     case 'pindah':
       hasil = 'Menjadi: **' + [tanggalRingkas(p.tanggalBaru), jamBaru, p.ruangBaru || ruangAsli]
@@ -1582,7 +1582,7 @@ async function templateSiap(jenis){
   }
   aturTemplate({});
   if(confirm(`Belum ada template story Instagram untuk ${JENIS_TEMPLATE[jenis].nama.toLowerCase()}.\n\n`
-    + 'Buka tab PR untuk mengunggahnya sekarang?')){
+    + 'Buka tab PR untuk upload sekarang?')){
     jenisPR = jenis;
     document.querySelector('.op-tab-btn[data-tab="pr"]').click();
   }
@@ -1624,7 +1624,7 @@ const TEKS_BAWAAN = {
   online: {
     header: 'PERKULIAHAN ONLINE',
     body: 'Diharapkan bagi mahasiswa yang mengambil {kelas}, khusus pada *{tanggal}*, perkuliahan dilaksanakan secara *ONLINE* sebagai berikut:',
-    daftar: '*{nama}*\n{semula}\n**Online (daring)**\n{catatan}',
+    daftar: '*{nama}*\n{semula}\n**Online**\n{catatan}',
   },
 };
 
@@ -2052,15 +2052,15 @@ async function segarkanTabTemplate(ulang = false){
   }
   $('tplStatus').innerHTML = unggahan
     ? `Template periode ini: <strong>${esc(m.namaBerkas || 'template story')}</strong>`
-      + `${m.oleh ? `, diunggah oleh ${esc(m.oleh)}` : ''}${esc(waktu)}.`
+      + `${m.oleh ? `, upload oleh ${esc(m.oleh)}` : ''}${esc(waktu)}.`
     : galatTemplateIg
       ? `<strong>Template tidak bisa dibaca:</strong> ${esc(galatTemplateIg.message)}`
         + (galatTemplateIg.code ? ` (kode: ${esc(galatTemplateIg.code)})` : '')
         + (galatTemplateIg.code === 'permission-denied'
           ? '. Pastikan isi firestore.rules terbaru sudah ditempel dan di-Publish.' : '')
       : cadangan
-        ? '<strong>Belum ada gambar template khusus untuk jenis ini.</strong> Sampai diunggah, story jenis ini (dan pratinjau di bawah) memakai gambar template Perpindahan jadwal sementara, dengan teks dan pengaturan milik jenis ini. Unggah template baru, atau salin dari jenis lain.'
-        : '<strong>Belum ada template.</strong> Story Instagram belum bisa dibuat sampai template diunggah.';
+        ? '<strong>Belum ada gambar template khusus untuk jenis ini.</strong> Sebelum ada template baru, story jenis ini (dan preview di bawah) memakai gambar template Perpindahan jadwal sementara, dengan teks dan pengaturan milik jenis ini. Upload template baru, atau salin dari jenis lain.'
+        : '<strong>Belum ada template.</strong> Story Instagram belum bisa dibuat sebelum ada template.';
   $('tplUnduh').hidden = !unggahan;
   $('tplLabelUnggah').firstChild.textContent = unggahan ? 'Ganti template ' : 'Upload template ';
   isiIsianPengaturan(m);
@@ -2171,24 +2171,24 @@ $('tplBerkas').addEventListener('change', async e => {
   if(!berkas) return;
   // Sebagian sistem tidak mengisi jenis berkas, jadi ekstensinya ikut dilihat.
   if(!/^image\/(png|jpeg|webp)$/.test(berkas.type) && !/\.(png|jpe?g|webp)$/i.test(berkas.name)){
-    pesan(el, 'Berkasnya harus gambar PNG, JPG, atau WEBP.', 'salah');
+    pesan(el, 'File harus berupa gambar PNG, JPG, atau WEBP.', 'salah');
     return;
   }
   if(templateIg?.gambar && !confirm(
     `Ganti template yang sekarang (${templateIg.meta.namaBerkas || 'template lama'}) dengan ${berkas.name}?\n\n`
-    + 'Template lama akan terhapus. Unduh dulu bila masih ingin menyimpannya.')) return;
+    + 'Template lama akan terhapus. Download dulu bila masih ingin menyimpannya.')) return;
 
   // Langkah yang sedang berjalan ikut disebut bila gagal, supaya penyebabnya
   // bisa dilacak tanpa membuka Console peramban.
-  let langkah = 'membaca berkas';
+  let langkah = 'membaca file';
   try{
-    status('Mengunggah template…', 'sibuk');
+    status('Upload template…', 'sibuk');
     // Dibaca sebagai data URL, bukan blob URL: aturan keamanan halaman ini
     // (Content-Security-Policy img-src) hanya mengizinkan 'self' dan data:.
     const img = await muatGambarDari(await new Promise((res, rej) => {
       const r = new FileReader();
       r.onload = () => res(r.result);
-      r.onerror = () => rej(new Error('berkas tidak bisa dibaca'));
+      r.onerror = () => rej(new Error('file tidak bisa dibaca'));
       r.readAsDataURL(berkas);
     }));
 
@@ -2234,22 +2234,22 @@ $('tplBerkas').addEventListener('change', async e => {
     }
 
     await catat('ubah', 'template story', `Template story diganti: ${JENIS_TEMPLATE[jenisUnggah].nama}`, berkas.name);
-    langkah = 'memuat ulang template';
+    langkah = 'refresh template';
     await segarkanTabTemplate(true);
     $('statusSimpan').hidden = true;
 
     const rasio = img.width / img.height;
     pesan(el, Math.abs(rasio - w / h) > 0.02
-      ? `Template tersimpan, tetapi ukurannya ${img.width} × ${img.height}, bukan 9:16, jadi bagian tepinya terpotong. Periksa pratinjaunya.`
-      : 'Template tersimpan. Periksa pratinjaunya, lalu sesuaikan area teks, font, dan warna bila perlu.',
+      ? `Template tersimpan, tetapi ukurannya ${img.width} × ${img.height}, bukan 9:16, jadi bagian tepinya terpotong. Periksa hasilnya di preview.`
+      : 'Template tersimpan. Periksa hasilnya di preview, lalu sesuaikan area teks, font, dan warna bila perlu.',
       Math.abs(rasio - w / h) > 0.02 ? 'hati' : 'benar');
   }catch(err){
     console.error(err);
-    status('Gagal mengunggah template.', 'salah');
+    status('Gagal upload template.', 'salah');
     const izin = err.code === 'permission-denied'
       ? ' Aturan Firestore belum mengizinkan koleksi templateig. Pastikan isi firestore.rules terbaru sudah ditempel dan di-Publish (langkah 1.4 di PANDUAN-PENGURUS.md).'
       : '';
-    pesan(el, `Gagal mengunggah template saat ${esc(langkah)}: ${esc(err.message)}`
+    pesan(el, `Gagal upload template saat ${esc(langkah)}: ${esc(err.message)}`
       + (err.code ? ` <span class="op-samar">(kode: ${esc(err.code)})</span>` : '') + esc(izin), 'salah');
   }
 });
@@ -2628,7 +2628,7 @@ $('msBuat').addEventListener('click', async () => {
     return;
   }
 
-  const namaJenis = tipe === 'daring' ? 'Daring' : 'Ditiadakan';
+  const namaJenis = tipe === 'daring' ? 'Online' : 'Ditiadakan';
   const kelompok = `${namaJenis} ${$('msDari').value} s/d ${$('msSampai').value}`;
   const ringkas = `${akanDibuat.length} entri untuk ${terpilih.length} kelas`
     + (dilewati ? `, ${dilewati} dilewati karena sudah punya perubahan sendiri` : '');
@@ -3844,7 +3844,7 @@ async function terbitkan(){
           tanggal: p.tanggal, tipe: 'daring', kode: j.kode, kp: j.kp, nama,
           jam: rentangJam(j.mulai, j.selesai), ruang: 'Online',
           ruangLama: j.ruang || '',
-          catatan: p.catatan || 'Kelas berlangsung daring',
+          catatan: p.catatan || 'Kelas berlangsung online',
         });
       }
     }
@@ -3917,7 +3917,7 @@ function gambarClassroom(){
     t.innerHTML = `<tbody><tr><td class="op-kosong">${
       data.classroom.length
         ? 'Tidak ada yang cocok dengan pencarian.'
-        : 'Belum ada kode kelas daring. Isi melalui formulir di atas atau unggah berkas Excel.'
+        : 'Belum ada kode Google Classroom. Isi melalui formulir di atas atau upload file Excel.'
     }</td></tr></tbody>`;
     return;
   }
@@ -3947,7 +3947,7 @@ function gambarClassroom(){
   t.querySelectorAll('[data-hapus-gc]').forEach(b => b.addEventListener('click', async () => {
     const c = data.classroom.find(x => x.id === b.dataset.hapusGc);
     if(!c) return;
-    if(!confirm(`Hapus kode kelas daring ${c.kode} KP ${c.kp}?`)) return;
+    if(!confirm(`Hapus kode Google Classroom ${c.kode} KP ${c.kp}?`)) return;
     try{
       status('Menghapus…', 'sibuk');
       await deleteDoc(doc(db, 'classroom', c.id));
@@ -3976,7 +3976,7 @@ $('formClassroom').addEventListener('submit', async (e) => {
   if(!muatan.kp) salah.push('KP belum diisi.');
   const kembar = data.classroom.find(c =>
     c.id !== id && kunciKelas(c.kode, c.kp) === kunciKelas(muatan.kode, muatan.kp));
-  if(kembar) salah.push(`${muatan.kode} KP ${muatan.kp} sudah punya kode kelas daring.`);
+  if(kembar) salah.push(`${muatan.kode} KP ${muatan.kp} sudah punya kode Google Classroom.`);
   if(salah.length){ pesan(el, daftarKesalahan('Belum bisa disimpan:', salah), 'salah'); return; }
 
   try{
@@ -4002,7 +4002,7 @@ $('formClassroom').addEventListener('submit', async (e) => {
 function gambarKoordinator(){
   const t = $('tabelKoordinator');
   if(data.koordinator.length === 0){
-    t.innerHTML = '<tbody><tr><td class="op-kosong">Belum ada koordinator. Isi melalui formulir di atas atau unggah berkas Excel.</td></tr></tbody>';
+    t.innerHTML = '<tbody><tr><td class="op-kosong">Belum ada koordinator. Isi melalui formulir di atas atau upload file Excel.</td></tr></tbody>';
     return;
   }
   const baris = [...data.koordinator].sort((a,b) =>
@@ -4088,7 +4088,7 @@ $('xlUnduh').addEventListener('click', async () => {
   const el = $('pesanUnduh');
   bersihkanPesan(el);
   try{
-    status('Menyusun berkas Excel…', 'sibuk');
+    status('Menyusun file Excel…', 'sibuk');
     const blob = await susunBerkas({
       matakuliah: data.matakuliah,
       jadwal: data.jadwal,
@@ -4098,12 +4098,12 @@ $('xlUnduh').addEventListener('click', async () => {
     });
     const hariIni = hariIniJakarta();
     unduhBlob(blob, `INFORMASI KELAS ASISTENSI ${hariIni}.xlsx`);
-    pesan(el, `Berkas terunduh dengan nama "INFORMASI KELAS ASISTENSI ${hariIni}.xlsx".`, 'benar');
-    status('Berkas Excel selesai disusun.', 'benar');
+    pesan(el, `File tersimpan dengan nama "INFORMASI KELAS ASISTENSI ${hariIni}.xlsx".`, 'benar');
+    status('File Excel selesai disusun.', 'benar');
   }catch(err){
     console.error(err);
-    pesan(el, 'Gagal menyusun berkas: ' + esc(err.message), 'salah');
-    status('Gagal menyusun berkas Excel.', 'salah');
+    pesan(el, 'Gagal menyusun file: ' + esc(err.message), 'salah');
+    status('Gagal menyusun file Excel.', 'salah');
   }
 });
 
@@ -4174,7 +4174,7 @@ function susunRencana(hasil){
     for(const isi of daftar){
       const k = ambilKunci(isi);
       if(peta.has(k)){
-        r.dilewati.push(`Baris ${isi.baris}: ${sebutan(isi)} muncul lebih dari sekali di berkas, yang terakhir digunakan.`);
+        r.dilewati.push(`Baris ${isi.baris}: ${sebutan(isi)} muncul lebih dari sekali di file, yang terakhir digunakan.`);
       }
       peta.set(k, isi);
     }
@@ -4217,7 +4217,7 @@ function susunRencana(hasil){
   // ---------- kode Google Classroom ----------
   const gcLama = new Map(data.classroom.map(c => [kunciKelas(c.kode, c.kp), c]));
   const gcBerkas = satukan(hasil.classroom, c => kunciKelas(c.kode, c.kp),
-    c => `kode kelas daring ${c.kode} KP ${c.kp}`);
+    c => `kode Google Classroom ${c.kode} KP ${c.kp}`);
   for(const [k, c] of gcBerkas){
     const muatan = { kode: c.kode, nama: c.nama || '', kp: c.kp, classroom: c.classroom || '' };
     const lama = gcLama.get(k);
@@ -4255,7 +4255,7 @@ function susunRencana(hasil){
   const kodeDikenal = new Set([...data.matakuliah.map(m => m.kode), ...r.mkBaru.map(m => m.kode)]);
   const yatim = [...new Set([...r.jdBaru, ...r.jdUbah].map(j => j.kode).filter(k => !kodeDikenal.has(k)))];
   for(const kode of yatim){
-    r.masalah.push(`Kode ${kode} digunakan di lembar jadwal tetapi tidak punya nama mata kuliah di berkas mana pun. Kelasnya tetap masuk, tetapi isi namanya melalui tab Mata Kuliah supaya tidak tampil sebagai kode di halaman jadwal.`);
+    r.masalah.push(`Kode ${kode} digunakan di lembar jadwal tetapi tidak punya nama mata kuliah di file mana pun. Kelasnya tetap masuk, tetapi isi namanya melalui tab Mata Kuliah supaya tidak tampil sebagai kode di halaman jadwal.`);
   }
 
   return r;
@@ -4504,7 +4504,7 @@ function gambarPratinjau(){
   $('pratinjauExcel').innerHTML = `
     <div class="op-pratinjau">
       <div class="pra-kepala">
-        <h3>Perbandingan berkas dengan data di web</h3>
+        <h3>Perbandingan file dengan data di web</h3>
         <p class="pra-tenang">
           Belum ada satu pun yang tersimpan. Yang dicentang di bawah ini baru berlaku
           setelah tombol <strong>Simpan perubahan</strong> ditekan.
@@ -4655,10 +4655,10 @@ $('formExcel').addEventListener('submit', async (e) => {
   usulanDiubah = null;
 
   const file = $('xlBerkas').files[0];
-  if(!file){ pesan(el, 'Pilih berkas Excel-nya dulu.', 'salah'); return; }
+  if(!file){ pesan(el, 'Pilih file Excel dulu.', 'salah'); return; }
 
   try{
-    status('Membaca berkas…', 'sibuk');
+    status('Membaca file…', 'sibuk');
     const hasil = await bacaBerkas(file);
     const r = susunRencana(hasil);
     usulanExcel = buatUsulan(r, $('xlBersihkan').checked);
@@ -4670,20 +4670,20 @@ $('formExcel').addEventListener('submit', async (e) => {
     if(usulanExcel.length === 0){
       $('pratinjauExcel').innerHTML =
         '<div class="op-pratinjau"><p class="pra-sama">Tidak ada yang berbeda. '
-        + 'Isi berkas sama dengan data yang sedang tersimpan di web.</p></div>';
+        + 'Isi file sama dengan data yang sedang tersimpan di web.</p></div>';
       usulanExcel = null;
-      status('Berkas terbaca dan isinya sudah sama dengan data yang tersimpan.', 'benar');
+      status('File terbaca dan isinya sudah sama dengan data yang tersimpan.', 'benar');
       return;
     }
 
     gambarPratinjau();
-    status('Berkas terbaca. Belum ada yang tersimpan. Periksa perbandingannya, atur tiap baris jika perlu, lalu tekan Simpan perubahan.', 'benar');
+    status('File terbaca. Belum ada yang tersimpan. Periksa perbandingannya, atur tiap baris jika perlu, lalu tekan Simpan perubahan.', 'benar');
   }catch(err){
     console.error(err);
     $('pratinjauExcel').innerHTML = '';
     usulanExcel = null;
-    pesan(el, 'Berkas tidak bisa dibaca: ' + esc(err.message), 'salah');
-    status('Berkas Excel tidak bisa dibaca.', 'salah');
+    pesan(el, 'File tidak bisa dibaca: ' + esc(err.message), 'salah');
+    status('File Excel tidak bisa dibaca.', 'salah');
   }
 });
 
@@ -4730,7 +4730,7 @@ async function tulisBerkelompok(tugas){
 
 $('xlTerapkan').addEventListener('click', async () => {
   const el = $('pesanExcel');
-  if(!usulanExcel){ pesan(el, 'Bandingkan berkasnya dulu.', 'salah'); return; }
+  if(!usulanExcel){ pesan(el, 'Bandingkan file dulu.', 'salah'); return; }
   if(usulanDiubah){
     pesan(el, 'Masih ada baris yang sedang disunting. Simpan atau batalkan baris itu dulu.', 'salah');
     return;
@@ -4741,7 +4741,7 @@ $('xlTerapkan').addEventListener('click', async () => {
 
   const hitung = j => diterima.filter(u => u.jenis === j).length;
   const ringkas = `${hitung('tambah')} ditambahkan, ${hitung('ubah')} diubah, dan ${hitung('hapus')} dihapus`;
-  if(!confirm(`Simpan perubahan dari berkas Excel ke data web?\n\n${ringkas}.`)) return;
+  if(!confirm(`Simpan perubahan dari file Excel ke data web?\n\n${ringkas}.`)) return;
 
   const tugas = [];
   for(const u of diterima){
@@ -4784,7 +4784,7 @@ $('xlTerapkan').addEventListener('click', async () => {
       .map(k => `${hitungJenis(k)} ${JENIS_LOG[k].toLowerCase()}`)
       .join(', ');
     await catat('impor', 'excel',
-      `${tugas.length} perubahan disimpan dari berkas Excel`
+      `${tugas.length} perubahan disimpan dari file Excel`
       + ` (${hitung('tambah')} ditambahkan, ${hitung('ubah')} diubah, ${hitung('hapus')} dihapus)`,
       [rincianJenis, ditolak ? `${ditolak} baris tidak disimpan sesuai pilihan pengurus` : '']
         .filter(Boolean).join(' · '));
@@ -4801,8 +4801,8 @@ $('xlTerapkan').addEventListener('click', async () => {
   }catch(err){
     console.error(err);
     pesan(el, 'Gagal menyimpan: ' + esc(err.message)
-      + '. Sebagian data mungkin sudah masuk, jadi bandingkan berkasnya sekali lagi sebelum mengulang.', 'salah');
-    status('Gagal menerapkan berkas Excel.', 'salah');
+      + '. Sebagian data mungkin sudah masuk, jadi bandingkan file sekali lagi sebelum mengulang.', 'salah');
+    status('Gagal menerapkan file Excel.', 'salah');
   }
 });
 
@@ -4837,7 +4837,7 @@ const JENIS_LOG = {
   pengumuman:  'Pengumuman',
   classroom:   'Kode Google Classroom',
   koordinator: 'Koordinator',
-  excel:       'Berkas Excel',
+  excel:       'File Excel',
   akunpengajar:'Akun pengajar',
   akunoperasional: 'Akun operasional',
   // Ditulis dari halaman /pengajar, bukan dari halaman ini. Catatannya tetap
@@ -5038,7 +5038,7 @@ function gambarLog(){
     t.innerHTML = `<tbody><tr><td class="op-kosong">${
       logData.length === 0
         ? 'Belum ada catatan. Setiap penambahan, perubahan, dan penghapusan mulai sekarang akan tercatat di sini.'
-        : 'Tidak ada catatan yang cocok dengan saringan ini.'
+        : 'Tidak ada catatan yang cocok dengan filter ini.'
     }</td></tr></tbody>`;
     return;
   }

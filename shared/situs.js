@@ -44,7 +44,7 @@
   var LENCANA = {
     aktif:        { kelas: 'badge-live',  id: 'Aktif',              en: 'Active' },
     pengembangan: { kelas: 'badge-soon',  id: 'Dalam Pengembangan', en: 'In Development' },
-    maintenance:  { kelas: 'badge-maint', id: 'Pemeliharaan',       en: 'Under Maintenance' }
+    maintenance:  { kelas: 'badge-maint', id: 'Maintenance',       en: 'Under Maintenance' }
   };
 
   function statusSah(s){
@@ -111,7 +111,7 @@
 
   function layarPemeliharaan(pesan){
     var judul = pilihBahasa(
-      (pesan && pesan.judul) || 'Situs sedang dalam pemeliharaan',
+      (pesan && pesan.judul) || 'Situs sedang dalam maintenance',
       (pesan && pesan.judulEn) || 'The site is under maintenance'
     );
     var isi = pilihBahasa(
@@ -301,7 +301,7 @@
     if(s === 'aktif') return false;
 
     var judul = (s === 'maintenance')
-      ? pilihBahasa('Halaman ini sedang dalam pemeliharaan', 'This page is under maintenance')
+      ? pilihBahasa('Halaman ini sedang dalam maintenance', 'This page is under maintenance')
       : pilihBahasa('Halaman ini sedang dikerjakan', 'This page is still being built');
 
     var isi = (s === 'maintenance')

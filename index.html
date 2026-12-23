@@ -82,19 +82,7 @@
       </div>
     </div>
     <div class="hero-owl-stage">
-      <!-- Digambar oleh shared/grafik-pembuka.js. Tetap tersembunyi jika
-           berkas itu gagal dimuat. -->
-      <div class="grafik-pembuka" id="grafikPembuka" hidden>
-        <svg class="gp-kanvas" id="gpKanvas" viewBox="0 0 560 340" role="img" aria-labelledby="gpNarasi"></svg>
-        <div class="gp-kendali">
-          <label for="gpGeser" data-en="Shift demand">Geser permintaan</label>
-          <input type="range" id="gpGeser" min="-4" max="4" step="1" value="0" />
-        </div>
-        <div class="gp-narasi">
-          <svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
-          <p id="gpNarasi" aria-live="polite"></p>
-        </div>
-      </div>
+      <svg class="hero-owl" viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
     </div>
   </div>
 </section>
@@ -143,7 +131,7 @@
     <span class="kicker" data-en="Course Visuals" data-teks="beranda.visual.label" data-label="Label bagian">Visualisasi Materi</span>
     <h2 data-en="Choose a course" data-teks="beranda.visual.judul" data-label="Judul bagian">Pilih mata kuliah</h2>
     <p data-en="Visuals are grouped by course." data-teks="beranda.visual.teks" data-label="Keterangan bagian">Visualisasi materi dikelompokkan per mata kuliah.</p>
-  <p class="catatan-layar" data-en="Visuals are more comfortable on a tablet, laptop, or desktop. They still open on a phone.">Visualisasi materi lebih nyaman dibuka melalui tablet, laptop, atau komputer. Halaman ini tetap dapat dibuka melalui ponsel.</p>
+  <p class="catatan-layar" data-en="Visuals are more comfortable on a tablet, laptop, or desktop. They still open on a phone.">Visualisasi materi lebih nyaman dibuka melalui tablet, laptop, atau komputer. Halaman ini tetap dapat dibuka melalui smartphone.</p>
   </div>
   <div class="card-grid" data-urutan="beranda-visualisasi">
     <div class="feature-card" data-fitur="materi-pemi" data-fitur-label="Pengantar Mikroekonomi">
@@ -211,14 +199,14 @@
     <span class="badge badge-live" data-en="Active">Aktif</span>
     <div class="kg-gambar"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg></div>
     <h3>Flappy Owl</h3>
-    <p data-en="Click, tap, or press Space to fly. The leaderboard is shared by every visitor." data-teks="beranda.santai.cara" data-label="Cara bermain">Klik, ketuk, atau tekan Spasi untuk terbang. Papan peringkat berlaku untuk seluruh pengunjung.</p>
+    <p data-en="Click, tap, or press Space to fly. The leaderboard is shared by every visitor." data-teks="beranda.santai.cara" data-label="Cara bermain">Klik, tap, atau tekan Spasi untuk terbang. Leaderboard berlaku untuk seluruh pengunjung.</p>
     <a href="game-santai/flappy-owl.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.santai.tombol" data-label="Tombol main">Mainkan Sekarang</a>
   </div>
   <div class="feature-card kartu-game" data-fitur="agenda-tersembunyi" data-fitur-label="Game Agenda Tersembunyi">
     <span class="badge badge-live" data-en="Active">Aktif</span>
     <div class="kg-gambar kg-lukisan"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-agenda"/></svg></div>
     <h3 data-en="Hidden Agenda" data-teks="beranda.agenda.judul" data-label="Agenda Tersembunyi: judul">Agenda Tersembunyi</h3>
-    <p data-en="A multiplayer mystery game for class ice breaking. Five factions, secret agendas, and group decisions. No account needed, just enter your name." data-teks="beranda.agenda.teks" data-label="Agenda Tersembunyi: keterangan">Game misteri multipemain untuk ice breaking kelas. Lima kubu, agenda rahasia, dan keputusan bersama. Tidak perlu akun, cukup isi nama.</p>
+    <p data-en="A multiplayer mystery game for class ice breaking. Five factions, secret agendas, and group decisions. No account needed, just enter your name." data-teks="beranda.agenda.teks" data-label="Agenda Tersembunyi: keterangan">Game misteri multiplayer untuk ice breaking kelas. Lima kubu, agenda rahasia, dan keputusan bersama. Tidak perlu akun, cukup isi nama.</p>
     <a href="game-santai/agenda-tersembunyi.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.agenda.tombol" data-label="Agenda Tersembunyi: tombol">Mainkan Sekarang</a>
   </div>
 </section>
@@ -229,7 +217,6 @@
 </footer>
 
 <script src="main.js"></script>
-<script src="/shared/grafik-pembuka.js"></script>
 <script>
 /*
   Pengumuman dari halaman /operasional. Sengaja dimuat setelah halaman tampil

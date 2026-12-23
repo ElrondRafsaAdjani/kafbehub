@@ -28,11 +28,13 @@
     position:absolute; inset:0; border-radius:var(--radius-md);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; padding:20px; gap:12px;
-    background:var(--owl-dark2); color:var(--surface);
+    /* Warna langit, bukan biru tua. Telinga dan sayap Si Hantu Biru berwarna
+       biru tua, sehingga hilang di atas latar yang sama gelapnya. */
+    background:var(--owl-light2); color:var(--ink);
   }
   .overlay.hidden{display:none;}
-  .overlay h2{color:var(--surface); font-size:1.35rem;}
-  .overlay p{color:var(--owl-light2); font-size:0.94rem; max-width:28ch; line-height:1.55; margin:0;}
+  .overlay h2{color:var(--owl-dark2); font-size:1.35rem;}
+  .overlay p{color:var(--ink); font-size:0.94rem; max-width:28ch; line-height:1.55; margin:0;}
   .overlay-owl{width:96px;}
   .score-pill{
     position:absolute; top:12px; left:50%; transform:translateX(-50%);
@@ -128,7 +130,7 @@
   <div class="section-head" data-bagian="Kepala Halaman">
     <span class="kicker" data-teks="santai.label" data-label="Label bagian">Game Santai</span>
     <h1 data-teks="santai.judul" data-label="Judul halaman">Flappy Owl</h1>
-    <p data-teks="santai.teks" data-label="Keterangan halaman">Terbangkan Si Hantu Biru melewati celah rak buku sebanyak mungkin. Klik, ketuk layar, atau tekan Spasi untuk terbang.</p>
+    <p data-teks="santai.teks" data-label="Keterangan halaman">Terbangkan Si Hantu Biru melewati celah rak buku sebanyak mungkin. Klik, tap layar, atau tekan Spasi untuk terbang.</p>
   </div>
 
   <div class="game-panel">
@@ -140,7 +142,7 @@
       <div class="overlay" id="overlayStart">
         <svg class="overlay-owl" viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
         <h2>Siap terbang?</h2>
-        <p>Klik, ketuk layar, atau tekan Spasi untuk memulai dan setiap kali ingin naik.</p>
+        <p>Klik, tap layar, atau tekan Spasi untuk memulai dan setiap kali ingin naik.</p>
         <button class="btn btn-gold" id="btnStart">Mulai main</button>
       </div>
 
@@ -148,7 +150,7 @@
         <h2>Menabrak rak buku</h2>
         <p id="finalScoreText">Skor Anda: 0</p>
         <div id="nameFormWrap" style="display:none;">
-          <p style="margin-top:0;">Skor Anda masuk papan peringkat. Silakan tuliskan nama Anda:</p>
+          <p style="margin-top:0;">Skor Anda masuk leaderboard. Silakan tuliskan nama Anda:</p>
           <form class="name-form" id="nameForm">
             <input id="nameInput" maxlength="14" placeholder="Nama Anda" aria-label="Nama Anda" autocomplete="off" required />
             <button class="btn btn-gold" type="submit">Simpan</button>
@@ -171,13 +173,13 @@
         </div>
       </div>
       <div>
-        <h2><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-piala"/></svg>Papan Peringkat</h2>
+        <h2><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-piala"/></svg>Leaderboard</h2>
         <ol class="leaderboard" id="leaderboardList">
-          <li class="leaderboard-empty">Memuat papan peringkat…</li>
+          <li class="leaderboard-empty">Memuat leaderboard…</li>
         </ol>
       </div>
-      <p class="setup-note" id="setupNote">Papan peringkat bersama sedang tidak tersambung. Skor Anda untuk sementara hanya tersimpan di perangkat ini.</p>
-      <p class="controls-hint">Papan peringkat berlaku untuk semua pengunjung. Skor terbaik Anda tersimpan di perangkat ini.</p>
+      <p class="setup-note" id="setupNote">Leaderboard bersama sedang tidak tersambung. Skor Anda untuk sementara hanya tersimpan di device ini.</p>
+      <p class="controls-hint">Leaderboard berlaku untuk semua pengunjung. Skor terbaik Anda tersimpan di device ini.</p>
     </div>
   </div>
 </section>

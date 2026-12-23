@@ -217,6 +217,10 @@
 
   /* ---------- susun jadwal satu hari, sudah termasuk perubahan ---------- */
 
+  // Catatan bawaan yang terlanjur terbit sebelum istilahnya diganti "online".
+  // Catatan yang ditulis sendiri oleh pengurus tidak disentuh.
+  const catatanDaring = (isi) => (isi === 'Kelas berlangsung daring' ? 'Kelas berlangsung online' : isi);
+
   function kelasHari(namaHari, tanggalIso){
     const dasar = (data.days.find(d => d.day === namaHari)?.classes || []);
     const perub = (data.changes || []).filter(c => c.tanggal === tanggalIso);
@@ -257,7 +261,7 @@
         catatan: [kalimatGanti(s), s.catatan].filter(Boolean).join(' ') };
 
       const d = daring.get(kunci(k));
-      if(d) return { ...k, ruang: 'Online', status:'daring', catatan: d.catatan };
+      if(d) return { ...k, ruang: 'Online', status:'daring', catatan: catatanDaring(d.catatan) };
 
       const g = gantiRuang.get(kunci(k));
       if(g) return { ...k, ruang: g.ruang || k.ruang, status:'ruang', catatan: g.catatan };
@@ -379,7 +383,7 @@
     const ringkas = [
       `${kelas.length} kelas${q ? ' cocok' : ''}`,
       hitung('libur')     ? `${hitung('libur')} ditiadakan` : '',
-      hitung('daring')    ? `${hitung('daring')} daring` : '',
+      hitung('daring')    ? `${hitung('daring')} online` : '',
       hitung('ruang')     ? `${hitung('ruang')} pindah ruang` : '',
       hitung('diganti')   ? `${hitung('diganti')} diganti` : '',
       hitung('menyusul')  ? `${hitung('menyusul')} jadwal menyusul` : '',
@@ -458,7 +462,7 @@
     */
     const keterangan = (c) => {
       const punyaGanti = (c.tipe === 'diganti' || c.tipe === 'menyusul');
-      return [punyaGanti ? kalimatGanti(c) : '', c.catatan]
+      return [punyaGanti ? kalimatGanti(c) : '', catatanDaring(c.catatan)]
         .filter(Boolean).join(' ');
     };
 
@@ -554,7 +558,7 @@
       try{
         data = await ambilDariFirestore();
       }catch(err){
-        console.warn('Gagal membaca jadwal dari Firestore, menggunakan berkas cadangan.', err);
+        console.warn('Gagal membaca jadwal dari Firestore, menggunakan file backup.', err);
         data = null;
         firestoreBermasalah = true;
       }
@@ -594,7 +598,7 @@
       elIsi.innerHTML = `
         <div class="jadwal-card">
           <p class="jadwal-status">
-            Jadwal belum bisa dimuat. Coba muat ulang halaman ini beberapa saat lagi.
+            Jadwal belum bisa dimuat. Coba refresh halaman ini beberapa saat lagi.
             Untuk info pasti, cek Instagram KAFBE.
           </p>
         </div>`;

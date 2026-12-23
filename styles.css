@@ -303,36 +303,11 @@ nav.links a.aktif::after{
 .hero-cta{display:flex; gap:10px; margin-top:28px; flex-wrap:wrap;}
 @media (max-width:480px){ .hero-cta .btn{flex:1 1 100%;} }
 
-/* ---------- Grafik pembuka ----------
-   Kurva permintaan dan penawaran yang bisa digeser sendiri. Isinya digambar
-   oleh shared/grafik-pembuka.js. Tujuannya memperlihatkan isi hub ini sejak
-   layar pertama, bukan sekadar menceritakannya. */
-.hero-owl-stage{position:relative; min-width:0;}
-.grafik-pembuka{background:var(--surface); border:1px solid var(--line-kuat); border-radius:var(--radius-lg);}
-.grafik-pembuka svg.gp-kanvas{width:100%; height:auto; aspect-ratio:560/340;}
-.gp-kanvas text{font-family:var(--huruf-isi); font-size:13px; font-weight:600; fill:var(--ink-soft); font-variant-numeric:tabular-nums;}
-.gp-kanvas .gp-kisi{stroke:var(--bg-deep); stroke-width:1;}
-.gp-kanvas .gp-sumbu{stroke:var(--owl-dark2); stroke-width:1.5; fill:none;}
-.gp-kanvas .gp-permintaan{stroke:var(--biru); stroke-width:3; stroke-linecap:round;}
-.gp-kanvas .gp-asal{stroke:var(--owl-mid); stroke-width:2; stroke-dasharray:4 6; stroke-linecap:round;}
-.gp-kanvas .gp-penawaran{stroke:var(--owl-dark2); stroke-width:3; stroke-linecap:round;}
-.gp-kanvas .gp-bantu{stroke:var(--gold-deep); stroke-width:1.5; stroke-dasharray:3 5;}
-.gp-kanvas .gp-titik{fill:var(--gold); stroke:var(--owl-dark2); stroke-width:2;}
-.gp-kanvas text.gp-nama-d{fill:var(--biru); font-weight:700;}
-.gp-kanvas text.gp-nama-s{fill:var(--owl-dark2); font-weight:700;}
-.gp-kanvas text.gp-nilai{fill:var(--gold-deep); font-weight:700;}
-.gp-kendali{display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 16px; align-items:center; padding:14px 20px; border-top:1px solid var(--line);}
-.gp-kendali label{font-size:0.88rem; font-weight:700; color:var(--owl-dark2);}
-.gp-kendali input{width:100%; height:28px; margin:0; cursor:pointer;}
-.gp-narasi{display:grid; grid-template-columns:40px minmax(0,1fr); gap:12px; align-items:center; padding:12px 20px 16px; border-top:1px solid var(--line);}
-.gp-narasi svg{width:40px; height:40px;}
-.gp-narasi p{margin:0; font-size:0.92rem; line-height:1.5; color:var(--ink); min-height:3em; display:flex; align-items:center;}
-@media (max-width:480px){
-  .gp-kendali, .gp-narasi{padding-inline:14px;}
-  .gp-kendali{grid-template-columns:minmax(0,1fr);}
-  .gp-kanvas text{font-size:17px;}
-  .gp-narasi p{min-height:4.5em;}
-}
+/* Maskot di sisi kanan sambutan. Di layar sempit disembunyikan supaya tombol
+   dan daftar fitur langsung terjangkau. */
+.hero-owl-stage{display:grid; place-items:center; min-width:0; padding:clamp(20px, 3vw, 44px); background:var(--owl-light2); border-radius:var(--radius-lg);}
+.hero-owl{width:min(100%, 300px); height:auto; aspect-ratio:1;}
+@media (max-width:860px){ .hero-owl-stage{display:none;} }
 
 /* ============================================================
    5. KARTU DAN STATUS
