@@ -8,107 +8,28 @@
 <title>Time Value of Money - Manajemen Keuangan dan Investasi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-
-  .lompat{display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 6px;}
-  .lompat a{
-    font-weight:700; font-size:0.86rem; padding:9px 16px; border-radius:100px;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
-    text-decoration:none; transition:border-color .15s, color .15s;
-  }
-  .lompat a:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-
-  .kotak-materi{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    box-shadow:var(--shadow); padding:26px; margin-top:22px;
-  }
-  .kotak-materi h3{font-size:1.2rem; margin-bottom:6px;}
-  .kotak-materi > p{color:var(--ink-soft); font-size:0.94rem; line-height:1.65; margin:0 0 16px; max-width:74ch;}
-  .kotak-materi h4{font-size:0.98rem; margin:22px 0 8px; color:var(--owl-dark2);}
-
-  .rumus{
-    display:inline-block; background:var(--bg-deep); border-radius:14px;
-    padding:14px 20px; font-size:1.1rem; color:var(--owl-dark2);
-    font-family:'Baloo 2', serif; margin:4px 8px 10px 0;
-  }
-  .rumus .pecahan{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 4px;}
-  .rumus .pecahan .atas{border-bottom:2px solid var(--owl-dark2); padding:0 8px 2px;}
-  .rumus .pecahan .bawah{padding:2px 8px 0;}
-
-  .kendali{display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px;}
-  .kendali label{display:flex; flex-direction:column; gap:5px; font-size:0.8rem; font-weight:700; color:var(--owl-dark2); flex:1 1 140px;}
-  .kendali input[type=range]{width:100%;}
-  .nilai-besar{font-family:'Baloo 2'; font-size:1.25rem; color:var(--gold-deep); font-weight:800;}
-
-  .saklar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
-  .saklar button{
-    font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.88rem;
-    padding:10px 18px; border-radius:100px; cursor:pointer;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
-    transition:background .15s, color .15s, border-color .15s;
-  }
-  .saklar button:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-  .saklar button.aktif{background:var(--owl-dark2); color:#fff; border-color:var(--owl-dark2);}
-
-  .gambar-kotak{background:var(--bg-deep); border-radius:18px; padding:14px; margin:6px 0 4px;}
-  .gambar-kotak svg{width:100%; height:auto; display:block;}
+  /* Gaya bersama halaman materi ada di styles.css bagian 8 dan 9.
+     Yang ditulis di sini hanya milik halaman ini sendiri. */
   #svgWaktu{aspect-ratio:660/300;}
   #svgSisi{aspect-ratio:660/360;}
 
-  .bacaan{
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    background:var(--bg-deep); border-radius:14px; padding:14px 18px; margin-top:14px;
-  }
-  .bacaan .besar{font-family:'Baloo 2'; font-size:1.35rem; font-weight:800; color:var(--owl-dark2);}
-  .bacaan .panah{color:var(--ink-soft); font-size:1.2rem;}
-  .bacaan .hasil{font-family:'Baloo 2'; font-size:1.35rem; font-weight:800; color:var(--gold-deep);}
-  .bacaan .arti{font-size:0.86rem; color:var(--ink-soft); line-height:1.5; flex:1 1 220px;}
+  /* Soal cerita dan dua pertanyaannya. */
+  .soal{background:var(--owl-dark2); color:var(--owl-light2); border-radius:var(--radius-md); padding:16px 20px; margin-top:4px; font-size:0.98rem; line-height:1.7;}
+  .soal b{color:var(--surface);}
+  .tanya{margin:22px 0 10px;}
+  .tanya .cap{display:block; font-size:0.86rem; font-weight:600; color:var(--ink-soft); margin-bottom:2px;}
+  .tanya b{display:block; max-width:var(--lebar-baca); color:var(--owl-dark2); font-size:1rem; line-height:1.5;}
 
-  .dua{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
-  @media (max-width:760px){ .dua{grid-template-columns:1fr;} }
-  .dua > div{
-    background:var(--bg-deep); border-radius:16px; padding:16px 18px;
-    font-size:0.9rem; line-height:1.65; color:var(--ink-soft);
-  }
-  .dua b{display:block; color:var(--owl-dark2); font-size:1rem; margin-bottom:4px;}
-  /* Contoh terurai: keadaan soal, lalu dua pertanyaan yang arah pandangnya
-     berlawanan, lalu satu tabel yang memuat keduanya berdampingan. */
-  .soal{
-    background:var(--owl-dark2); color:#DCEAF2; border-radius:16px;
-    padding:16px 20px; margin-top:14px; font-size:0.94rem; line-height:1.7;
-  }
-  .soal b{color:#fff;}
-  .tanya{
-    margin-top:20px; padding-left:16px; border-left:4px solid var(--gold);
-  }
-  .tanya .cap{
-    display:block; font-size:0.72rem; font-weight:800; letter-spacing:0.07em;
-    text-transform:uppercase; color:var(--gold-deep); margin-bottom:3px;
-  }
-  .tanya b{display:block; color:var(--owl-dark2); font-size:1rem; line-height:1.5;}
-  table.ringkas td.angka{
-    font-variant-numeric:tabular-nums; white-space:nowrap;
-    font-weight:600; color:var(--owl-dark2);
-  }
-  table.ringkas tr.tekan td{background:#FDF3DE;}
-  /* Angka rupiah tidak boleh dipenggal di tengah, jadi tabel ini punya lebar
-     minimum sekitar 390 piksel dan tidak muat di ponsel 360 piksel. Digulirkan
-     di dalam kotaknya sendiri, supaya yang bergeser hanya tabelnya dan bukan
-     seluruh halaman. */
-  .tabel-gulir{overflow-x:auto; margin-top:14px;}
-  .tabel-gulir table.ringkas{margin-top:0; min-width:360px;}
-  .dua.sorot-kiri > div:first-child, .dua.sorot-kanan > div:last-child{
-    background:#FDF3DE; box-shadow:inset 0 0 0 2px var(--gold);
-  }
+  table.ringkas td.angka{white-space:nowrap; font-weight:600; color:var(--owl-dark2);}
+  table.ringkas tr.tekan td{background:var(--sorot);}
+  .tabel-gulir table.ringkas{min-width:360px;}
 
-  table.ringkas{width:100%; border-collapse:collapse; margin-top:14px; font-size:0.9rem;}
-  table.ringkas th, table.ringkas td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
-  table.ringkas th{font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-deep);}
-  table.ringkas td:first-child{font-weight:700; color:var(--owl-dark2); white-space:nowrap;}
+  /* Sisi yang sedang dibahas ditandai skrip lewat sorot-kiri atau sorot-kanan. */
+  .dua.sorot-kiri > div:first-child,
+  .dua.sorot-kanan > div:last-child{border-top-color:var(--gold); box-shadow:inset 0 2px 0 var(--gold);}
 </style>
 
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
@@ -146,12 +67,11 @@
   </symbol>
 </svg>
 
-<section class="wrap wrap-sedang" style="padding-top:32px; padding-bottom:70px;">
+<section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="mki.html">← Kembali ke Manajemen Keuangan dan Investasi</a>
 
-  <div class="section-head" style="margin-top:18px;">
-    <span class="kicker">Manajemen Keuangan dan Investasi</span>
-    <h2 data-materi="time-value-of-money.judul" data-label="Time Value of Money">Time Value of Money</h2>
+  <div class="section-head">
+    <h1 data-materi="time-value-of-money.judul" data-label="Time Value of Money">Time Value of Money</h1>
     <p data-materi="time-value-of-money.1" data-label="Uang berpindah nilai saat berpindah waktu. Maju ke depa…">Uang berpindah nilai saat berpindah waktu. Maju ke depan disebut compounding, mundur ke belakang disebut discounting.</p>
   </div>
 
@@ -162,7 +82,7 @@
 
   <!-- ============ 1. ARAH ============ -->
   <div class="kotak-materi" id="arah">
-    <h3 data-materi="1-dua-arah-perpindahan.judul" data-label="1. Dua arah perpindahan nilai">1. Dua arah perpindahan nilai</h3>
+    <h2 data-materi="1-dua-arah-perpindahan.judul" data-label="1. Dua arah perpindahan nilai">1. Dua arah perpindahan nilai</h2>
     <p data-materi="1-dua-arah-perpindahan.1" data-label="Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan…">Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan hal yang sama. Uang yang ada sekarang bisa dibungakan, sedangkan uang yang baru datang tahun depan tidak sempat. Selisih itulah yang dihitung.</p>
 
     <div class="saklar">
@@ -202,7 +122,7 @@
       <div><b>Discounting</b>Dari nilai nanti menuju nilai sekarang. Uangnya dibagi (1 + r) tiap tahun, jadi menyusut.</div>
     </div>
 
-    <h4 data-materi="contoh-menabung-untuk-laptop.judul" data-label="Contoh: menabung untuk laptop">Contoh: menabung untuk laptop</h4>
+    <h3 data-materi="contoh-menabung-untuk-laptop.judul" data-label="Contoh: menabung untuk laptop">Contoh: menabung untuk laptop</h3>
 
     <div class="soal">
       Laptop yang diincar harganya <b>Rp10.000.000</b> hari ini. Tabungan memberi bunga
@@ -231,7 +151,7 @@
 
     <div class="rumus">FV = Rp10.000.000 × (1 + 0,06)<sup>5</sup> = Rp10.000.000 × 1,3382256 = Rp13.382.256</div>
 
-    <h4 data-materi="saldo-tabungan-tahun-demi.judul" data-label="Saldo tabungan tahun demi tahun">Saldo tabungan tahun demi tahun</h4>
+    <h3 data-materi="saldo-tabungan-tahun-demi.judul" data-label="Saldo tabungan tahun demi tahun">Saldo tabungan tahun demi tahun</h3>
     <p data-materi="saldo-tabungan-tahun-demi.1" data-label="Dua kolom di bawah tumbuh dengan bunga yang sama, 6% se…">Dua kolom di bawah tumbuh dengan bunga yang sama, 6% setahun. Yang membedakan hanya
       jumlah yang diletakkan di awal.</p>
 
@@ -259,7 +179,7 @@
       Rp7.472.582 × 1,06 = Rp7.920.937, lalu Rp7.920.937 × 1,06 = Rp8.396.193, dan seterusnya
       sampai tahun kelima.</p>
 
-    <h4 data-materi="apa-yang-sebenarnya-ditunjukkan.judul" data-label="Apa yang sebenarnya ditunjukkan angka-angka itu">Apa yang sebenarnya ditunjukkan angka-angka itu</h4>
+    <h3 data-materi="apa-yang-sebenarnya-ditunjukkan.judul" data-label="Apa yang sebenarnya ditunjukkan angka-angka itu">Apa yang sebenarnya ditunjukkan angka-angka itu</h3>
     <div class="dua">
       <div><b>Tidak perlu Rp10.000.000 hari ini</b>
         Menyisihkan Rp7.472.582 sekarang sudah cukup untuk membeli laptop Rp10.000.000 lima tahun
@@ -272,7 +192,7 @@
     <p style="margin-top:14px;" data-materi="apa-yang-sebenarnya-ditunjukkan.1" data-label="Perhitungan ini menganggap harga laptopnya tetap Rp10.0…">Perhitungan ini menganggap harga laptopnya tetap Rp10.000.000
       selama lima tahun. Jika harganya ikut naik, jumlah yang perlu disisihkan hari ini ikut naik.</p>
 
-    <h4 data-materi="rumusnya-saling-kebalikan.judul" data-label="Rumusnya saling kebalikan">Rumusnya saling kebalikan</h4>
+    <h3 data-materi="rumusnya-saling-kebalikan.judul" data-label="Rumusnya saling kebalikan">Rumusnya saling kebalikan</h3>
     <div class="rumus">FV = PV × (1 + r)<sup>n</sup></div>
     <div class="rumus">PV =
       <span class="pecahan"><span class="atas">FV</span><span class="bawah">(1 + r)<sup>n</sup></span></span>
@@ -282,7 +202,7 @@
 
   <!-- ============ 2. SISI ============ -->
   <div class="kotak-materi" id="sisi">
-    <h3 data-materi="2-discount-rate-dan.judul" data-label="2. Discount rate dan interest rate">2. Discount rate dan interest rate</h3>
+    <h2 data-materi="2-discount-rate-dan.judul" data-label="2. Discount rate dan interest rate">2. Discount rate dan interest rate</h2>
     <p data-materi="2-discount-rate-dan.1" data-label="Keduanya sering terasa membingungkan karena angkanya bi…">Keduanya sering terasa membingungkan karena angkanya bisa sama persis. Yang membedakan bukan angkanya, melainkan siapa yang memandang dan ke arah mana pandangannya.</p>
 
     <div class="saklar">
@@ -293,11 +213,11 @@
     <div class="gambar-kotak"><svg id="svgSisi" viewBox="0 0 660 360"></svg></div>
 
     <div class="dua" id="kotakSisi">
-      <div><b>Pemberi modal</b><span id="tekPemberi"></span></div>
-      <div><b>Penerima modal</b><span id="tekPenerima"></span></div>
+      <div><b>Pemberi modal</b><span id="tekPemberi">Menyerahkan uangnya hari ini dan meminta imbal hasil atas penantiannya. Angkanya disebut imbal hasil yang diminta.</span></div>
+      <div><b>Penerima modal</b><span id="tekPenerima">Menggunakan uang itu sekarang dan mengembalikannya lebih besar nanti. Angkanya disebut bunga atau biaya modal.</span></div>
     </div>
 
-    <h4 data-materi="ringkasnya.judul" data-label="Ringkasnya">Ringkasnya</h4>
+    <h3 data-materi="ringkasnya.judul" data-label="Ringkasnya">Ringkasnya</h3>
     <div class="tabel-gulir">
       <table class="ringkas">
         <thead><tr><th>Istilah</th><th>Digunakan oleh</th><th>Artinya</th><th>Arah</th></tr></thead>
@@ -329,7 +249,7 @@
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 

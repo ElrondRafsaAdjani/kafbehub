@@ -12,76 +12,15 @@
 <title>Kelayakan Proyek - Manajemen Keuangan dan Investasi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-
-  .lompat{display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 6px;}
-  .lompat a{
-    font-weight:700; font-size:0.86rem; padding:9px 16px; border-radius:100px;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
-    text-decoration:none; transition:border-color .15s, color .15s;
-  }
-  .lompat a:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-
-  .kotak-materi{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    box-shadow:var(--shadow); padding:26px; margin-top:22px;
-  }
-  .kotak-materi h3{font-size:1.2rem; margin-bottom:6px;}
-  .kotak-materi > p{color:var(--ink-soft); font-size:0.94rem; line-height:1.65; margin:0 0 16px; max-width:74ch;}
-  .kotak-materi h4{font-size:0.98rem; margin:22px 0 8px; color:var(--owl-dark2);}
-
-  .saklar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
-  .saklar button{
-    font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.88rem;
-    padding:10px 18px; border-radius:100px; cursor:pointer;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
-  }
-  .saklar button:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-  .saklar button.aktif{background:var(--owl-dark2); color:#fff; border-color:var(--owl-dark2);}
-
-  .kendali{display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px; align-items:flex-end;}
-  .kendali label{display:flex; flex-direction:column; gap:5px; font-size:0.8rem; font-weight:700; color:var(--owl-dark2); flex:1 1 130px;}
-  .kendali input{
-    font-family:'Plus Jakarta Sans'; font-size:0.92rem; padding:9px 12px;
-    border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); width:100%;
-  }
-  .kendali input[type=range]{padding:0;}
-  .nilai-besar{font-family:'Baloo 2'; font-size:1.25rem; color:var(--gold-deep); font-weight:800;}
-
-  .gambar-kotak{background:var(--bg-deep); border-radius:18px; padding:14px; margin:6px 0 4px;}
-  .gambar-kotak svg{width:100%; height:auto; display:block;}
-  #svgPp{aspect-ratio:660/260;} #svgNpv{aspect-ratio:660/300;} #svgIrr{aspect-ratio:660/300;}
+  /* Gaya bersama halaman materi ada di styles.css bagian 8 dan 9.
+     Yang ditulis di sini hanya milik halaman ini sendiri. */
+  #svgPp{aspect-ratio:660/260;}
+  #svgNpv, #svgIrr{aspect-ratio:660/300;}
   #svgGaris{aspect-ratio:660/200;}
-
-  table.data{width:100%; border-collapse:collapse; font-size:0.9rem; margin-top:10px;}
-  table.data th, table.data td{padding:9px 12px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap;}
-  table.data th:first-child, table.data td:first-child{text-align:left;}
-  table.data th{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-deep);}
-  table.data tfoot td{font-weight:800; color:var(--owl-dark2); border-bottom:none;}
-
-  .langkah-hitung{
-    background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--gold);
-    border-radius:var(--radius-md); padding:16px 18px; margin-top:14px;
-    font-family:'Baloo 2', serif; font-size:1.02rem; line-height:2; color:var(--owl-dark2);
-  }
-  .langkah-hitung .jawab{font-size:1.28rem; font-weight:800; color:var(--gold-deep); margin-top:6px;}
-  .catatan{font-size:0.86rem; color:var(--ink-soft); line-height:1.65; margin-top:12px; font-family:'Plus Jakarta Sans';}
-
-  table.putusan{width:100%; border-collapse:collapse; margin-top:16px; font-size:0.9rem;}
-  table.putusan th, table.putusan td{padding:11px 12px; border-bottom:1px solid var(--line); text-align:center;}
-  table.putusan th:first-child, table.putusan td:first-child{text-align:left; font-weight:700; color:var(--owl-dark2);}
-  table.putusan thead th{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-deep);}
-  td.lolos{color:#1E7A44; font-weight:800;}
-  td.gagal{color:#B03B37; font-weight:800;}
-
-  .dua{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
-  @media (max-width:760px){ .dua{grid-template-columns:1fr;} }
-  .dua > div{background:var(--bg-deep); border-radius:16px; padding:16px 18px; font-size:0.9rem; line-height:1.65; color:var(--ink-soft);}
-  .dua b{display:block; color:var(--owl-dark2); font-size:1rem; margin-bottom:4px;}
+  .kotak-materi.belum-tayang{border-left:3px solid var(--gold);}
 </style>
 <!-- Status situs dan naskah materi. Sengaja dimuat di <head> dan tidak
      ditunda, supaya layar penutup dan naskah pengajar sempat dipasang
@@ -117,17 +56,16 @@
   </symbol>
 </svg>
 
-<section class="wrap wrap-sedang" style="padding-top:32px; padding-bottom:70px;">
+<section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="mki.html">← Kembali ke Manajemen Keuangan dan Investasi</a>
 
-  <div class="section-head" style="margin-top:18px;">
-    <span class="kicker">Manajemen Keuangan dan Investasi</span>
-    <h2 data-materi="kelayakan-proyek.judul" data-label="Kelayakan Proyek">Kelayakan Proyek</h2>
+  <div class="section-head">
+    <h1 data-materi="kelayakan-proyek.judul" data-label="Kelayakan Proyek">Kelayakan Proyek</h1>
     <p data-materi="kelayakan-proyek.1" data-label="Empat cara menilai apakah sebuah proyek pantas dijalank…">Empat cara menilai apakah sebuah proyek pantas dijalankan: Payback Period, NPV, IRR, dan Profitability Index.</p>
   </div>
 
-  <div class="kotak-materi" style="border-left:4px solid var(--gold); margin-top:18px;">
-    <h3 data-materi="materi-ini-belum-ditayangkan.judul" data-label="⚠️ Materi ini belum ditayangkan">⚠️ Materi ini belum ditayangkan</h3>
+  <div class="kotak-materi belum-tayang">
+    <h2 data-materi="materi-ini-belum-ditayangkan.judul" data-label="Materi ini belum ditayangkan">Materi ini belum ditayangkan</h2>
     <p style="margin:0;" data-materi="materi-ini-belum-ditayangkan.1" data-label="Isinya masih menunggu pemeriksaan pengurus, jadi angkan…">Isinya masih menunggu pemeriksaan pengurus, jadi angkanya belum tentu benar. Jangan dijadikan acuan untuk mengerjakan soal.</p>
   </div>
 
@@ -142,7 +80,7 @@
 
   <!-- ============ SOAL ============ -->
   <div class="kotak-materi" id="soal">
-    <h3 data-materi="soal-yang-dipakai.judul" data-label="Soal yang digunakan">Soal yang digunakan</h3>
+    <h2 data-materi="soal-yang-dipakai.judul" data-label="Soal yang digunakan">Soal yang digunakan</h2>
     <p data-materi="soal-yang-dipakai.1" data-label="Venus Corp. mempertimbangkan dua proyek yang saling men…">Venus Corp. mempertimbangkan dua proyek yang saling meniadakan. Modal awal masing-masing $121.000, batas payback period 2 tahun, dan biaya modal 20%. Angkanya boleh diubah sendiri.</p>
 
     <div class="saklar">
@@ -166,7 +104,7 @@
 
   <!-- ============ PAYBACK PERIOD ============ -->
   <div class="kotak-materi" id="pp">
-    <h3 data-materi="payback-period.judul" data-label="Payback Period">Payback Period</h3>
+    <h2 data-materi="payback-period.judul" data-label="Payback Period">Payback Period</h2>
     <p data-materi="payback-period.1" data-label="Berapa lama modal awal kembali. Arus kas dikumpulkan ta…">Berapa lama modal awal kembali. Arus kas dikumpulkan tahun demi tahun sampai menutup modalnya. Cara ini mengabaikan nilai waktu uang, jadi tidak pernah digunakan sendirian.</p>
 
     <div class="gambar-kotak"><svg id="svgPp" viewBox="0 0 660 260"></svg></div>
@@ -175,17 +113,17 @@
 
   <!-- ============ NPV ============ -->
   <div class="kotak-materi" id="npv">
-    <h3 data-materi="net-present-value.judul" data-label="Net Present Value">Net Present Value</h3>
+    <h2 data-materi="net-present-value.judul" data-label="Net Present Value">Net Present Value</h2>
     <p data-materi="net-present-value.1" data-label="Seluruh arus kas ditarik ke nilai hari ini, lalu dikura…">Seluruh arus kas ditarik ke nilai hari ini, lalu dikurangi modal awal. Sisanya adalah tambahan kekayaan yang benar-benar didapat setelah biaya modal terpenuhi.</p>
 
     <div class="gambar-kotak"><svg id="svgNpv" viewBox="0 0 660 300"></svg></div>
-    <table class="data" id="tabelNpv"></table>
+    <div class="tabel-gulir"><table class="data" id="tabelNpv"></table></div>
     <div class="langkah-hitung" id="hitungNpv"></div>
   </div>
 
   <!-- ============ IRR ============ -->
   <div class="kotak-materi" id="irr">
-    <h3 data-materi="internal-rate-of-return.judul" data-label="Internal Rate of Return">Internal Rate of Return</h3>
+    <h2 data-materi="internal-rate-of-return.judul" data-label="Internal Rate of Return">Internal Rate of Return</h2>
     <p data-materi="internal-rate-of-return.1" data-label="Tingkat diskonto yang membuat NPV tepat nol. Tidak ada…">Tingkat diskonto yang membuat NPV tepat nol. Tidak ada rumus langsungnya, sehingga nilainya dicari dengan cara trial and error: ambil dua tingkat diskonto, hitung NPV masing-masing, lalu tarik garis lurus di antaranya untuk menebak di mana NPV menyentuh nol.</p>
 
     <div class="kendali">
@@ -197,18 +135,18 @@
       </label>
     </div>
 
-    <h4 data-materi="garis-bantu-interpolasi.judul" data-label="Garis bantu interpolasi">Garis bantu interpolasi</h4>
+    <h3 data-materi="garis-bantu-interpolasi.judul" data-label="Garis bantu interpolasi">Garis bantu interpolasi</h3>
     <div class="gambar-kotak"><svg id="svgGaris" viewBox="0 0 660 200"></svg></div>
     <div class="langkah-hitung" id="hitungIrr"></div>
 
-    <h4 data-materi="kalau-npv-digambar-untuk.judul" data-label="Jika NPV digambar untuk semua tingkat diskonto">Jika NPV digambar untuk semua tingkat diskonto</h4>
+    <h3 data-materi="kalau-npv-digambar-untuk.judul" data-label="Jika NPV digambar untuk semua tingkat diskonto">Jika NPV digambar untuk semua tingkat diskonto</h3>
     <div class="gambar-kotak"><svg id="svgIrr" viewBox="0 0 660 300"></svg></div>
     <p class="catatan" id="catatanIrr"></p>
   </div>
 
   <!-- ============ PI ============ -->
   <div class="kotak-materi" id="pi">
-    <h3 data-materi="profitability-index.judul" data-label="Profitability Index">Profitability Index</h3>
+    <h2 data-materi="profitability-index.judul" data-label="Profitability Index">Profitability Index</h2>
     <p data-materi="profitability-index.1" data-label="Nilai sekarang dari seluruh arus kas dibagi modal awal.…">Nilai sekarang dari seluruh arus kas dibagi modal awal. Menjawab pertanyaan berapa rupiah manfaat yang didapat untuk tiap satu rupiah yang ditanam.</p>
     <div class="langkah-hitung" id="hitungPi"></div>
     <p class="catatan" data-materi="profitability-index.2" data-label="PI dan NPV selalu sepakat: bila NPV di atas nol, PI pas…">PI dan NPV selalu sepakat: bila NPV di atas nol, PI pasti di atas satu. Bedanya, NPV menyebut jumlah uangnya, sedangkan PI menyebut perbandingannya, sehingga lebih enak digunakan membandingkan proyek yang modalnya berbeda jauh.</p>
@@ -216,9 +154,9 @@
 
   <!-- ============ KESIMPULAN ============ -->
   <div class="kotak-materi" id="putusan">
-    <h3 data-materi="kesimpulan.judul" data-label="Kesimpulan">Kesimpulan</h3>
+    <h2 data-materi="kesimpulan.judul" data-label="Kesimpulan">Kesimpulan</h2>
     <p data-materi="kesimpulan.1" data-label="Kedua proyek dinilai dengan seluruh alat ukur pada angk…">Kedua proyek dinilai dengan seluruh alat ukur pada angka yang sedang digunakan di atas.</p>
-    <table class="putusan" id="tabelPutusan"></table>
+    <div class="tabel-gulir"><table class="putusan" id="tabelPutusan"></table></div>
     <p class="catatan" id="catatanPutusan"></p>
 
     <div class="dua">
@@ -229,7 +167,7 @@
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 

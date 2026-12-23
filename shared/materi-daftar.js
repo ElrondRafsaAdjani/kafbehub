@@ -20,7 +20,6 @@ window.KAFBE_MATERI_DAFTAR = [
   {
     kode: 'pemi',
     nama: 'Pengantar Mikroekonomi',
-    ikon: '📊',
     topik: [
       { kunci:'pemi-supply-demand',  nama:'Grafik Supply dan Demand' },
       { kunci:'pemi-shift-movement', nama:'Shift dan Movement' },
@@ -31,7 +30,6 @@ window.KAFBE_MATERI_DAFTAR = [
   {
     kode: 'mki',
     nama: 'Manajemen Keuangan dan Investasi',
-    ikon: '💰',
     topik: [
       { kunci:'mki-time-value',        nama:'Time Value of Money' },
       { kunci:'mki-valuasi-obligasi',  nama:'Valuasi Obligasi' },
@@ -42,7 +40,6 @@ window.KAFBE_MATERI_DAFTAR = [
   {
     kode: 'mo',
     nama: 'Manajemen Operasi',
-    ikon: '🏭',
     topik: [
       { kunci:'mo-lintasan-kritis', nama:'Critical Path' },
       { kunci:'mo-crashing',        nama:'Crashing' }
@@ -51,7 +48,6 @@ window.KAFBE_MATERI_DAFTAR = [
   {
     kode: 'stat2',
     nama: 'Statistika 2',
-    ikon: '📐',
     topik: [
       { kunci:'stat2-kurva-normal', nama:'Kurva Normal' },
       { kunci:'stat2-nilai-z',      nama:'Nilai Z dan Tabel Z' }
@@ -60,7 +56,6 @@ window.KAFBE_MATERI_DAFTAR = [
   {
     kode: 'si',
     nama: 'Sistem Informasi',
-    ikon: '🗂️',
     topik: [
       { kunci:'si-flowchart-popuri', nama:'Flowchart Proses Bisnis: Popuri Inc.' }
     ]

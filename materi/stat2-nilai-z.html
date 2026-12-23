@@ -8,118 +8,25 @@
 <title>Nilai Z dan Tabel Z - Statistika 2 - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-
-  .lompat{display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 6px;}
-  .lompat a{
-    font-weight:700; font-size:0.86rem; padding:9px 16px; border-radius:100px;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
-    text-decoration:none; transition:border-color .15s, color .15s;
-  }
-  .lompat a:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-
-  .kotak-materi{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    box-shadow:var(--shadow); padding:26px; margin-top:22px;
-  }
-  .kotak-materi h3{font-size:1.2rem; margin-bottom:6px;}
-  .kotak-materi > p{color:var(--ink-soft); font-size:0.94rem; line-height:1.65; margin:0 0 16px; max-width:74ch;}
-  .kotak-materi h4{font-size:0.98rem; margin:22px 0 8px; color:var(--owl-dark2);}
-
-  .rumus{
-    display:inline-block; background:var(--bg-deep); border-radius:14px;
-    padding:14px 20px; font-size:1.15rem; color:var(--owl-dark2);
-    font-family:'Baloo 2', serif; margin:4px 0 10px;
-  }
-  .rumus .pecahan{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 4px;}
-  .rumus .pecahan .atas{border-bottom:2px solid var(--owl-dark2); padding:0 8px 2px;}
-  .rumus .pecahan .bawah{padding:2px 8px 0;}
-  .ket{font-size:0.88rem; color:var(--ink-soft); line-height:1.7;}
-  .ket b{color:var(--owl-dark2);}
-
-  /* ---------- Kurva ---------- */
-  .kurva-kotak{background:var(--bg-deep); border-radius:18px; padding:14px; margin:8px 0 4px;}
-  .kurva-kotak svg{width:100%; height:auto; aspect-ratio:460/210; display:block;}
-
-  /* ---------- Kendali ---------- */
-  .kendali{display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px;}
-  .kendali label{display:flex; flex-direction:column; gap:5px; font-size:0.8rem; font-weight:700; color:var(--owl-dark2); flex:1 1 130px;}
-  .kendali input[type=range]{width:100%;}
-  .kendali input[type=text], .kendali input[type=number], .kendali select{
-    font-family:'Plus Jakarta Sans'; font-size:0.92rem; padding:9px 12px;
-    border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); width:100%;
-  }
-  .nilai-besar{font-family:'Baloo 2'; font-size:1.5rem; color:var(--gold-deep); font-weight:800;}
-
+  /* Gaya bersama halaman materi ada di styles.css bagian 8 dan 9.
+     Yang ditulis di sini hanya milik halaman ini sendiri. */
   /* ---------- Tabel Z ---------- */
   .tabel-bungkus{
-    max-height:420px; overflow:auto; border:1px solid var(--line);
+    max-height:440px; overflow:auto; border:1px solid var(--line-kuat);
     border-radius:var(--radius-md); background:var(--surface); margin-top:12px;
   }
-  table.tz{border-collapse:separate; border-spacing:0; font-size:0.78rem; width:100%; min-width:620px;}
-  table.tz th, table.tz td{padding:6px 7px; text-align:center; white-space:nowrap;}
-  table.tz thead th{
-    position:sticky; top:0; z-index:2; background:var(--owl-dark2); color:#fff;
-    font-weight:700; font-size:0.74rem;
-  }
-  table.tz tbody th{
-    position:sticky; left:0; z-index:1; background:var(--bg-deep);
-    color:var(--owl-dark2); font-weight:800;
-  }
-  table.tz td{border-bottom:1px solid var(--line); cursor:pointer; font-variant-numeric:tabular-nums;}
-  table.tz td:hover{background:var(--bg-deep);}
-  table.tz td.pilih{background:var(--gold); color:var(--owl-dark2); font-weight:800;}
-  table.tz tr.baris-aktif th, table.tz tr.baris-aktif td{background:#FDF3DE;}
-  table.tz tr.baris-aktif td.pilih{background:var(--gold);}
+  table.tz{border-collapse:separate; border-spacing:0; font-size:0.86rem; width:100%; min-width:660px; font-variant-numeric:tabular-nums;}
+  table.tz th, table.tz td{padding:7px; text-align:center; white-space:nowrap;}
+  table.tz thead th{position:sticky; top:0; z-index:2; background:var(--owl-dark2); color:var(--surface); font-weight:700;}
+  table.tz tbody th{position:sticky; left:0; z-index:1; background:var(--bg-deep); color:var(--owl-dark2); font-weight:700;}
+  table.tz td{border-bottom:1px solid var(--line); cursor:pointer;}
+  table.tz td:hover{background:var(--biru-latar);}
+  table.tz tr.baris-aktif th, table.tz tr.baris-aktif td, table.tz td.kolom-aktif{background:var(--sorot);}
+  table.tz td.pilih, table.tz tr.baris-aktif td.pilih{background:var(--gold); color:var(--owl-dark2); font-weight:700;}
   table.tz thead th.kolom-aktif{background:var(--gold-deep);}
-  table.tz td.kolom-aktif{background:#FDF3DE;}
-
-  .bacaan{
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    background:var(--bg-deep); border-radius:14px; padding:14px 18px; margin-top:14px;
-  }
-  .bacaan .besar{font-family:'Baloo 2'; font-size:1.6rem; font-weight:800; color:var(--owl-dark2);}
-  .bacaan .panah{color:var(--ink-soft); font-size:1.2rem;}
-  .bacaan .hasil{font-family:'Baloo 2'; font-size:1.6rem; font-weight:800; color:var(--gold-deep);}
-  .bacaan .arti{font-size:0.86rem; color:var(--ink-soft); line-height:1.5;}
-
-  /* ---------- Langkah membaca tabel ---------- */
-  ol.langkah{margin:0; padding-left:22px; color:var(--ink-soft); font-size:0.92rem; line-height:1.75;}
-  ol.langkah b{color:var(--owl-dark2);}
-  ol.langkah code{
-    font-family:ui-monospace, Menlo, Consolas, monospace; font-size:0.86em;
-    background:var(--bg-deep); padding:1px 6px; border-radius:5px; color:var(--owl-dark2);
-  }
-
-  /* ---------- Latihan ---------- */
-  .pilih-soal{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
-  .pilih-soal button{
-    font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.82rem;
-    padding:8px 14px; border-radius:100px; cursor:pointer;
-    background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
-  }
-  .pilih-soal button:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-  .pilih-soal button.aktif{background:var(--owl-dark2); color:#fff; border-color:var(--owl-dark2);}
-
-  .hitungan{
-    background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--gold);
-    border-radius:var(--radius-md); padding:16px 18px; margin-top:14px;
-    font-size:0.94rem; line-height:1.9; color:var(--ink);
-  }
-  .hitungan .baris-hitung{font-family:'Baloo 2'; font-size:1.05rem; color:var(--owl-dark2);}
-  .hitungan .jawab{font-family:'Baloo 2'; font-size:1.3rem; font-weight:800; color:var(--gold-deep); margin-top:6px;}
-  .hitungan .salah{color:#B03B37; font-size:0.9rem;}
-
-  .fakta{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:12px; margin-top:14px;}
-  .fakta div{
-    background:var(--bg-deep); border-radius:14px; padding:14px 16px;
-    font-size:0.88rem; line-height:1.6; color:var(--ink-soft);
-  }
-  .fakta b{display:block; color:var(--owl-dark2); font-size:0.95rem; margin-bottom:3px;}
 </style>
 
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
@@ -157,12 +64,11 @@
   </symbol>
 </svg>
 
-<section class="wrap wrap-sedang" style="padding-top:32px; padding-bottom:70px;">
+<section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="stat2.html">← Kembali ke Statistika 2</a>
 
-  <div class="section-head" style="margin-top:18px;">
-    <span class="kicker">Statistika 2</span>
-    <h2 data-materi="nilai-z-dan-tabel.judul" data-label="Nilai Z dan Tabel Z">Nilai Z dan Tabel Z</h2>
+  <div class="section-head">
+    <h1 data-materi="nilai-z-dan-tabel.judul" data-label="Nilai Z dan Tabel Z">Nilai Z dan Tabel Z</h1>
     <p data-materi="nilai-z-dan-tabel.1" data-label="Mengubah nilai apa pun menjadi nilai z, membaca tabelny…">Mengubah nilai apa pun menjadi nilai z, membaca tabelnya, lalu menghitung peluang dari luas di bawah kurva.</p>
   </div>
 
@@ -176,7 +82,7 @@
 
   <!-- ============ 1. KONSEP ============ -->
   <div class="kotak-materi" id="konsep">
-    <h3 data-materi="1-kenapa-harus-diubah.judul" data-label="1. Kenapa harus diubah jadi nilai z">1. Kenapa harus diubah jadi nilai z</h3>
+    <h2 data-materi="1-kenapa-harus-diubah.judul" data-label="1. Kenapa harus diubah jadi nilai z">1. Kenapa harus diubah jadi nilai z</h2>
     <p data-materi="1-kenapa-harus-diubah.1" data-label="Tinggi badan, nilai ujian, dan berat beras punya satuan…">Tinggi badan, nilai ujian, dan berat beras punya satuan yang berbeda-beda, jadi tidak mungkin dibuatkan tabel satu per satu. Nilai z menyeragamkan semuanya menjadi satu pertanyaan: <strong>berapa simpangan baku jaraknya dari rata-rata?</strong></p>
 
     <div class="rumus">
@@ -187,7 +93,7 @@
       <b>x</b> = nilai variabel &nbsp;·&nbsp; <b>μ</b> = rata-rata populasi &nbsp;·&nbsp; <b>σ</b> = simpangan baku populasi
     </p>
 
-    <h4 data-materi="geser-sendiri-angkanya.judul" data-label="Geser sendiri angkanya">Geser sendiri angkanya</h4>
+    <h3 data-materi="geser-sendiri-angkanya.judul" data-label="Geser sendiri angkanya">Geser sendiri angkanya</h3>
     <div class="kendali">
       <label>Nilai x <span id="lblX" class="nilai-besar">80</span>
         <input type="range" id="inX" min="20" max="140" step="1" value="80" />
@@ -217,7 +123,7 @@
 
   <!-- ============ 2. CARA MEMBACA TABEL ============ -->
   <div class="kotak-materi" id="membaca">
-    <h3 data-materi="2-cara-membaca-tabel.judul" data-label="2. Cara membaca tabel Z">2. Cara membaca tabel Z</h3>
+    <h2 data-materi="2-cara-membaca-tabel.judul" data-label="2. Cara membaca tabel Z">2. Cara membaca tabel Z</h2>
     <p data-materi="2-cara-membaca-tabel.1" data-label="Berikut cara membaca tabel Z, dengan contoh z = 1,45.">Berikut cara membaca tabel Z, dengan contoh <strong>z = 1,45</strong>.</p>
 
     <ol class="langkah">
@@ -236,7 +142,7 @@
 
   <!-- ============ 3. TABEL Z ============ -->
   <div class="kotak-materi" id="tabel">
-    <h3 data-materi="3-tabel-z.judul" data-label="3. Tabel Z">3. Tabel Z</h3>
+    <h2 data-materi="3-tabel-z.judul" data-label="3. Tabel Z">3. Tabel Z</h2>
     <p data-materi="3-tabel-z.1" data-label="Isi tabel ini adalah luas dari 0 sampai z. Klik sel man…">Isi tabel ini adalah <strong>luas dari 0 sampai z</strong>. Klik sel mana pun untuk melihat letaknya pada kurva, atau ketik nilai z untuk langsung menemukannya.</p>
 
     <div class="kendali" style="max-width:280px;">
@@ -261,7 +167,7 @@
 
   <!-- ============ 4. LATIHAN ============ -->
   <div class="kotak-materi" id="latihan">
-    <h3 data-materi="4-menghitung-sendiri.judul" data-label="4. Menghitung sendiri">4. Menghitung sendiri</h3>
+    <h2 data-materi="4-menghitung-sendiri.judul" data-label="4. Menghitung sendiri">4. Menghitung sendiri</h2>
     <p data-materi="4-menghitung-sendiri.1" data-label="Pilih bentuk soalnya, isi angkanya, lalu lihat langkah…">Pilih bentuk soalnya, isi angkanya, lalu lihat langkah pengerjaannya. Tombol di bawah berisi soal-soal dari buku asistensi.</p>
 
     <div class="kendali">
@@ -280,7 +186,7 @@
           <option value="absLebih">P(|Z| &gt; z)</option>
         </select>
       </label>
-      <label id="wadahA">Nilai <span id="namaA">z</span>
+      <label id="wadahA"><span>Nilai <span id="namaA">z</span></span>
         <input type="text" id="inA" value="1,45" inputmode="decimal" />
       </label>
       <label id="wadahB" hidden>Nilai b
@@ -299,24 +205,24 @@
 
   <!-- ============ 5. PENDEKATAN ============ -->
   <div class="kotak-materi" id="pendekatan">
-    <h3 data-materi="5-poisson-dan-binomial.judul" data-label="5. Poisson dan Binomial yang didekati Normal">5. Poisson dan Binomial yang didekati Normal</h3>
+    <h2 data-materi="5-poisson-dan-binomial.judul" data-label="5. Poisson dan Binomial yang didekati Normal">5. Poisson dan Binomial yang didekati Normal</h2>
     <p data-materi="5-poisson-dan-binomial.1" data-label="Jika datanya mencacah dan jumlahnya besar, distribusi…">Jika datanya mencacah dan jumlahnya besar, distribusi Poisson dan Binomial bentuknya sudah mirip kurva normal, sehingga boleh dihitung menggunakan tabel Z yang sama.</p>
 
-    <h4 data-materi="poisson-normal.judul" data-label="Poisson ≈ Normal">Poisson ≈ Normal</h4>
+    <h3 data-materi="poisson-normal.judul" data-label="Poisson ≈ Normal">Poisson ≈ Normal</h3>
     <div class="rumus">
       Z =
       <span class="pecahan"><span class="atas">a ± 0,5 &minus; λ</span><span class="bawah">√λ</span></span>
     </div>
     <p class="ket" data-materi="poisson-normal.1" data-label="λ = rata-rata"><b>λ</b> = rata-rata</p>
 
-    <h4 data-materi="binomial-normal.judul" data-label="Binomial ≈ Normal">Binomial ≈ Normal</h4>
+    <h3 data-materi="binomial-normal.judul" data-label="Binomial ≈ Normal">Binomial ≈ Normal</h3>
     <div class="rumus">
       Z =
       <span class="pecahan"><span class="atas">a ± 0,5 &minus; n·p</span><span class="bawah">√(n·p(1&minus;p))</span></span>
     </div>
     <p class="ket" data-materi="binomial-normal.1" data-label="n = banyaknya percobaan · p = peluang"><b>n</b> = banyaknya percobaan &nbsp;·&nbsp; <b>p</b> = peluang</p>
 
-    <h4 data-materi="kenapa-ada-0-5.judul" data-label="Kenapa ada ± 0,5">Kenapa ada ± 0,5</h4>
+    <h3 data-materi="kenapa-ada-0-5.judul" data-label="Kenapa ada ± 0,5">Kenapa ada ± 0,5</h3>
     <p data-materi="kenapa-ada-0-5.1" data-label="Poisson dan Binomial mencacah dengan bilangan bulat, se…">Poisson dan Binomial mencacah dengan bilangan bulat, sedangkan kurva normal menerima nilai pecahan mana pun. Angka <strong>0,5</strong> menambal celah di antara dua bilangan bulat itu, dan disebut <strong>faktor koreksi</strong>.</p>
     <div class="fakta">
       <div><b>Gunakan &minus; 0,5</b>Bila yang dicari termasuk batasnya ke arah kanan, misalnya <strong>P(X ≥ a)</strong>.</div>
@@ -327,7 +233,7 @@
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 

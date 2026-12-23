@@ -8,151 +8,32 @@
 <title>Crashing - Manajemen Operasi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-
-  .story-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:28px; box-shadow:var(--shadow); margin-top:22px;
-  }
-  @media (max-width:600px){ .story-card{padding:18px;} }
-
-  .chapter-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:22px;}
-  .chapter-badge{
-    font-family:'Baloo 2'; font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:100px;
-    background:var(--bg-deep); color:var(--owl-dark2);
-  }
-  .progress-dots{display:flex; gap:6px; flex-wrap:wrap;}
-  .progress-dots .dot{width:8px; height:8px; border-radius:50%; background:var(--line); transition:background .2s, transform .2s;}
-  .progress-dots .dot.active{background:var(--gold); transform:scale(1.3);}
-  .progress-dots .dot.done{background:var(--owl-mid);}
-
-  .story-layout{display:grid; grid-template-columns:300px 1fr; gap:26px; align-items:start;}
-  @media (max-width:900px){ .story-layout{display:flex; flex-direction:column; gap:18px;} }
-
-  .owl-panel{display:flex; flex-direction:column; align-items:center; gap:14px;}
-  .owl-panel svg.maskot{width:118px;}
-  .owl-panel .eyes-blink{transform-origin:150px 128px; animation:blink 4.5s ease-in-out infinite;}
-  @media (max-width:900px){ .owl-panel svg.maskot{width:84px;} .owl-panel{gap:10px;} }
-
-  .bubble{
-    position:relative; background:var(--bg-deep); border-radius:18px; padding:16px 18px;
-    font-size:0.94rem; line-height:1.62; color:var(--ink); min-height:132px; width:100%;
-  }
-  .bubble b{color:var(--owl-dark2);}
-  .bubble::before{
-    content:''; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-    border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:9px solid var(--bg-deep);
-  }
-
-  /* Hitungan kandidat ikut terisi mengikuti langkahnya, jadi letaknya
-     berdampingan dengan gambar dan bukan di bagian lain halaman. */
-  .panel-hitung{width:100%; margin-top:2px;}
-  .panel-hitung h4{
-    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;
-    color:var(--gold-deep); margin:0 0 6px;
-  }
-  table.kandidat{width:100%; border-collapse:collapse; font-size:0.82rem;}
-  table.kandidat th{
-    font-size:0.64rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft);
-    text-align:left; padding:5px 7px; border-bottom:1px solid var(--line); font-weight:800;
-  }
-  table.kandidat td{
-    padding:7px; border-bottom:1px solid var(--line); color:var(--ink-soft);
-    font-variant-numeric:tabular-nums;
-  }
-  table.kandidat td:first-child{font-weight:800; color:var(--owl-dark2);}
-  table.kandidat tr.viz-baris{opacity:0; transition:opacity .4s ease;}
-  table.kandidat tr.viz-baris.revealed{opacity:1;}
-  table.kandidat tr.terpilih td{background:#FDF3DE; color:var(--owl-dark2); font-weight:700;}
-  .tanda-pilih{
-    display:inline-block; font-size:0.64rem; font-weight:800; letter-spacing:0.04em;
-    text-transform:uppercase; background:var(--gold); color:var(--owl-dark2);
-    padding:2px 8px; border-radius:100px; margin-left:5px;
-  }
-  .panel-hitung p.catatan{font-size:0.78rem; color:var(--ink-soft); line-height:1.5; margin:8px 0 0;}
-
+  /* Gaya bersama halaman materi ada di styles.css bagian 8 dan 9.
+     Yang ditulis di sini hanya milik halaman ini sendiri. */
   /* Jaringannya lebar dan tidak bisa dipersempit tanpa membuat angkanya
      bertumpuk, jadi di layar sempit digulirkan di dalam kotaknya sendiri.
      Yang bergeser hanya gambarnya, bukan seluruh halaman. */
-  .chart-wrap{background:var(--bg-deep); border-radius:20px; padding:14px; overflow-x:auto;}
-  #jaringSvg{display:block; width:100%; min-width:660px; height:auto; aspect-ratio:720/470;}
+  .chart-wrap{overflow-x:auto;}
+  #jaringSvg{min-width:660px; aspect-ratio:720/470;}
 
-  /* min-width:0 dan max-width:100% WAJIB di sini, jangan dihapus. Anak grid
-     maupun flex menolak menyusut lebih kecil daripada isinya, sehingga gambar
-     yang ber-min-width 660 piksel akan mendorong seluruh halaman ke samping di
-     layar ponsel jika dua aturan ini hilang. */
-  .story-layout > *{min-width:0; max-width:100%;}
+  /* Hitungan kandidat ikut terisi mengikuti langkahnya, jadi letaknya
+     berdampingan dengan gambar dan bukan di bagian lain halaman. */
+  .panel-hitung{margin-top:18px;}
+  .panel-hitung h3{font-size:0.9rem; margin:0 0 4px;}
+  .panel-hitung p.catatan{font-size:0.84rem; line-height:1.5; margin:8px 0 0;}
+  table.kandidat td{color:var(--ink-soft);}
+  table.kandidat tr.viz-baris{opacity:0; transition:opacity .4s ease;}
+  table.kandidat tr.viz-baris.revealed{opacity:1;}
+  table.kandidat tr.terpilih td{background:var(--sorot); color:var(--owl-dark2); font-weight:700;}
 
-  .kotak{transition:opacity .35s ease;}
   .kotak rect.badan{transition:fill .35s ease, stroke .35s ease, stroke-width .35s ease;}
   .panah{transition:stroke .35s ease, stroke-width .35s ease, opacity .35s ease;}
   .viz-hide{opacity:0; transition:opacity .45s ease;}
   .viz-hide.revealed{opacity:1;}
-
-  .nav-row{display:flex; align-items:center; justify-content:space-between; margin-top:24px; gap:12px; flex-wrap:wrap;}
-  .nav-row .spacer{flex:1;}
-
-  .kotak-materi{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    box-shadow:var(--shadow); padding:26px; margin-top:22px;
-  }
-  @media (max-width:600px){ .kotak-materi{padding:18px;} }
-  .kotak-materi h3{font-size:1.2rem; margin-bottom:6px;}
-  .kotak-materi > p{color:var(--ink-soft); font-size:0.94rem; line-height:1.65; margin:0 0 16px; max-width:74ch;}
-  .kotak-materi h4{font-size:0.98rem; margin:22px 0 8px; color:var(--owl-dark2);}
-
-  .rumus{
-    display:inline-flex; align-items:center; gap:10px; background:var(--bg-deep); border-radius:14px;
-    padding:13px 20px; font-size:1rem; color:var(--owl-dark2);
-    font-family:'Baloo 2', serif; margin:4px 8px 8px 0;
-  }
-  .pecahan{display:inline-flex; flex-direction:column; text-align:center; line-height:1.35;}
-  .pecahan .atas{border-bottom:2px solid var(--owl-dark2); padding:0 10px 2px;}
-  .pecahan .bawah{padding:2px 10px 0;}
-
-  .dua{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
-  @media (max-width:760px){ .dua{grid-template-columns:1fr;} }
-  .dua > div{
-    background:var(--bg-deep); border-radius:16px; padding:16px 18px;
-    font-size:0.9rem; line-height:1.65; color:var(--ink-soft);
-  }
-  .dua b{display:block; color:var(--owl-dark2); font-size:1rem; margin-bottom:4px;}
-
-  .langkah-kerja{counter-reset:lk; margin-top:12px; padding:0; list-style:none;}
-  .langkah-kerja li{
-    counter-increment:lk; position:relative; padding:0 0 14px 42px;
-    font-size:0.93rem; line-height:1.65; color:var(--ink-soft);
-  }
-  .langkah-kerja li::before{
-    content:counter(lk); position:absolute; left:0; top:0;
-    width:28px; height:28px; border-radius:50%;
-    background:var(--owl-dark2); color:#fff;
-    font-family:'Baloo 2', serif; font-weight:700; font-size:0.9rem;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .langkah-kerja b{color:var(--owl-dark2);}
-
-  .tabel-gulir{overflow-x:auto; margin-top:14px;}
-  table.ringkas{width:100%; border-collapse:collapse; font-size:0.9rem; min-width:540px;}
-  table.ringkas th, table.ringkas td{padding:9px 11px; border-bottom:1px solid var(--line); text-align:left;}
-  table.ringkas th{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-deep); white-space:nowrap;}
-  table.ringkas td{font-variant-numeric:tabular-nums;}
-  table.ringkas td:first-child{font-weight:800; color:var(--owl-dark2);}
-  table.ringkas tr.kritis td{background:#FDF3DE; font-weight:600;}
-  .tanda-kritis{
-    display:inline-block; font-size:0.7rem; font-weight:800; letter-spacing:0.04em;
-    text-transform:uppercase; background:var(--gold); color:var(--owl-dark2);
-    padding:2px 9px; border-radius:100px; margin-left:6px;
-  }
-  .jawaban-akhir{
-    background:var(--bg-deep); border-radius:16px; padding:18px 20px; margin-top:14px;
-    font-size:0.95rem; line-height:1.7; color:var(--ink);
-  }
-  .jawaban-akhir b{color:var(--owl-dark2);}
+  table.ringkas tr.kritis td{background:var(--sorot); font-weight:600;}
 </style>
 
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
@@ -198,12 +79,11 @@
   </symbol>
 </svg>
 
-<section class="wrap wrap-sedang" style="padding-top:32px; padding-bottom:70px;">
+<section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="mo.html">← Kembali ke Manajemen Operasi</a>
 
-  <div class="section-head" style="margin-top:18px;">
-    <span class="kicker">Manajemen Operasi</span>
-    <h2 data-materi="crashing.judul" data-label="Crashing">Crashing</h2>
+  <div class="section-head">
+    <h1 data-materi="crashing.judul" data-label="Crashing">Crashing</h1>
     <p data-materi="crashing.1" data-label="Mempercepat proyek dengan tambahan biaya paling kecil.…">Mempercepat proyek dengan tambahan biaya paling kecil. Lanjutan langsung dari topik critical path.</p>
   </div>
 
@@ -211,7 +91,7 @@
 
   <!-- ============ 1. KONSEP ============ -->
   <div class="kotak-materi">
-    <h3 data-materi="konsep-crashing.judul" data-label="Konsep crashing">Konsep crashing</h3>
+    <h2 data-materi="konsep-crashing.judul" data-label="Konsep crashing">Konsep crashing</h2>
     <p data-materi="konsep-crashing.1" data-label="Proyek kadang harus selesai lebih cepat daripada jadwal…">Proyek kadang harus selesai lebih cepat daripada jadwal normalnya. Percepatan itu tidak gratis. Menambah tenaga kerja, menambah jam lembur, atau menyewa alat tambahan membuat biaya aktivitas naik. <b>Crashing</b> adalah cara memilih aktivitas mana yang dipercepat supaya target waktu tercapai dengan tambahan biaya sekecil mungkin.</p>
     <p data-materi="konsep-crashing.2" data-label="Setiap aktivitas punya dua pasang angka. Normal time de…">Setiap aktivitas punya dua pasang angka. Normal time dengan normal cost adalah keadaan biasa. Crash time dengan crash cost adalah keadaan paling cepat yang masih mungkin, beserta biayanya. Crash time tidak bisa ditembus, jadi sebuah aktivitas punya batas berapa minggu ia bisa dipangkas.</p>
 
@@ -224,7 +104,7 @@
         Percepatan diambil satu minggu demi satu minggu, bukan langsung sekaligus.</div>
     </div>
 
-    <h4 data-materi="crash-cost-per-period.judul" data-label="Crash cost per period">Crash cost per period</h4>
+    <h3 data-materi="crash-cost-per-period.judul" data-label="Crash cost per period">Crash cost per period</h3>
     <p data-materi="crash-cost-per-period.1" data-label="Angka ini menunjukkan berapa tambahan biaya untuk mempe…">Angka ini menunjukkan berapa tambahan biaya untuk mempercepat sebuah aktivitas selama satu minggu. Inilah alat pembanding antar kandidat.</p>
 
     <div class="rumus">
@@ -235,7 +115,7 @@
       </span>
     </div>
 
-    <h4 data-materi="syarat-sebuah-aktivitas-boleh.judul" data-label="Syarat sebuah aktivitas boleh dipercepat">Syarat sebuah aktivitas boleh dipercepat</h4>
+    <h3 data-materi="syarat-sebuah-aktivitas-boleh.judul" data-label="Syarat sebuah aktivitas boleh dipercepat">Syarat sebuah aktivitas boleh dipercepat</h3>
     <p data-materi="syarat-sebuah-aktivitas-boleh.1" data-label="Aktivitas kritis belum tentu boleh dipercepat. Sebelum…">Aktivitas kritis belum tentu boleh dipercepat. Sebelum biayanya dibandingkan, waktunya diperiksa dulu terhadap permintaan soal. Jika soal meminta percepatan dua minggu, normal time harus sanggup dikurangi crash time sebanyak dua kali tanpa menjadi negatif.</p>
 
     <div class="rumus"><span>normal time − crash time − crash time ≥ 0</span></div>
@@ -245,7 +125,7 @@
 
   <!-- ============ 2. CARA MENGERJAKAN ============ -->
   <div class="kotak-materi">
-    <h3 data-materi="cara-mengerjakan.judul" data-label="Cara mengerjakan">Cara mengerjakan</h3>
+    <h2 data-materi="cara-mengerjakan.judul" data-label="Cara mengerjakan">Cara mengerjakan</h2>
     <p data-materi="cara-mengerjakan.1" data-label="Urutan ini digunakan setelah critical path dan waktu peny…">Urutan ini digunakan setelah critical path dan waktu penyelesaian normalnya sudah diketahui.</p>
 
     <ol class="langkah-kerja">
@@ -257,7 +137,7 @@
       <li><b>Ulangi sampai target tercapai.</b> Biaya total baru adalah biaya normal ditambah seluruh tambahan biaya percepatan. Jika tidak ada kandidat yang lolos pemeriksaan, permintaan percepatannya tidak bisa dipenuhi dan biayanya tetap sebesar biaya normal.</li>
     </ol>
 
-    <h4 data-materi="kekeliruan-yang-sering-muncul.judul" data-label="Kekeliruan yang sering muncul">Kekeliruan yang sering muncul</h4>
+    <h3 data-materi="kekeliruan-yang-sering-muncul.judul" data-label="Kekeliruan yang sering muncul">Kekeliruan yang sering muncul</h3>
     <div class="dua">
       <div><b>Mempercepat aktivitas yang tidak kritis</b>
         Biaya bertambah tanpa memajukan tanggal selesai. Periksa dulu slack-nya sebelum memilih.</div>
@@ -268,7 +148,7 @@
 
   <!-- ============ 3. SOAL ============ -->
   <div class="kotak-materi">
-    <h3 data-materi="soalnya.judul" data-label="Soal">Soal</h3>
+    <h2 data-materi="soalnya.judul" data-label="Soal">Soal</h2>
     <p data-materi="soalnya.1" data-label="Soal ini lanjutan dari proyek peningkatan kualitas kema…">Soal ini lanjutan dari proyek peningkatan kualitas kemasan milik Perusahaan MJ. Dari topik critical path sudah diketahui critical path-nya Start, A, D, G, Finish dengan waktu penyelesaian normal 21 minggu dan biaya total $3.540.</p>
     <p data-materi="soalnya.2" data-label="Pertanyaannya: jika perusahaan ingin mempercepat proye…"><b>Pertanyaannya:</b> jika perusahaan ingin mempercepat proyek selama dua minggu, aktivitas apa yang harus dipercepat dan berapa biaya total yang baru.</p>
 
@@ -287,10 +167,10 @@
 
     <div class="story-layout">
       <div class="owl-panel">
-        <svg class="maskot" viewBox="0 0 300 300"><use href="#kafbe-owl"/></svg>
+        <p class="owl-kepala"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>Si Hantu Biru</p>
         <div class="bubble" id="bubbleText"></div>
         <div class="panel-hitung">
-          <h4 data-materi="hitungan-kandidat.judul" data-label="Hitungan kandidat">Hitungan kandidat</h4>
+          <h3 data-materi="hitungan-kandidat.judul" data-label="Hitungan kandidat">Hitungan kandidat</h3>
           <table class="kandidat" id="tabelKandidat"></table>
           <p class="catatan" id="catatanKandidat">Isinya menyusul mengikuti langkahnya.</p>
         </div>
@@ -303,36 +183,36 @@
 
     <div class="nav-row">
       <button type="button" class="btn btn-ghost" id="btnPrev">← Sebelumnya</button>
-      <div class="spacer"></div>
-      <button type="button" class="btn btn-ghost" id="btnRestart">🔁 Ulangi dari Awal</button>
+      <div class="spacer"><span>Tombol panah pada papan ketik juga bisa digunakan</span></div>
+      <button type="button" class="btn btn-ghost" id="btnRestart">Ulangi dari Awal</button>
       <button type="button" class="btn btn-primary" id="btnNext">Lanjut →</button>
     </div>
   </div>
 
   <!-- ============ 4. JAWABAN ============ -->
   <div class="kotak-materi">
-    <h3 data-materi="jawabannya.judul" data-label="Jawabannya">Jawabannya</h3>
+    <h2 data-materi="jawabannya.judul" data-label="Jawabannya">Jawabannya</h2>
     <p data-materi="jawabannya.1" data-label="Seluruh angka di bawah ini dihitung ulang oleh halaman…">Seluruh angka di bawah ini dihitung ulang oleh halaman dari data soal, bukan diketik satu per satu.</p>
 
-    <h4 data-materi="crash-cost-per-period.judulb" data-label="Crash cost per period tiap kandidat">Crash cost per period tiap kandidat</h4>
+    <h3 data-materi="crash-cost-per-period.judulb" data-label="Crash cost per period tiap kandidat">Crash cost per period tiap kandidat</h3>
     <div class="tabel-gulir">
       <table class="ringkas" id="tabelJawab"></table>
     </div>
 
-    <h4 data-materi="kesimpulannya.judul" data-label="Kesimpulannya">Kesimpulannya</h4>
+    <h3 data-materi="kesimpulannya.judul" data-label="Kesimpulannya">Kesimpulannya</h3>
     <div class="jawaban-akhir" id="jawabanAkhir"></div>
 
-    <h4 data-materi="kalau-menemukan-jawaban-yang.judul" data-label="Jika menemukan jawaban yang berbeda">Jika menemukan jawaban yang berbeda</h4>
+    <h3 data-materi="kalau-menemukan-jawaban-yang.judul" data-label="Jika menemukan jawaban yang berbeda">Jika menemukan jawaban yang berbeda</h3>
     <p style="margin:0;" data-materi="kalau-menemukan-jawaban-yang.1" data-label="Ada kunci yang beredar dengan jawaban D dipercepat dua…">Ada kunci yang beredar dengan jawaban D dipercepat dua kali dan biaya total $3.570. Jawaban itu menggunakan pembacaan syarat yang berbeda dan tidak sejalan dengan syarat yang digunakan di halaman ini, sebab dengan pemeriksaan di atas D pun hasilnya negatif. Jika di kelas Anda digunakan syarat yang lain, ikuti yang disepakati pengajarnya dan bandingkan cara pemeriksaannya.</p>
 
-    <h4 data-materi="kembali-ke-topik-sebelumnya.judul" data-label="Kembali ke topik sebelumnya">Kembali ke topik sebelumnya</h4>
+    <h3 data-materi="kembali-ke-topik-sebelumnya.judul" data-label="Kembali ke topik sebelumnya">Kembali ke topik sebelumnya</h3>
     <p style="margin:0 0 16px;" data-materi="kembali-ke-topik-sebelumnya.1" data-label="Critical path dan waktu penyelesaian normal yang dipaka…">Critical path dan waktu penyelesaian normal yang digunakan di halaman ini berasal dari topik sebelumnya, lengkap dengan cara menggambar jaringan dan menghitung slack-nya.</p>
     <a href="mo-lintasan-kritis.html" class="btn btn-ghost">← Buka Critical Path</a>
   </div>
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 
@@ -536,7 +416,7 @@
       + '<rect class="badan" x="' + x + '" y="' + y + '" width="' + LEBAR_KOTAK + '" height="' + TINGGI_KOTAK + '" rx="14" '
         + 'fill="var(--surface)" stroke="var(--owl-dark2)" stroke-width="2"/>'
       + '<text x="' + a.cx + '" y="' + (a.cy - 4) + '" text-anchor="middle" '
-        + 'font-family="Baloo 2" font-weight="800" font-size="18" fill="var(--owl-dark2)">' + a.id + '</text>'
+        + 'font-family="Plus Jakarta Sans" font-weight="800" font-size="18" fill="var(--owl-dark2)">' + a.id + '</text>'
       + '<text id="dur' + a.id + '" x="' + a.cx + '" y="' + (a.cy + 18) + '" text-anchor="middle" '
         + 'font-size="12.5" font-weight="700" fill="var(--ink-soft)"></text>'
       + '</g>';
@@ -556,9 +436,9 @@
       + '</defs>';
 
     s += '<circle cx="70" cy="215" r="26" fill="var(--owl-dark2)"/>'
-       + '<text x="70" y="220" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="13" fill="#fff">Start</text>';
+       + '<text x="70" y="220" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="13" fill="#fff">Start</text>';
     s += '<circle cx="665" cy="215" r="26" fill="var(--owl-dark2)"/>'
-       + '<text x="665" y="220" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="12" fill="#fff">Finish</text>';
+       + '<text x="665" y="220" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="12" fill="#fff">Finish</text>';
 
     AKTIVITAS.filter(function(a){ return a.pendahulu.length === 0; }).forEach(function(a){
       s += panah(98, 215, a.cx - LEBAR_KOTAK/2 - 6, a.cy, 'panahStart' + a.id);
@@ -589,7 +469,7 @@
        + '<text x="36" y="409" font-size="10.5" font-weight="800" fill="var(--ink-soft)" letter-spacing="0.6">PANJANG TIAP JALUR</text>'
        + JALUR.map(function(j, i){
            return '<text id="barisJalur' + i + '" x="36" y="' + (428 + i*16) + '" font-size="12" font-weight="700" '
-             + 'font-family="Baloo 2" fill="var(--ink-soft)"></text>';
+             + 'font-family="Plus Jakarta Sans" fill="var(--ink-soft)"></text>';
          }).join('')
        + '</g>';
 
@@ -597,14 +477,14 @@
     s += '<g id="papanWaktu">'
        + '<rect x="336" y="390" width="170" height="74" rx="14" fill="var(--owl-dark2)"/>'
        + '<text x="421" y="414" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B7DAE8">LAMA PROYEK</text>'
-       + '<text id="nilaiWaktu" x="421" y="442" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="21" fill="#fff"></text>'
+       + '<text id="nilaiWaktu" x="421" y="442" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="21" fill="#fff"></text>'
        + '</g>';
 
     // Papan biaya total
     s += '<g id="papanBiaya">'
        + '<rect x="522" y="390" width="178" height="74" rx="14" fill="var(--gold)"/>'
        + '<text x="611" y="414" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--owl-dark2)">BIAYA TOTAL</text>'
-       + '<text id="nilaiBiaya" x="611" y="442" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="21" fill="var(--owl-dark2)"></text>'
+       + '<text id="nilaiBiaya" x="611" y="442" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="21" fill="var(--owl-dark2)"></text>'
        + '</g>';
 
     svg.innerHTML = s;

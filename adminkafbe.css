@@ -25,31 +25,32 @@
 .ak-gembok{
   display:flex; align-items:flex-start; gap:12px;
   border-radius:var(--radius-md); padding:14px 18px; margin-bottom:20px;
-  font-size:0.9rem; line-height:1.6; border-left:5px solid transparent;
+  font-size:0.9rem; line-height:1.6; border-left:3px solid transparent;
 }
 .ak-gembok strong{display:block; font-size:0.96rem; margin-bottom:2px;}
-.ak-gembok-terkunci{background:#FDEEDB; border-left-color:var(--gold-deep); color:#7A5410;}
-.ak-gembok-terbuka {background:#E1F5E9; border-left-color:#1E7A44; color:#14532D;}
+.ak-gembok-terkunci{background:var(--hati-latar); border-left-color:var(--gold-deep); color:var(--hati);}
+.ak-gembok-terbuka {background:var(--baik-latar); border-left-color:var(--baik); color:var(--baik);}
 .ak-gembok .btn{margin-left:auto; flex:none;}
+@media (max-width:620px){ .ak-gembok{flex-wrap:wrap;} .ak-gembok .btn{margin-left:0;} }
 
 .ak-lampu{
-  font-size:0.74rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
-  padding:4px 10px; border-radius:100px; white-space:nowrap;
+  font-size:0.78rem; font-weight:700;
+  padding:4px 10px; border-radius:var(--radius-sm); white-space:nowrap;
 }
-.ak-lampu-aktif{background:#E1F5E9; color:#1E7A44;}
-.ak-lampu-tutup{background:#FADDDD; color:#9B2C2C;}
+.ak-lampu-aktif{background:var(--baik-latar); color:var(--baik);}
+.ak-lampu-tutup{background:var(--bahaya-latar); color:var(--bahaya);}
 
 /* ---------- Palang perubahan yang belum disimpan ----------
    Warnanya sengaja lebih keras daripada palang pengunci di atasnya, karena
    ini satu-satunya hal di halaman yang bisa membuat pekerjaan hilang. */
 .ak-belum{
   display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-  background:#FDF3DE; border:1px solid var(--gold);
-  border-left:5px solid var(--gold-deep);
+  background:var(--sorot); border:1px solid var(--gold);
+  border-left:3px solid var(--gold-deep);
   border-radius:var(--radius-md); padding:13px 18px; margin-bottom:20px;
-  font-size:0.9rem; line-height:1.6; color:#7A5410;
+  font-size:0.9rem; line-height:1.6; color:var(--hati);
 }
-.ak-belum strong{display:block; font-size:0.96rem; color:#5C3E0C;}
+.ak-belum strong{display:block; font-size:0.96rem; color:var(--hati);}
 .ak-belum-alat{display:flex; gap:9px; margin-left:auto; flex:none;}
 
 /* ---------- Dasbor kunjungan ---------- */
@@ -57,12 +58,12 @@
 
 .ak-saring-waktu{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
 .ak-saring-waktu button{
-  font:inherit; font-weight:700; font-size:0.86rem;
-  padding:9px 17px; border-radius:100px; cursor:pointer;
-  background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
+  font:inherit; font-weight:600; font-size:0.88rem; min-height:38px;
+  padding:7px 14px; border-radius:var(--radius-sm); cursor:pointer;
+  background:var(--surface); border:1px solid var(--line-kuat); color:var(--ink-soft);
 }
-.ak-saring-waktu button:hover{border-color:var(--owl-mid); color:var(--owl-dark2);}
-.ak-saring-waktu button.aktif{background:var(--owl-dark2); color:#fff; border-color:var(--owl-dark2);}
+.ak-saring-waktu button:hover{border-color:var(--owl-dark2); color:var(--owl-dark2);}
+.ak-saring-waktu button.aktif{background:var(--biru-latar); color:var(--biru); border-color:var(--biru); font-weight:700;}
 
 .ak-belum-data{
   background:var(--bg-deep); border-radius:var(--radius-md);
@@ -72,19 +73,18 @@
 .ak-belum-data strong{display:block; color:var(--owl-dark2); font-size:0.98rem; margin-bottom:3px;}
 
 .ak-angka-kisi{
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap:14px; margin-bottom:8px;
 }
 .ak-angka{
-  background:var(--bg-deep); border-radius:16px; padding:16px 18px;
+  background:var(--bg-deep); border-radius:var(--radius-sm); padding:16px 18px;
   display:flex; flex-direction:column; gap:3px;
 }
 .ak-angka-label{
-  font-size:0.74rem; font-weight:800; letter-spacing:0.05em;
-  text-transform:uppercase; color:var(--ink-soft); line-height:1.4;
+  font-size:0.78rem; font-weight:700; color:var(--ink-soft); line-height:1.4;
 }
 .ak-angka-nilai{
-  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800;
+  font-family:var(--huruf-judul); font-weight:700;
   font-size:1.7rem; color:var(--owl-dark); line-height:1.15;
 }
 .ak-angka-catatan{font-size:0.78rem; color:var(--ink-soft); line-height:1.45;}
@@ -103,15 +103,15 @@
 .ak-balon{
   position:absolute; z-index:5; pointer-events:none;
   background:var(--owl-dark2); color:#fff;
-  border-radius:10px; padding:8px 12px; font-size:0.82rem; line-height:1.5;
+  border-radius:var(--radius-sm); padding:8px 12px; font-size:0.82rem; line-height:1.5;
   box-shadow:0 10px 24px -12px rgba(15,37,64,0.8); max-width:16rem;
 }
 .ak-balon b{display:block; font-size:0.86rem;}
-.ak-balon span{color:#B7DAE8;}
+.ak-balon span{color:var(--owl-light);}
 
 .ak-bilah{
   display:inline-block; vertical-align:middle;
-  width:90px; height:8px; border-radius:100px;
+  width:90px; height:8px; border-radius:var(--radius-sm);
   background:var(--bg-deep); overflow:hidden; margin-right:7px;
 }
 .ak-bilah > span{display:block; height:100%; background:var(--owl-mid);}
@@ -120,11 +120,11 @@
   display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;
 }
 .ak-jam{
-  background:var(--bg-deep); border-radius:14px; padding:13px 16px;
+  background:var(--bg-deep); border-radius:var(--radius-sm); padding:13px 16px;
   display:flex; flex-direction:column; gap:2px;
 }
 .ak-jam b{
-  font-family:'Baloo 2', system-ui, sans-serif;
+  font-family:var(--huruf-judul);
   font-size:1.25rem; color:var(--owl-dark);
 }
 .ak-jam span{font-size:0.8rem; color:var(--ink-soft);}
@@ -140,9 +140,9 @@
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;
   padding:11px 16px; background:var(--bg-deep); border-bottom:1px solid var(--line);
 }
-.ak-bingkai-halaman{font-weight:800; font-size:0.9rem; color:var(--owl-dark);}
+.ak-bingkai-halaman{font-weight:700; font-size:0.9rem; color:var(--owl-dark);}
 .ak-bingkai-bagian{
-  font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+  font-size:0.78rem; font-weight:700;
   color:var(--gold-deep);
 }
 .ak-bingkai-alat{display:flex; align-items:center; gap:12px; margin-left:auto;}
@@ -161,8 +161,17 @@
    jarak luar, bukan rupa kartunya. */
 .ak-panggung > section,
 .ak-panggung > footer{padding-top:14px !important; padding-bottom:4px !important;}
+.ak-panggung > footer{margin-top:0 !important;}
+/* Halaman materi menaruh jarak tepinya di pembungkus luar yang tidak ikut
+   tercermin, jadi jarak itu dipasang di sini. */
+.ak-panggung > .course-hero,
+.ak-panggung > section:not(:has(> .wrap)):not(.wrap):not(.hero){padding-inline:var(--sela-tepi);}
 .ak-panggung .hero{border-radius:0;}
 .ak-panggung .hero-owl-stage{display:none;}
+/* Di halaman publik seluruh permukaan kartu ikut menjadi tautan. Di cermin ini
+   lapisan tautannya dilepas, supaya tombol ubah dan pegangan seret di atas
+   kartu tetap bisa dijangkau. Rupanya tidak berubah. */
+.ak-panggung .feature-card > a.btn::before{content:none;}
 
 /* ---------- Alat pada tiap kartu ---------- */
 .ak-panggung .ak-kartu{position:relative;}
@@ -173,10 +182,9 @@
 }
 
 .ak-tombol-ubah{
-  font:inherit; font-size:0.76rem; font-weight:800;
-  padding:5px 12px; border-radius:100px; cursor:pointer;
+  font:inherit; font-size:0.78rem; font-weight:700;
+  padding:5px 12px; border-radius:var(--radius-sm); cursor:pointer;
   border:1px solid var(--owl-dark); background:var(--owl-dark); color:#fff;
-  box-shadow:0 4px 10px -4px rgba(15,37,64,0.5);
 }
 .ak-tombol-ubah:hover{background:var(--owl-dark2); border-color:var(--owl-dark2);}
 .ak-tombol-ubah:disabled{
@@ -187,7 +195,7 @@
 .ak-genggam{
   cursor:grab; user-select:none; line-height:1;
   font-size:1rem; color:var(--ink-soft);
-  padding:4px 7px; border-radius:8px;
+  padding:4px 7px; border-radius:var(--radius-sm);
   background:var(--surface); border:1px solid var(--line);
 }
 .ak-genggam:active{cursor:grabbing;}
@@ -203,15 +211,15 @@
 /* Kartu yang perubahannya belum sampai ke server. Warnanya sengaja berbeda
    dari lencana "Diubah" yang berwarna kuning: kuning berarti sudah tayang,
    merah berarti baru ada di layar ini saja. */
-.ak-kartu-belum{outline:2px dashed #9B2C2C; outline-offset:3px;}
+.ak-kartu-belum{outline:2px dashed var(--bahaya); outline-offset:3px;}
 .ak-pita-belum{
-  position:absolute; left:12px; bottom:12px; z-index:2;
-  font-size:0.68rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
-  background:#9B2C2C; color:#fff; padding:3px 10px; border-radius:100px;
+  position:absolute; left:10px; top:12px; z-index:2;
+  font-size:0.78rem; font-weight:700;
+  background:var(--bahaya); color:#fff; padding:3px 10px; border-radius:var(--radius-sm);
 }
 .ak-belum-tanda{
-  font-size:0.7rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
-  background:#FADDDD; color:#9B2C2C; padding:3px 9px; border-radius:100px;
+  font-size:0.7rem; font-weight:700;
+  background:var(--bahaya-latar); color:var(--bahaya); padding:3px 9px; border-radius:var(--radius-sm);
 }
 
 /* Saat situs masih aktif seluruh cermin hanya boleh dilihat. Pegangan seretnya
@@ -258,12 +266,12 @@
 }
 .ak-kunci{
   font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-weight:400; font-size:0.72rem; color:var(--ink-soft);
+  font-weight:400; font-size:0.78rem; color:var(--ink-soft);
   background:var(--bg-deep); padding:2px 7px; border-radius:6px;
 }
 .ak-diubah{
-  font-size:0.7rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
-  background:#FDEEDB; color:var(--gold-deep); padding:3px 9px; border-radius:100px;
+  font-size:0.7rem; font-weight:700;
+  background:var(--hati-latar); color:var(--gold-deep); padding:3px 9px; border-radius:var(--radius-sm);
 }
 
 /* Dua bahasa berdampingan, supaya terjemahan yang tertinggal langsung terlihat
@@ -272,19 +280,19 @@
 @media (max-width:720px){ .ak-dwibahasa{grid-template-columns:1fr;} }
 
 .ak-kotak label{
-  display:block; font-size:0.76rem; font-weight:700;
+  display:block; font-size:0.78rem; font-weight:700;
   color:var(--ink-soft); margin-bottom:5px;
 }
 .ak-kotak textarea{
   width:100%; font:inherit; font-size:0.9rem; line-height:1.5;
-  padding:9px 11px; border:1px solid var(--line); border-radius:10px;
+  padding:9px 11px; border:1px solid var(--line); border-radius:var(--radius-sm);
   background:var(--surface); color:var(--ink); resize:vertical; min-height:70px;
 }
 .ak-kotak textarea:focus{outline:2px solid var(--owl-mid); outline-offset:1px;}
 
 .ak-status-pilih{
   font:inherit; font-size:0.9rem; font-weight:600; width:100%;
-  padding:9px 11px; border:1px solid var(--line); border-radius:10px;
+  padding:9px 11px; border:1px solid var(--line); border-radius:var(--radius-sm);
   background:var(--surface); color:var(--ink);
 }
 
@@ -296,7 +304,7 @@
 
 .ak-pilih{
   display:flex; align-items:flex-start; gap:11px; cursor:pointer;
-  border:2px solid var(--line); border-radius:14px; padding:15px 17px;
+  border:1px solid var(--line-kuat); border-radius:var(--radius-sm); padding:15px 17px;
   background:var(--surface);
 }
 .ak-pilih:has(input:checked){border-color:var(--owl-mid); background:var(--bg-deep);}
@@ -313,7 +321,7 @@
 
 .ak-saklar{
   display:flex; align-items:flex-start; gap:11px; cursor:pointer;
-  border:2px solid var(--line); border-radius:14px; padding:15px 17px;
+  border:1px solid var(--line-kuat); border-radius:var(--radius-sm); padding:15px 17px;
   background:var(--surface);
 }
 .ak-saklar:has(input:checked){border-color:var(--owl-mid); background:var(--bg-deep);}
@@ -341,13 +349,13 @@
 .ak-riwayat{display:flex; flex-direction:column; gap:14px; margin-top:22px;}
 
 .ak-versi{
-  border:1px solid var(--line); border-left:5px solid var(--owl-mid);
+  border:1px solid var(--line); border-left:3px solid var(--owl-mid);
   border-radius:var(--radius-md); background:var(--surface); padding:16px 18px;
 }
 .ak-versi-kepala{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
 .ak-versi-nomor{
-  font-family:'Baloo 2', system-ui, sans-serif;
-  font-weight:800; font-size:1.1rem; color:var(--owl-dark);
+  font-family:var(--huruf-judul);
+  font-weight:700; font-size:1.1rem; color:var(--owl-dark);
 }
 .ak-versi-tanggal{font-size:0.85rem; color:var(--ink-soft);}
 .ak-versi-kepala .op-tombol-baris{margin-left:auto;}
@@ -357,8 +365,8 @@
 
 .ak-tanda{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px;}
 .ak-tanda span{
-  font-size:0.74rem; font-weight:700;
+  font-size:0.78rem; font-weight:700;
   background:var(--bg-deep); color:var(--owl-dark);
-  padding:3px 10px; border-radius:100px;
+  padding:3px 10px; border-radius:var(--radius-sm);
 }
 .ak-versi-oleh{margin-top:10px; font-size:0.78rem; color:var(--ink-soft);}

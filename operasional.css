@@ -37,79 +37,94 @@
 }
 .op-diagnosa pre{
   margin:10px 0 0; padding:11px; max-height:220px; overflow:auto;
-  background:var(--bg-deep); border:1px solid var(--line); border-radius:8px;
+  background:var(--bg-deep); border:1px solid var(--line); border-radius:var(--radius-sm);
   font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size:0.72rem; line-height:1.5; white-space:pre-wrap; word-break:break-all;
+  font-size:0.78rem; line-height:1.5; white-space:pre-wrap; word-break:break-all;
   user-select:all;
 }
 
 /* ---------- Kolom isian ---------- */
 input[type=text], input[type=email], input[type=password], input[type=date],
 input[type=time], input[type=search], select, textarea{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family:var(--huruf-isi);
   font-size:0.92rem; color:var(--ink); background:var(--surface);
-  border:1px solid var(--line); border-radius:12px; padding:10px 13px;
+  border:1px solid var(--line-kuat); border-radius:var(--radius-sm); padding:9px 12px; min-height:42px;
   outline:none; width:100%; transition:border-color .15s, box-shadow .15s;
 }
 input:focus, select:focus, textarea:focus{
-  border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba(111,168,201,0.18);
+  border-color:var(--biru); box-shadow:0 0 0 3px var(--biru-latar);
 }
 textarea{ resize:vertical; }
 
 /* ---------- Kerangka aplikasi ---------- */
-.op-nav{
-  position:sticky; top:0; z-index:50; background:rgba(239,246,249,0.92);
-  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
-}
+.op-nav{ position:sticky; top:0; z-index:50; background:var(--surface); border-bottom:1px solid var(--line); }
 .op-nav-dalam{
   width:100%; max-width:calc(var(--lebar-isi) + var(--sela-tepi) * 2);
-  margin-inline:auto; padding:11px var(--sela-tepi);
+  margin-inline:auto; padding:8px var(--sela-tepi);
   min-height:var(--tinggi-nav);
-  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  display:flex; align-items:center; justify-content:space-between; gap:6px 16px; flex-wrap:wrap;
 }
-.op-merek{ display:flex; align-items:center; gap:10px; font-family:'Baloo 2'; font-size:1.05rem; color:var(--owl-dark2); }
-.op-merek svg{ width:36px; height:36px; }
-.op-nav-kanan{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-.op-siapa{ font-size:0.84rem; color:var(--ink-soft); }
-.op-tautan-luar{ font-size:0.84rem; font-weight:600; color:var(--gold-deep); }
-.op-kecil{ padding:9px 16px; font-size:0.86rem; }
+.op-merek{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:1rem; color:var(--owl-dark2); }
+.op-merek h1{ font:inherit; letter-spacing:inherit; }
+.op-merek svg{ width:34px; height:34px; }
+.op-nav-kanan{ display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+.op-siapa{ font-size:0.86rem; color:var(--ink-soft); }
+.op-tautan-luar{ font-size:0.86rem; font-weight:600; color:var(--biru); text-underline-offset:3px; }
+.op-kecil{ min-height:38px; padding:7px 14px; font-size:0.88rem; }
 /* Lebar isi halaman pengurus mengikuti tetapan yang sama dengan halaman
    publik di styles.css, supaya ketiga lapisan punya satu ukuran. */
 .op-wrap{
   width:100%; max-width:calc(var(--lebar-isi) + var(--sela-tepi) * 2);
   margin-inline:auto;
-  padding:clamp(22px, 2.2vw, 34px) var(--sela-tepi) 70px;
+  padding:clamp(18px, 2vw, 28px) var(--sela-tepi) 70px;
 }
 
-/* ---------- Tab ---------- */
-.op-tab{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
-
-/* Sebelas tab menumpuk menjadi enam baris di layar ponsel dan mendorong isi
-   panel jauh ke bawah. Di layar sempit tabnya dijadikan satu baris yang
-   digulir mendatar, dengan satu tab berikutnya sengaja terlihat sebagian
-   sebagai tanda bahwa daftarnya masih berlanjut. */
-@media (max-width:900px){
-  .op-tab{
-    flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain;
-    scrollbar-width:thin; padding-bottom:8px; margin-bottom:18px;
-  }
-  .op-tab-btn{ flex:none; }
-}
+/* ---------- Tab ----------
+   Di layar lebar tabnya menjadi daftar di sisi kiri yang ikut menempel saat
+   panelnya digulir. Sebelas tab yang berjajar mendatar memakan dua baris dan
+   sulit dipindai, sedangkan daftar tegak terbaca sekali lihat. */
+.op-tab{ display:flex; gap:2px; }
 .op-tab-btn{
-  font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.88rem;
-  padding:10px 17px; border-radius:100px; cursor:pointer;
-  background:var(--surface); color:var(--ink-soft); border:1px solid var(--line);
+  font-weight:600; font-size:0.92rem; line-height:1.35; cursor:pointer; text-align:left;
+  background:none; color:var(--ink-soft); border:none;
   transition:background .15s, color .15s, border-color .15s;
 }
-.op-tab-btn:hover{ border-color:var(--owl-mid); color:var(--owl-dark2); }
-.op-tab-btn.active{
-  background:var(--owl-dark2); color:#fff; border-color:var(--owl-dark2);
+.op-tab-btn:hover{ color:var(--owl-dark2); }
+.op-tab-btn.active{ color:var(--biru); font-weight:700; }
+
+@media (min-width:1101px){
+  .op-wrap:has(> .op-tab){
+    display:grid; grid-template-columns:208px minmax(0, 1fr); column-gap:clamp(20px, 2.4vw, 40px);
+    align-content:start;
+  }
+  .op-wrap:has(> .op-tab) > *{ grid-column:2; min-width:0; }
+  /* Daftar tabnya direntangkan melewati semua baris, sebab palang status dan
+     peringatan di lajur kanan bisa muncul kapan saja di atas panelnya. */
+  .op-wrap > .op-tab{
+    grid-column:1; grid-row:1 / span 30; align-self:start; flex-direction:column;
+    position:sticky; top:calc(var(--tinggi-nav) + 24px);
+    max-height:calc(100vh - var(--tinggi-nav) - 40px); overflow-y:auto;
+  }
+  .op-tab-btn{ padding:10px 12px; border-radius:var(--radius-sm); }
+  .op-tab-btn:hover{ background:var(--bg-deep); }
+  .op-tab-btn.active{ background:var(--biru-latar); }
+}
+/* Di layar sempit tabnya satu baris yang digulir mendatar, dengan satu tab
+   berikutnya sengaja terlihat sebagian sebagai tanda daftarnya berlanjut. */
+@media (max-width:1100px){
+  .op-tab{
+    overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin;
+    margin-bottom:18px; border-bottom:1px solid var(--line-kuat);
+  }
+  .op-tab-btn{ flex:none; padding:11px 14px; border-bottom:3px solid transparent; }
+  .op-tab-btn:focus-visible{ outline-offset:-3px; }
+  .op-tab-btn.active{ border-bottom-color:var(--biru); }
 }
 
 /* ---------- Panel ---------- */
 .op-panel{
   background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--radius-lg); box-shadow:var(--shadow); padding:26px;
+  border-radius:var(--radius-lg); padding:clamp(18px, 2vw, 28px);
 }
 .op-panel-kepala{ margin-bottom:20px; }
 .op-panel-kepala h2{ font-size:1.3rem; }
@@ -149,7 +164,7 @@ textarea{ resize:vertical; }
 .op-field.op-lebar{ flex:3 1 280px; }
 .op-field.op-sempit{ flex:0 0 130px; }
 .op-field.op-centang{ flex:0 0 auto; justify-content:flex-end; }
-.op-field label{ font-size:0.78rem; font-weight:700; color:var(--owl-dark2); }
+.op-field label{ font-size:0.84rem; font-weight:600; color:var(--owl-dark2); }
 .op-field.op-centang label{ display:flex; align-items:center; gap:8px; font-weight:600; }
 .op-field.op-centang input{ width:auto; }
 .op-aksi{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
@@ -169,31 +184,30 @@ textarea{ resize:vertical; }
    masalah yang berbeda tidak terbaca sebagai satu masalah. */
 .op-periksa{ margin:0; padding-left:16px; font-size:0.8rem; line-height:1.5; }
 .op-periksa li{ margin-bottom:2px; }
-.op-periksa li.salah{ color:#B03B37; }
+.op-periksa li.salah{ color:var(--bahaya); }
 /* Kuning tua, bukan --gold-deep. Warna emas itu dipakai untuk lencana dengan
    latar berwarna, dan di atas latar putih kontrasnya cuma sekitar 2,5 banding
    1, jauh di bawah syarat 4,5 banding 1 untuk teks sekecil ini. */
-.op-periksa li.hati{ color:#8A5A0B; }
-.op-periksa li.benar{ color:#1E7A44; }
+.op-periksa li.hati{ color:var(--hati); }
+.op-periksa li.benar{ color:var(--baik); }
 
 /* Penyaring daftar kelas. Dipisahkan dari baris isian yang sesungguhnya lewat
-   latar dan garis, supaya jelas bahwa isinya tidak ikut tersimpan. */
+   garis putus-putus, supaya jelas bahwa isinya tidak ikut tersimpan. */
 .op-saring-kelas{
-  background:var(--bg); border:1px dashed var(--line);
-  border-radius:14px; padding:12px 14px; margin-bottom:4px;
+  border-bottom:1px dashed var(--line-kuat); padding-bottom:16px; margin-bottom:4px;
 }
 .op-saring-kelas label{ color:var(--ink-soft); }
 
 /* ---------- Pesan ---------- */
 .op-pesan{ margin:12px 0 0; font-size:0.86rem; line-height:1.55; display:none; }
 .op-pesan.tampil{ display:block; }
-.op-pesan.salah{ color:#B03B37; }
-.op-pesan.benar{ color:#1E7A44; }
+.op-pesan.salah{ color:var(--bahaya); }
+.op-pesan.benar{ color:var(--baik); }
 /* Kuning tua, bukan --gold-deep. Emas itu dibuat untuk lencana berlatar warna,
    dan di atas latar putih kontrasnya cuma sekitar 2,5 banding 1, di bawah
    syarat 4,5 banding 1. Padahal justru pesan inilah yang paling perlu terbaca:
    isinya peringatan yang menahan penyimpanan sampai ditekan sekali lagi. */
-.op-pesan.hati{ color:#8A5A0B; }
+.op-pesan.hati{ color:var(--hati); }
 .op-pesan ul{ margin:6px 0 0; padding-left:20px; }
 .op-pesan code{
   font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -204,16 +218,16 @@ textarea{ resize:vertical; }
 .op-uid{
   display:block; margin:8px 0 10px; padding:9px 11px;
   word-break:break-all; user-select:all; font-size:0.82rem;
-  background:var(--bg-deep); border:1px solid var(--line); border-radius:8px;
+  background:var(--bg-deep); border:1px solid var(--line); border-radius:var(--radius-sm);
 }
 .op-pesan li{ margin-bottom:3px; }
 
 .op-status{
-  position:sticky; top:64px; z-index:40; margin-bottom:16px;
+  position:sticky; top:calc(var(--tinggi-nav) + 8px); z-index:40; margin-bottom:16px;
   padding:12px 18px; border-radius:var(--radius-md); font-size:0.88rem; font-weight:600;
 }
-.op-status.benar{ background:#E1F5E9; color:#1E7A44; border:1px solid #B7E2C7; }
-.op-status.salah{ background:#FBE3E2; color:#B03B37; border:1px solid #F0C4C2; }
+.op-status.benar{ background:var(--baik-latar); color:var(--baik); border:1px solid var(--baik-latar); }
+.op-status.salah{ background:var(--bahaya-latar); color:var(--bahaya); border:1px solid var(--bahaya-latar); }
 .op-status.sibuk{ background:var(--bg-deep); color:var(--owl-dark); border:1px solid var(--line); }
 
 /* ---------- Ringkasan pembacaan berkas Excel ----------
@@ -227,7 +241,7 @@ textarea{ resize:vertical; }
 }
 .op-pratinjau h3{ margin:0 0 4px; }
 .op-pratinjau h4{
-  font-size:0.82rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
+  font-size:0.82rem; font-weight:700;
   color:var(--owl-dark2); margin:22px 0 8px;
   display:flex; align-items:center; gap:8px;
 }
@@ -245,49 +259,49 @@ textarea{ resize:vertical; }
   border-bottom:1px solid var(--line);
 }
 .pra-tenang{ font-size:0.86rem; line-height:1.6; color:var(--owl-dark); margin:6px 0 0; }
-.pra-sama{ margin-top:14px; font-weight:600; color:#1E7A44; }
+.pra-sama{ margin-top:14px; font-weight:600; color:var(--baik); }
 .pra-jumlah{
-  font-size:0.72rem; font-weight:800; letter-spacing:0;
-  background:var(--bg-deep); color:var(--owl-dark); border-radius:99px; padding:2px 9px;
+  font-size:0.78rem; font-weight:700;
+  background:var(--bg-deep); color:var(--owl-dark); border-radius:var(--radius-sm); padding:2px 9px;
 }
 
 /* Kepingan hitungan. Warnanya sama dengan warna baris di tabel di bawahnya,
    jadi angka dan barisnya terbaca sebagai satu bahasa. */
 .pra-chip-baris{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .pra-chip{
-  font-size:0.78rem; padding:5px 11px; border-radius:99px; border:1px solid;
+  font-size:0.78rem; padding:5px 11px; border-radius:var(--radius-sm); border:1px solid;
   display:inline-flex; align-items:center; gap:5px;
 }
 .pra-chip strong{ font-size:0.86rem; }
 
 /* Tiga keadaan, tiga warna. Semuanya juga diberi kata pada kolom Status,
    jadi warna bukan satu-satunya penanda. */
-.pra-tambah{ background:#E1F5E9; color:#146235; border-color:#B7E2C7; }
-.pra-ubah{ background:#FBF0D8; color:#7A5405; border-color:#EFD9A4; }
-.pra-hapus{ background:#FBE3E2; color:#96322E; border-color:#F0C4C2; }
+.pra-tambah{ background:var(--baik-latar); color:var(--baik); border-color:var(--baik-latar); }
+.pra-ubah{ background:var(--hati-latar); color:var(--hati); border-color:var(--hati-latar); }
+.pra-hapus{ background:var(--bahaya-latar); color:var(--bahaya); border-color:var(--bahaya-latar); }
 .pra-diam{ background:var(--bg-deep); color:var(--owl-dark); border-color:var(--line); }
 .pra-tetap{ background:var(--surface); color:var(--ink-soft); border-color:var(--line); }
 
 .pra-tabel td{ vertical-align:top; }
-.pra-tabel tr.pra-tambah td{ background:#EDF9F1; }
-.pra-tabel tr.pra-ubah td{ background:#FDF7E8; }
-.pra-tabel tr.pra-hapus td{ background:#FDEEED; }
+.pra-tabel tr.pra-tambah td{ background:var(--baik-latar); }
+.pra-tabel tr.pra-ubah td{ background:var(--sorot); }
+.pra-tabel tr.pra-hapus td{ background:var(--bahaya-latar); }
 .pra-tabel tr.pra-diam td{ background:var(--surface); }
 /* Garis tebal di tepi kiri baris. Penanda ini tetap kelihatan meski latarnya
    nyaris seputih baris biasa, misalnya saat dicetak. */
 .pra-tabel tr td:first-child{ border-left:4px solid transparent; }
-.pra-tabel tr.pra-tambah td:first-child{ border-left-color:#1E7A44; }
-.pra-tabel tr.pra-ubah td:first-child{ border-left-color:#D69A1F; }
-.pra-tabel tr.pra-hapus td:first-child{ border-left-color:#B03B37; }
+.pra-tabel tr.pra-tambah td:first-child{ border-left-color:var(--baik); }
+.pra-tabel tr.pra-ubah td:first-child{ border-left-color:var(--gold); }
+.pra-tabel tr.pra-hapus td:first-child{ border-left-color:var(--bahaya); }
 .pra-tabel tr.pra-diam td:first-child{ border-left-color:var(--owl-mid); }
 
 .pra-tanda{
-  display:inline-block; font-size:0.7rem; font-weight:800;
-  letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap;
+  display:inline-block; font-size:0.7rem; font-weight:700;
+  white-space:nowrap;
 }
-.pra-tambah .pra-tanda{ color:#146235; }
-.pra-ubah .pra-tanda{ color:#7A5405; }
-.pra-hapus .pra-tanda{ color:#96322E; }
+.pra-tambah .pra-tanda{ color:var(--baik); }
+.pra-ubah .pra-tanda{ color:var(--hati); }
+.pra-hapus .pra-tanda{ color:var(--bahaya); }
 .pra-diam .pra-tanda{ color:var(--owl-dark); }
 
 /* Nilai lama dan nilai barunya berdampingan. Yang lama diredupkan dan dicoret,
@@ -326,7 +340,7 @@ textarea{ resize:vertical; }
 .pra-tabel input[type=time],
 .pra-tabel select{
   width:100%; min-width:92px; padding:6px 8px; font-size:0.84rem;
-  border:1px solid var(--owl-mid); border-radius:8px; background:var(--surface);
+  border:1px solid var(--owl-mid); border-radius:var(--radius-sm); background:var(--surface);
   color:var(--ink);
 }
 .pra-jam{ display:flex; gap:6px; }
@@ -338,7 +352,7 @@ textarea{ resize:vertical; }
    supaya barisnya tidak terlihat lebih pendek sendiri. */
 .op-form input[type=file]{
   font-size:0.85rem; padding:8px 10px;
-  border:1px dashed var(--line); border-radius:10px; background:var(--surface);
+  border:1px dashed var(--line); border-radius:var(--radius-sm); background:var(--surface);
 }
 
 /* ---------- Log aksi ---------- */
@@ -350,22 +364,21 @@ textarea{ resize:vertical; }
    yang terpisah baris justru lebih sulit dibaca daripada kolom yang lebar. */
 .log-waktu{ white-space:nowrap; }
 .log-aksi{
-  display:inline-block; font-size:0.7rem; font-weight:800;
-  letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap;
-  padding:3px 9px; border-radius:99px; border:1px solid;
+  display:inline-block; font-size:0.7rem; font-weight:700;
+  white-space:nowrap;
+  padding:3px 9px; border-radius:var(--radius-sm); border:1px solid;
 }
-.log-tambah{ background:#E1F5E9; color:#146235; border-color:#B7E2C7; }
-.log-ubah{   background:#FBF0D8; color:#7A5405; border-color:#EFD9A4; }
-.log-hapus{  background:#FBE3E2; color:#96322E; border-color:#F0C4C2; }
-.log-massal{ background:#E4EEF6; color:#2C5C86; border-color:#C3DAEC; }
+.log-tambah{ background:var(--baik-latar); color:var(--baik); border-color:var(--baik-latar); }
+.log-ubah{   background:var(--hati-latar); color:var(--hati); border-color:var(--hati-latar); }
+.log-hapus{  background:var(--bahaya-latar); color:var(--bahaya); border-color:var(--bahaya-latar); }
+.log-massal{ background:var(--biru-latar); color:var(--biru); border-color:var(--biru-latar); }
 .log-impor{  background:var(--bg-deep); color:var(--owl-dark); border-color:var(--line); }
 
 /* ---------- Tabel ---------- */
 .op-tabel-bungkus{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-md); }
 .op-tabel{ width:100%; border-collapse:collapse; min-width:640px; }
 .op-tabel th{
-  text-align:left; font-size:0.72rem; font-weight:800; letter-spacing:0.07em;
-  text-transform:uppercase; color:var(--gold-deep); padding:12px 14px;
+  text-align:left; font-size:0.82rem; font-weight:700; color:var(--ink-soft); padding:12px 14px;
   border-bottom:1px solid var(--line); white-space:nowrap; background:var(--bg);
 }
 .op-tabel td{
@@ -377,19 +390,22 @@ textarea{ resize:vertical; }
 .op-tabel .op-kosong{ text-align:center; color:var(--ink-soft); padding:26px 14px; }
 
 .op-tombol-baris{ display:flex; gap:6px; }
+.op-tombol-baris:has(> .btn){ flex-wrap:wrap; gap:8px; }
 .op-mini{
-  font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.76rem;
-  padding:6px 12px; border-radius:100px; cursor:pointer;
+  white-space:nowrap;
+  font-family:var(--huruf-isi); font-weight:700; font-size:0.78rem;
+  padding:6px 12px; border-radius:var(--radius-sm); cursor:pointer;
   border:1px solid var(--line); background:var(--surface); color:var(--owl-dark2);
   transition:border-color .15s, background .15s;
 }
 .op-mini:hover{ border-color:var(--owl-mid); }
-.op-mini.op-hapus{ color:#B03B37; }
-.op-mini.op-hapus:hover{ border-color:#D9534F; background:#FDF6F6; }
+.op-mini.op-hapus{ color:var(--bahaya); }
+.op-mini.op-hapus:hover{ border-color:var(--bahaya-garis); background:var(--bahaya-latar); }
 
 .op-lencana{
-  display:inline-block; padding:3px 9px; border-radius:100px;
-  font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.03em;
+  white-space:nowrap;
+  display:inline-block; padding:3px 9px; border-radius:var(--radius-sm);
+  font-size:0.7rem; font-weight:700;
 }
 /* ---------- Pembuatan massal ---------- */
 .op-massal{ margin-bottom:22px; }
@@ -421,6 +437,7 @@ textarea{ resize:vertical; }
   border:1px solid var(--line); border-left:4px solid var(--gold);
   border-radius:var(--radius-md); padding:16px 18px; margin-bottom:20px;
 }
+.op-form > .op-kelompok{ margin-top:16px; background:var(--surface); }
 .op-kelompok h3{ font-size:1rem; margin-bottom:4px; }
 .op-kelompok-baris{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
@@ -429,16 +446,23 @@ textarea{ resize:vertical; }
 }
 .op-kelompok-baris:last-child{ border-bottom:none; padding-bottom:0; }
 
-.op-lencana.daring{ background:#EDE7F8; color:#5B3FA0; }
-.op-lencana.libur{ background:#FBE3E2; color:#B03B37; }
-.op-lencana.pindah{ background:#E1F5E9; color:#1E7A44; }
-.op-lencana.ruang{ background:#E7EDF1; color:#4F6376; }
-.op-lencana.menyusul{ background:#FDEEDB; color:#8A5A0B; }
-.op-lencana.pin{ background:#FDEEDB; color:var(--gold-deep); }
+.op-lencana.daring{ background:var(--ungu-latar); color:var(--ungu); }
+.op-lencana.libur{ background:var(--bahaya-latar); color:var(--bahaya); }
+.op-lencana.pindah{ background:var(--baik-latar); color:var(--baik); }
+.op-lencana.ruang{ background:var(--bg-deep); color:var(--ink-soft); }
+.op-lencana.menyusul{ background:var(--hati-latar); color:var(--hati); }
+.op-lencana.pin{ background:var(--hati-latar); color:var(--gold-deep); }
 
 .op-samar{ color:var(--ink-soft); font-size:0.8rem; }
 
+/* Di ponsel kepala halaman dipadatkan menjadi dua baris dan ikut tergulir,
+   supaya isian dan tabel mendapat ruang layar yang cukup. */
 @media (max-width:620px){
+  .op-nav{ position:static; }
+  .op-nav-kanan{ display:contents; }
+  .op-merek{ flex:1 1 60%; }
+  .op-siapa, .op-tautan-luar, .op-nav .ak-lampu{ order:1; }
+  .op-status{ top:8px; }
   .op-panel{ padding:18px; }
   .op-field.op-sempit{ flex:1 1 130px; }
 }
@@ -468,7 +492,7 @@ textarea{ resize:vertical; }
 }
 .op-ig-hasil{ margin:0; display:flex; flex-direction:column; gap:10px; }
 .op-ig-hasil img{
-  width:100%; height:auto; display:block; border-radius:14px;
+  width:100%; height:auto; display:block; border-radius:var(--radius-sm);
   border:1px solid var(--line); background:var(--bg-deep);
 }
 .op-ig-hasil figcaption{ align-items:center; flex-wrap:wrap; }
@@ -479,12 +503,12 @@ textarea{ resize:vertical; }
 }
 
 input[type=number]{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family:var(--huruf-isi);
   font-size:0.92rem; color:var(--ink); background:var(--surface);
-  border:1px solid var(--line); border-radius:12px; padding:10px 13px;
+  border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 13px;
   outline:none; width:100%;
 }
-input[type=number]:focus{ border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba(111,168,201,0.18); }
+input[type=number]:focus{ border-color:var(--biru); box-shadow:0 0 0 3px var(--biru-latar); }
 
 .op-subjudul{ font-size:0.95rem; margin:18px 0 8px; }
 .op-label-berkas{ cursor:pointer; }
@@ -496,7 +520,7 @@ input[type=number]:focus{ border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba
 /* Pratinjau tetap terlihat selagi pengaturan di sebelahnya digulir. */
 .op-template-kanan{ position:sticky; top:calc(var(--tinggi-nav) + 18px); }
 .op-template-pratinjau{
-  width:100%; height:auto; display:block; border-radius:14px;
+  width:100%; height:auto; display:block; border-radius:var(--radius-sm);
   border:1px solid var(--line); background:var(--bg-deep); aspect-ratio:9 / 16;
 }
 
@@ -508,25 +532,25 @@ input[type=number]:focus{ border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba
 .op-ig-susun .op-ig-pratinjau{ margin-top:0; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); }
 
 @media (max-width:760px){
-  .op-template, .op-ig-susun{ grid-template-columns:1fr; }
+  .op-template, .op-ig-susun{ grid-template-columns:minmax(0, 1fr); }
   .op-template-kanan{ position:static; max-width:340px; }
 }
 .op-ig-teks .op-field{ flex:0 0 auto; }
 .op-template-kosong{
   aspect-ratio:9 / 16; display:flex; align-items:center; justify-content:center;
   padding:20px; text-align:center; font-size:0.85rem; color:var(--ink-soft);
-  border:1px dashed var(--line); border-radius:14px; background:var(--bg);
+  border:1px dashed var(--line); border-radius:var(--radius-sm); background:var(--bg);
 }
 .op-warna{ display:flex; align-items:center; gap:10px; }
 .op-warna input[type=color]{
   width:48px; height:40px; padding:3px; cursor:pointer;
-  border:1px solid var(--line); border-radius:10px; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface);
 }
 .op-warna input[type=text]{
   width:110px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size:0.88rem; text-transform:lowercase;
 }
-.op-salah-isi{ border-color:#D9534F !important; box-shadow:0 0 0 3px rgba(217,83,79,0.15) !important; }
+.op-salah-isi{ border-color:var(--bahaya-garis) !important; box-shadow:0 0 0 3px rgba(217,83,79,0.15) !important; }
 .op-field.op-sempit:has(.op-warna){ flex:0 0 auto; }
 .op-contoh-font{
   display:block; min-height:1.6em; margin-top:4px; font-size:1.05rem; color:var(--owl-dark2);
@@ -547,11 +571,11 @@ input[type=number]:focus{ border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba
   position:absolute; box-sizing:border-box; cursor:move; border-radius:3px;
   border:1.5px dashed rgba(122,92,224,0.55);
 }
-.op-el:hover{ border-color:#7A5CE0; background:rgba(122,92,224,0.06); }
-.op-el.terpilih{ border:2px solid #7A5CE0; background:rgba(122,92,224,0.05); z-index:2; }
+.op-el:hover{ border-color:var(--ungu); background:rgba(122,92,224,0.06); }
+.op-el.terpilih{ border:2px solid var(--ungu); background:rgba(122,92,224,0.05); z-index:2; }
 .op-el-label{
   position:absolute; left:-2px; top:-18px; padding:1px 6px; border-radius:4px 4px 0 0;
-  font-size:0.62rem; font-weight:800; letter-spacing:0.03em; color:#fff; background:#7A5CE0;
+  font-size:0.78rem; font-weight:700; color:#fff; background:var(--ungu);
   opacity:0; pointer-events:none; white-space:nowrap;
 }
 .op-el:hover .op-el-label, .op-el.terpilih .op-el-label{ opacity:1; }
@@ -563,7 +587,7 @@ input[type=number]:focus{ border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba
 .op-el-sisi.bawah{ left:50%; width:28px; height:14px; margin-left:-14px; bottom:-8px; cursor:ns-resize; }
 .op-el-sisi::after{
   content:''; position:absolute; inset:3px; border-radius:6px;
-  background:#fff; border:1.5px solid #7A5CE0; box-shadow:0 1px 3px rgba(0,0,0,0.25);
+  background:#fff; border:1.5px solid var(--ungu); box-shadow:0 1px 3px rgba(0,0,0,0.25);
 }
 
 /* Jendela story: isian teks di kiri, pratinjau yang bisa disunting di kanan. */
@@ -581,14 +605,15 @@ input[type=number]:focus{ border-color:var(--owl-mid); box-shadow:0 0 0 4px rgba
 }
 .op-tipo-baris > strong{ flex:0 0 64px; font-size:0.86rem; color:var(--owl-dark2); padding-bottom:10px; }
 .op-tipo-sel{ display:flex; flex-direction:column; gap:4px; flex:1 1 90px; min-width:84px; }
-.op-tipo-sel span{ font-size:0.72rem; font-weight:700; color:var(--ink-soft); }
-.op-tipo-sel input, .op-tipo-sel select{ padding:8px 10px; }
+.op-tipo-sel span{ font-size:0.78rem; font-weight:700; color:var(--ink-soft); }
+.op-tipo-sel input, .op-tipo-sel select{ padding:8px 10px; min-height:40px; }
+.op-tipo-sel:has(> select){ flex:2 1 140px; }
 
 /* Sub-tab jenis pengumuman di tab PR. */
-.op-subtab{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 14px; padding:5px; background:var(--bg); border:1px solid var(--line); border-radius:14px; }
+.op-subtab{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 14px; padding:5px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); }
 .op-subtab-btn{
-  font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.84rem; cursor:pointer;
-  padding:9px 14px; border-radius:10px; border:none; background:none; color:var(--ink-soft);
+  font-family:var(--huruf-isi); font-weight:700; font-size:0.84rem; cursor:pointer;
+  padding:9px 14px; border-radius:var(--radius-sm); border:none; background:none; color:var(--ink-soft);
 }
 .op-subtab-btn:hover{ color:var(--owl-dark2); background:var(--surface); }
 .op-subtab-btn.active{ background:var(--surface); color:var(--owl-dark2); box-shadow:0 1px 4px rgba(15,37,64,0.12); }
