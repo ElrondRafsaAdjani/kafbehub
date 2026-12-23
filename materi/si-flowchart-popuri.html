@@ -8,76 +8,89 @@
 <title>Flowchart Proses Bisnis: Popuri Inc. - Sistem Informasi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-
+  /* Gaya bersama halaman materi ada di styles.css bagian 8 dan 9.
+     Yang ditulis di sini hanya milik halaman ini sendiri. */
   .device-gate{
-    display:none; flex-direction:column; align-items:center; text-align:center; gap:16px;
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:56px 28px; margin-top:24px; box-shadow:var(--shadow);
+    display:none; flex-direction:column; align-items:center; text-align:center; gap:10px;
+    background:var(--surface); border:1px solid var(--line-kuat); border-radius:var(--radius-lg);
+    padding:44px 24px; margin-top:24px;
   }
-  .device-gate .icon{font-size:2.6rem;}
-  .device-gate h3{font-size:1.3rem; color:var(--owl-dark2);}
-  .device-gate p{color:var(--ink-soft); max-width:46ch; line-height:1.6;}
-  .device-gate .examples{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;}
-  .device-gate .examples span{background:var(--bg-deep); color:var(--owl-dark2); font-weight:700; font-size:0.85rem; padding:7px 14px; border-radius:100px;}
+  .device-gate .icon{color:var(--biru);}
+  .device-gate .icon .ikon{width:44px; height:44px;}
+  .device-gate h2{font-size:1.25rem;}
+  .device-gate p{color:var(--ink-soft); margin:0; max-width:46ch; line-height:1.6;}
+  .device-gate .examples{display:flex; gap:10px 22px; flex-wrap:wrap; justify-content:center; margin-top:8px;}
+  .device-gate .examples span{display:inline-flex; align-items:center; gap:7px; color:var(--owl-dark2); font-weight:600; font-size:0.92rem;}
 
-  .flow-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:26px; box-shadow:var(--shadow); margin-top:24px;
-  }
-  .flow-header{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:18px;}
-  .step-badge{font-family:'Baloo 2'; font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:100px; background:var(--bg-deep); color:var(--owl-dark2);}
-  .progress-track{flex:1; min-width:160px; height:6px; background:var(--line); border-radius:100px; margin:0 16px; overflow:hidden;}
-  .progress-fill{height:100%; background:var(--gold); border-radius:100px; transition:width .3s ease; width:0%;}
-  .step-counter{font-size:0.82rem; color:var(--ink-soft); font-weight:700; white-space:nowrap;}
+  .flow-card{background:var(--surface); border:1px solid var(--line-kuat); border-radius:var(--radius-lg); margin-top:24px; overflow:clip;}
+  .flow-header{display:flex; align-items:center; gap:10px 20px; padding:14px 24px; border-bottom:1px solid var(--line);}
+  .step-badge{font-weight:700; font-size:0.96rem; color:var(--owl-dark2);}
+  .progress-track{flex:1; min-width:160px; height:5px; background:var(--line); border-radius:3px; overflow:hidden;}
+  .progress-fill{height:100%; background:var(--gold); transition:width .3s ease; width:0%;}
+  .step-counter{font-size:0.86rem; color:var(--ink-soft); font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
 
-  .lang-toggle{display:inline-flex; background:var(--bg-deep); border-radius:100px; padding:3px; gap:2px;}
-  .lang-toggle button{
-    border:none; background:none; padding:6px 14px; border-radius:100px; font-weight:700; font-size:0.82rem;
-    color:var(--ink-soft); cursor:pointer; font-family:'Plus Jakarta Sans';
-  }
-  .lang-toggle button.active{background:var(--owl-dark2); color:#fff;}
+  .lang-toggle{display:inline-flex; background:var(--bg-deep); border-radius:var(--radius-sm); padding:3px; gap:2px;}
+  .lang-toggle button{border:none; background:none; padding:5px 12px; border-radius:5px; font-weight:700; font-size:0.8rem; color:var(--ink-soft); cursor:pointer;}
+  .lang-toggle button.active{background:var(--surface); color:var(--owl-dark2); box-shadow:var(--shadow-sm);}
 
-  .flow-split{display:grid; grid-template-columns:340px 1fr; gap:24px; align-items:start; min-width:0;}
+  .flow-split{display:grid; grid-template-columns:340px minmax(0, 1fr);}
   .flow-split > *{min-width:0;}
+  .flow-split > :last-child{padding:16px 20px; border-left:1px solid var(--line);}
 
-  .text-panel{background:var(--bg-deep); border-radius:18px; padding:20px; max-height:660px; overflow-y:auto;}
-  .text-panel h4{font-size:0.95rem; color:var(--owl-dark2); margin-bottom:10px;}
-  .text-panel p{font-size:0.92rem; line-height:1.9; color:var(--ink);}
-  .text-panel .seg{transition:background .35s ease, box-shadow .35s ease; border-radius:5px; padding:1px 3px;}
+  /* Susunannya sama dengan pemutar materi di styles.css: tombol berada di
+     lajur narasi, sehingga bagannya tidak pernah tertutup. */
+  @media (min-width:1000px){
+    .flow-card{display:grid; grid-template-columns:340px minmax(0, 1fr);}
+    .flow-card > .flow-header{grid-column:1 / -1;}
+    .flow-card > .flow-split{display:contents;}
+    .flow-split > :is(.intro-list, .text-panel){grid-column:1; grid-row:2; margin-bottom:190px;}
+    .flow-split > :last-child{grid-column:2; grid-row:2;}
+    .flow-card > .nav-row{grid-column:1; grid-row:2; align-self:end; flex-wrap:wrap; margin-top:200px; background:var(--surface);}
+    .flow-card > .nav-row .btn{flex:1 1 auto;}
+    .flow-card > .nav-row .spacer{order:3; flex:1 1 100%;}
+    .flow-card > .nav-row :is(#btnRestartFlow, #btnNextFlow){order:2; flex-basis:100%;}
+
+    /* Langkah pengenalan belum punya bagan, jadi kedua daftarnya berdampingan
+       memakai seluruh lebar. Letak tombolnya tetap sama dengan langkah lain. */
+    .flow-split > .intro-list[style*="block"]{
+      display:grid !important; grid-column:1 / -1; max-height:none; margin-bottom:120px;
+      grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:auto 1fr; grid-auto-flow:column; column-gap:40px;
+    }
+    .intro-list[style*="block"] ~ div:last-child{display:none;}
+    .flow-card:has(.intro-list[style*="block"]) > .nav-row{grid-column:1 / -1; padding-right:calc(100% - 340px + 24px);}
+  }
+
+  .text-panel, .intro-list{padding:22px 24px; max-height:720px; overflow-y:auto;}
+  :is(.text-panel, .intro-list) h2{font-size:1rem; margin-bottom:10px;}
+  .text-panel p{font-size:0.96rem; line-height:1.85; color:var(--ink); margin:0;}
+  .text-panel .seg{transition:background .35s ease, box-shadow .35s ease; border-radius:3px; padding:1px 2px;}
   .text-panel .seg.active{background:var(--gold); box-shadow:0 0 0 3px var(--gold); font-weight:700; color:var(--owl-dark2);}
+  .intro-list ul{margin:0 0 22px; padding-left:18px;}
+  .intro-list li{font-size:0.92rem; color:var(--ink); line-height:1.7;}
+  .intro-list .doc-tag{display:inline-block; background:var(--gold); color:var(--owl-dark2); font-weight:700; font-size:0.78rem; padding:1px 8px; border-radius:5px; margin-right:6px;}
 
-  .intro-list{background:var(--bg-deep); border-radius:18px; padding:24px; max-height:660px; overflow-y:auto;}
-  .intro-list h4{font-size:1rem; color:var(--owl-dark2); margin-bottom:12px;}
-  .intro-list ul{margin:0 0 18px; padding-left:20px;}
-  .intro-list li{font-size:0.9rem; color:var(--ink); line-height:1.7;}
-  .intro-list .doc-tag{display:inline-block; background:var(--gold); color:var(--owl-dark2); font-weight:800; font-size:0.72rem; padding:2px 8px; border-radius:100px; margin-right:6px;}
-
-  .chart-panel{background:var(--bg-deep); border-radius:18px; padding:0; max-height:660px; overflow:auto; position:relative; overflow-anchor:none;}
-  .chart-header-sticky{position:sticky; top:0; z-index:5; background:var(--bg-deep); padding:12px 0 0;}
+  .chart-panel{background:var(--bg-deep); border:1px solid var(--line); border-radius:var(--radius-md); max-height:660px; overflow:auto; position:relative; overflow-anchor:none;}
+  .chart-header-sticky{position:sticky; top:0; z-index:3; background:var(--bg-deep); padding:12px 0 0;}
   #flowHeaderSvg, #flowSvg{display:block;}
   #flowSvg{padding-bottom:12px;}
-  .zoom-controls{display:flex; align-items:center; gap:4px;}
+  .zoom-controls{display:flex; align-items:center; justify-content:flex-end; gap:4px; margin-bottom:8px;}
   .zoom-controls button{
-    border:1px solid var(--line); background:var(--surface); width:28px; height:28px; border-radius:8px;
-    font-weight:800; color:var(--owl-dark2); cursor:pointer; font-size:0.95rem; line-height:1;
+    border:1px solid var(--line-kuat); background:var(--surface); width:32px; height:32px; border-radius:var(--radius-sm);
+    font-weight:700; color:var(--owl-dark2); cursor:pointer; font-size:1rem; line-height:1;
   }
-  .zoom-controls button:hover{border-color:var(--owl-mid);}
-  .zoom-controls .zoom-pct{font-size:0.78rem; font-weight:700; color:var(--ink-soft); width:42px; text-align:center;}
+  .zoom-controls button:hover{border-color:var(--owl-dark2);}
+  .zoom-controls .zoom-pct{font-size:0.86rem; font-weight:600; color:var(--ink-soft); width:48px; text-align:center; font-variant-numeric:tabular-nums;}
   .node-fade{opacity:0; transition:opacity .5s ease;}
   .node-fade.revealed{opacity:1;}
 
-  .nav-row{display:flex; align-items:center; justify-content:space-between; margin-top:22px; gap:12px; flex-wrap:wrap;}
-  .nav-row .spacer{flex:1;}
-  #btnRestartFlow{display:none;}
-  #btnNextFlow{display:none;}
+  /* Muncul lewat skrip, hanya di langkah terakhir. */
+  #btnRestartFlow, #btnNextFlow{display:none;}
 
   @media (max-width:999px){
-    .flow-split{display:none;} .nav-row{display:none;} .flow-header{display:none;}
+    .flow-split, .nav-row, .flow-header{display:none;}
   }
 </style>
 
@@ -123,19 +136,18 @@
   </symbol>
 </svg>
 
-<section class="wrap wrap-sedang" style="padding-top:32px; padding-bottom:70px;">
+<section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="si.html">← Kembali ke Sistem Informasi</a>
-  <div class="section-head" style="margin-top:18px;">
-    <span class="kicker">Sistem Informasi</span>
-    <h2 data-materi="menggambarkan-proses-bisnis-dengan.judul" data-label="Menggambarkan Proses Bisnis dengan Flowchart">Menggambarkan Proses Bisnis dengan Flowchart</h2>
+  <div class="section-head">
+    <h1 data-materi="menggambarkan-proses-bisnis-dengan.judul" data-label="Menggambarkan Proses Bisnis dengan Flowchart">Menggambarkan Proses Bisnis dengan Flowchart</h1>
     <p data-materi="menggambarkan-proses-bisnis-dengan.1" data-label="Studi kasus: siklus pengeluaran (expenditure cycle) Pop…">Studi kasus: siklus pengeluaran (expenditure cycle) Popuri Inc.</p>
   </div>
 
   <div class="device-gate" id="deviceGate">
-    <div class="icon">🖥️</div>
-    <h3 data-materi="butuh-layar-yang-lebih.judul" data-label="Butuh layar yang lebih lebar">Butuh layar yang lebih lebar</h3>
+    <div class="icon"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-layar"/></svg></div>
+    <h2 data-materi="butuh-layar-yang-lebih.judul" data-label="Butuh layar yang lebih lebar">Butuh layar yang lebih lebar</h2>
     <p data-materi="butuh-layar-yang-lebih.1" data-label="Coba buka halaman ini dari:">Coba buka halaman ini dari:</p>
-    <div class="examples"><span>💻 Laptop</span><span>🖥️ Komputer / PC</span><span>📱 Tablet (mode lanskap)</span></div>
+    <div class="examples"><span><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-laptop"/></svg>Laptop</span><span><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-layar"/></svg>Komputer</span><span><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-tablet"/></svg>Tablet dengan posisi mendatar</span></div>
   </div>
 
   <div class="flow-card" id="flowCard" style="display:none;">
@@ -151,22 +163,22 @@
 
     <div class="flow-split">
       <div id="introPanel" class="intro-list">
-        <h4 id="introEntTitle">📋 Entitas yang Terlibat</h4>
+        <h2 id="introEntTitle">Entitas yang Terlibat</h2>
         <ul id="introEntList"></ul>
-        <h4 id="introDocTitle">📄 Dokumen yang Akan Muncul</h4>
+        <h2 id="introDocTitle">Dokumen yang Akan Muncul</h2>
         <ul id="introDocList"></ul>
       </div>
 
       <div class="text-panel" id="textPanel">
-        <h4 id="narTitle">📖 Narasi Proses</h4>
+        <h2 id="narTitle">Narasi Proses</h2>
         <p id="narParagraph"></p>
       </div>
 
       <div>
-        <div class="zoom-controls" style="margin-bottom:8px;">
-          <button type="button" id="btnZoomOut" title="Perkecil">−</button>
+        <div class="zoom-controls">
+          <button type="button" id="btnZoomOut" title="Perkecil" aria-label="Perkecil gambar">−</button>
           <span class="zoom-pct" id="zoomPct">100%</span>
-          <button type="button" id="btnZoomIn" title="Perbesar">+</button>
+          <button type="button" id="btnZoomIn" title="Perbesar" aria-label="Perbesar gambar">+</button>
         </div>
         <div class="chart-panel" id="chartPanel">
           <div class="chart-header-sticky">
@@ -179,8 +191,8 @@
 
     <div class="nav-row">
       <button type="button" class="btn btn-ghost" id="btnPrevFlow">← Sebelumnya</button>
-      <div class="spacer"></div>
-      <button type="button" class="btn btn-ghost" id="btnRestartFlow">🔁 Ulangi dari Awal</button>
+      <div class="spacer"><span>Tombol panah pada papan ketik juga bisa digunakan</span></div>
+      <button type="button" class="btn btn-ghost" id="btnRestartFlow">Ulangi dari Awal</button>
       <a href="si.html" class="btn btn-gold" id="btnNextFlow">Kembali ke Sistem Informasi →</a>
       <button type="button" class="btn btn-primary" id="btnNextStep">Lanjut →</button>
     </div>
@@ -188,7 +200,7 @@
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 
@@ -207,7 +219,7 @@
   function checkDevice(){
     const ok = window.innerWidth >= MIN_W && window.innerHeight >= MIN_H;
     deviceGate.style.display = ok ? 'none' : 'flex';
-    flowCard.style.display = ok ? 'block' : 'none';
+    flowCard.style.display = ok ? '' : 'none';
     if(ok && !initialized){ initialized = true; initFlowchart(); }
   }
   window.addEventListener('resize', checkDevice);
@@ -217,8 +229,8 @@
   // ===================================================================
   const DICT = {
     id: {
-      ui: { prev:'← Sebelumnya', next:'Lanjut →', restart:'🔁 Ulangi dari Awal', backHub:'Kembali ke Sistem Informasi →',
-            introEntTitle:'📋 Entitas yang Terlibat', introDocTitle:'📄 Dokumen yang Akan Muncul', narTitle:'📖 Narasi Proses' },
+      ui: { prev:'← Sebelumnya', next:'Lanjut →', restart:'Ulangi dari Awal', backHub:'Kembali ke Sistem Informasi →',
+            introEntTitle:'Entitas yang Terlibat', introDocTitle:'Dokumen yang Akan Muncul', narTitle:'Narasi Proses' },
       entities: [
         ['Inventory Manager','mengecek stok dan membuat permintaan pembelian'],
         ['Purchasing Department','memproses pesanan pembelian'],
@@ -269,8 +281,8 @@
       edges: { ya:'Ya', tidak:'Tidak', online:'online', email:'email', kirim:'kirim' }
     },
     en: {
-      ui: { prev:'← Previous', next:'Next →', restart:'🔁 Restart', backHub:'Back to Information Systems →',
-            introEntTitle:'📋 Entities Involved', introDocTitle:'📄 Documents That Will Appear', narTitle:'📖 Process Narrative' },
+      ui: { prev:'← Previous', next:'Next →', restart:'Restart', backHub:'Back to Information Systems →',
+            introEntTitle:'Entities Involved', introDocTitle:'Documents That Will Appear', narTitle:'Process Narrative' },
       entities: [
         ['Inventory Manager','checks stock and creates purchase requisitions'],
         ['Purchasing Department','processes purchase orders'],

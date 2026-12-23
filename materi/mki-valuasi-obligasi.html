@@ -8,83 +8,25 @@
 <title>Valuasi Obligasi - Manajemen Keuangan dan Investasi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-
-  .story-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:28px; box-shadow:var(--shadow); margin-top:24px;
-  }
-  .chapter-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:22px;}
-  .chapter-badge{
-    font-family:'Baloo 2'; font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:100px;
-    background:var(--bg-deep); color:var(--owl-dark2);
-  }
-  .progress-dots{display:flex; gap:6px;}
-  .progress-dots .dot{width:8px; height:8px; border-radius:50%; background:var(--line); transition:background .2s, transform .2s;}
-  .progress-dots .dot.active{background:var(--gold); transform:scale(1.3);}
-  .progress-dots .dot.done{background:var(--owl-mid);}
-
-  .story-layout{display:grid; grid-template-columns:290px 1fr; gap:26px; align-items:start;}
-  @media (max-width:860px){ .story-layout{display:flex; flex-direction:column; gap:18px;} }
-
-  .owl-panel{display:flex; flex-direction:column; align-items:center; gap:14px;}
-  .owl-panel svg{width:140px;}
-  .owl-panel .eyes-blink{transform-origin:150px 128px; animation:blink 4.5s ease-in-out infinite;}
-  @media (max-width:860px){ .owl-panel svg{width:80px;} }
-
-  .bubble{
-    position:relative; background:var(--bg-deep); border-radius:18px; padding:16px 18px;
-    font-size:0.93rem; line-height:1.65; color:var(--ink); min-height:150px;
-  }
-  .bubble::before{
-    content:''; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-    border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:9px solid var(--bg-deep);
-  }
-  @media (min-width:861px){
-    .bubble::before{ top:26px; left:-9px; transform:none; border-left:none; border-bottom:9px solid transparent; border-top:9px solid transparent; border-right:9px solid var(--bg-deep); }
-  }
-  .bubble .hit{
-    display:block; margin-top:10px; padding:9px 12px; background:var(--surface);
-    border-radius:10px; font-family:'Baloo 2', serif; font-size:1rem; color:var(--owl-dark2);
-  }
-
-  .chart-wrap{background:var(--bg-deep); border-radius:20px; padding:16px;}
-  #svgObligasi{width:100%; height:auto; aspect-ratio:640/430; display:block;}
-
+  /* Gaya bersama halaman materi ada di styles.css bagian 8 dan 9.
+     Yang ditulis di sini hanya milik halaman ini sendiri. */
+  #svgObligasi{aspect-ratio:640/430;}
   .viz-hide{opacity:0; transition:opacity .5s ease;}
   .viz-hide.revealed{opacity:1;}
   .tumbuh{transition:height .55s ease, y .55s ease;}
+  .bubble{min-height:190px;}
 
-  .nav-row{display:flex; align-items:center; justify-content:space-between; margin-top:24px; gap:12px; flex-wrap:wrap;}
-  .nav-row .spacer{flex:1;}
+  table.syarat td:first-child{font-family:var(--huruf-rumus); font-size:1.06rem; white-space:nowrap;}
+  .lencana{margin-left:0;}
+  .lencana.disk{background:var(--bahaya-latar); color:var(--bahaya);}
+  .lencana.prem{background:var(--baik-latar); color:var(--baik);}
+  .lencana.par{background:var(--bg-deep); color:var(--ink-soft);}
+
+  /* Muncul lewat skrip, hanya di langkah terakhir. */
   #btnRestart{display:none;}
-
-  .kotak-materi{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
-    box-shadow:var(--shadow); padding:26px; margin-top:22px;
-  }
-  .kotak-materi h3{font-size:1.2rem; margin-bottom:6px;}
-  .kotak-materi > p{color:var(--ink-soft); font-size:0.94rem; line-height:1.65; margin:0 0 14px; max-width:74ch;}
-  .rumus{
-    display:inline-block; background:var(--bg-deep); border-radius:14px; padding:14px 20px;
-    font-size:1.05rem; color:var(--owl-dark2); font-family:'Baloo 2', serif; margin:4px 8px 10px 0;
-  }
-  .rumus .pecahan{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 4px;}
-  .rumus .pecahan .atas{border-bottom:2px solid var(--owl-dark2); padding:0 8px 2px;}
-  .rumus .pecahan .bawah{padding:2px 8px 0;}
-
-  table.syarat{width:100%; border-collapse:collapse; margin-top:12px; font-size:0.9rem;}
-  table.syarat th, table.syarat td{padding:11px 12px; border-bottom:1px solid var(--line); text-align:left;}
-  table.syarat th{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-deep);}
-  table.syarat td:first-child{font-family:'Baloo 2'; font-weight:700; color:var(--owl-dark2); white-space:nowrap;}
-  .lencana{display:inline-block; padding:3px 10px; border-radius:100px; font-size:0.74rem; font-weight:800;}
-  .lencana.disk{background:#FBE3E2; color:#B03B37;}
-  .lencana.prem{background:#E1F5E9; color:#1E7A44;}
-  .lencana.par{background:#E7EDF1; color:#5C7285;}
 </style>
 
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
@@ -123,12 +65,11 @@
   </symbol>
 </svg>
 
-<section class="wrap wrap-sedang" style="padding-top:32px; padding-bottom:70px;">
+<section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="mki.html">← Kembali ke Manajemen Keuangan dan Investasi</a>
 
-  <div class="section-head" style="margin-top:18px;">
-    <span class="kicker">Manajemen Keuangan dan Investasi</span>
-    <h2 data-materi="valuasi-obligasi.judul" data-label="Valuasi Obligasi">Valuasi Obligasi</h2>
+  <div class="section-head">
+    <h1 data-materi="valuasi-obligasi.judul" data-label="Valuasi Obligasi">Valuasi Obligasi</h1>
     <p data-materi="valuasi-obligasi.1" data-label="Menjumlahkan seluruh bunga yang akan diterima, ditambah…">Menjumlahkan seluruh bunga yang akan diterima, ditambah pokok yang dikembalikan di akhir, setelah semuanya ditarik ke nilai hari ini.</p>
   </div>
 
@@ -140,7 +81,7 @@
 
     <div class="story-layout">
       <div class="owl-panel">
-        <svg viewBox="0 0 300 300"><use href="#kafbe-owl"/></svg>
+        <p class="owl-kepala"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>Si Hantu Biru</p>
         <div class="bubble" id="bubbleText"></div>
       </div>
       <div class="chart-wrap">
@@ -150,14 +91,14 @@
 
     <div class="nav-row">
       <button type="button" class="btn btn-ghost" id="btnPrev">← Sebelumnya</button>
-      <div class="spacer"></div>
-      <button type="button" class="btn btn-ghost" id="btnRestart">🔁 Ulangi dari Awal</button>
+      <div class="spacer"><span>Tombol panah pada papan ketik juga bisa digunakan</span></div>
+      <button type="button" class="btn btn-ghost" id="btnRestart">Ulangi dari Awal</button>
       <button type="button" class="btn btn-primary" id="btnNext">Lanjut →</button>
     </div>
   </div>
 
   <div class="kotak-materi">
-    <h3 data-materi="rumusnya.judul" data-label="Rumusnya">Rumusnya</h3>
+    <h2 data-materi="rumusnya.judul" data-label="Rumusnya">Rumusnya</h2>
     <p data-materi="rumusnya.1" data-label="Yang barusan dikerjakan langkah demi langkah adalah per…">Yang barusan dikerjakan langkah demi langkah adalah persamaan ini. Bagian kiri menjumlahkan seluruh bunga, bagian kanan mengurus pokok yang kembali di akhir.</p>
     <div class="rumus">
       B<sub>0</sub> = I ×
@@ -176,7 +117,7 @@
   </div>
 
   <div class="kotak-materi">
-    <h3 data-materi="kenapa-harganya-bisa-di.judul" data-label="Kenapa harganya bisa di bawah atau di atas par">Kenapa harganya bisa di bawah atau di atas par</h3>
+    <h2 data-materi="kenapa-harganya-bisa-di.judul" data-label="Kenapa harganya bisa di bawah atau di atas par">Kenapa harganya bisa di bawah atau di atas par</h2>
     <p data-materi="kenapa-harganya-bisa-di.1" data-label="Bunga yang dijanjikan obligasi sudah dikunci sejak dite…">Bunga yang dijanjikan obligasi sudah dikunci sejak diterbitkan, sedangkan imbal hasil yang diminta pasar terus berubah. Selisih keduanya yang menentukan harga.</p>
     <table class="syarat">
       <thead><tr><th>Keadaan</th><th>Harga</th><th>Disebut</th><th>Alasannya</th></tr></thead>
@@ -201,7 +142,7 @@
   </div>
 
   <div class="kotak-materi">
-    <h3 data-materi="kalau-bunganya-dibayar-dua.judul" data-label="Jika bunganya dibayar dua kali setahun">Jika bunganya dibayar dua kali setahun</h3>
+    <h2 data-materi="kalau-bunganya-dibayar-dua.judul" data-label="Jika bunganya dibayar dua kali setahun">Jika bunganya dibayar dua kali setahun</h2>
     <p data-materi="kalau-bunganya-dibayar-dua.1" data-label="Semua angka yang berkaitan dengan satu periode dibelah…">Semua angka yang berkaitan dengan satu periode dibelah dua, dan banyaknya periode dikalikan dua. Bentuk persamaannya tidak berubah sama sekali.</p>
     <div class="rumus">
       B<sub>0</sub> =
@@ -214,7 +155,7 @@
   </div>
 
   <div class="kotak-materi">
-    <h3 data-materi="yield-to-maturity.judul" data-label="Yield to Maturity">Yield to Maturity</h3>
+    <h2 data-materi="yield-to-maturity.judul" data-label="Yield to Maturity">Yield to Maturity</h2>
     <p data-materi="yield-to-maturity.1" data-label="Jika harga obligasinya sudah diketahui dan yang dicari…">Jika harga obligasinya sudah diketahui dan yang dicari justru imbal hasilnya, pertanyaannya dibalik: berapa tingkat pengembalian yang didapat pembeli bila obligasi dipegang sampai jatuh tempo. Perkiraan cepatnya menggunakan rumus berikut.</p>
     <div class="rumus">
       YTM =
@@ -228,7 +169,7 @@
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 

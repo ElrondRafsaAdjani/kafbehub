@@ -8,28 +8,8 @@
 <title>Sistem Informasi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-  .course-hero{
-    background:linear-gradient(135deg, var(--owl-dark2), var(--owl-dark));
-    border-radius:32px; padding:36px 32px; color:#fff; margin-top:18px;
-    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
-  }
-  .course-hero .icon{
-    width:72px; height:72px; border-radius:20px; background:rgba(255,255,255,0.12);
-    display:flex; align-items:center; justify-content:center; font-size:2.1rem; flex-shrink:0;
-  }
-  .course-hero h1{color:#fff; font-size:1.8rem;}
-  .course-hero p{color:#CFE0EC; margin-top:6px; max-width:60ch; line-height:1.55;}
-  .desktop-note{
-    display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); color:#FCE7BB;
-    font-size:0.78rem; font-weight:700; padding:5px 12px; border-radius:100px; margin-top:12px;
-  }
-</style>
-
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
      <head> dan tidak ditunda, supaya layar pemeliharaan sempat dipasang
      SEBELUM isi halaman tergambar. Jika berkas ini gagal, halaman tetap
@@ -70,35 +50,34 @@
   </symbol>
 </svg>
 
-<section class="wrap" style="padding-top:32px; padding-bottom:64px;">
+<section class="wrap halaman-isi">
   <a class="back-link" href="../index.html#visualisasi">← Kembali ke Hub</a>
 
   <div class="course-hero" data-bagian="Kepala Halaman">
-    <div class="icon">🗂️</div>
     <div>
       <h1 data-en="Information Systems" data-teks="si.judul" data-label="Judul mata kuliah">Sistem Informasi</h1>
       <p data-teks="si.teks" data-label="Keterangan mata kuliah">Visualisasi langkah kerja untuk konsep-konsep Sistem Informasi. Dimulai dari menggambarkan proses bisnis dengan flowchart, dibangun langkah demi langkah, disinkronkan dengan narasi kasusnya.</p>
-      <span class="desktop-note">🖥️ Sebagian fitur di sini butuh layar lebar (laptop/PC/tablet)</span>
+      <span class="desktop-note"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-layar"/></svg>Sebagian isinya membutuhkan layar lebar, seperti laptop atau tablet.</span>
     </div>
   </div>
 
   <p class="catatan-layar" data-en="Visuals are more comfortable on a tablet, laptop, or desktop. They still open on a phone.">Visualisasi materi lebih nyaman dibuka melalui tablet, laptop, atau komputer. Halaman ini tetap dapat dibuka melalui ponsel.</p>
   <div data-bagian="Daftar Visualisasi">
-    <div class="section-head" style="margin-top:40px;">
+    <div class="section-head">
       <span class="kicker" data-en="Visual List" data-teks="si.daftar.label" data-label="Label bagian">Daftar Visualisasi</span>
       <h2 data-en="Choose a topic" data-teks="si.daftar.judul" data-label="Judul bagian">Pilih topik</h2>
     </div>
     <div class="card-grid" data-urutan="materi-si">
       <div class="feature-card" data-fitur="materi-si-flowchart" data-fitur-label="Sistem Informasi: Flowchart Proses Bisnis">
         <span class="badge badge-live" data-en="Active">Aktif</span>
-        <div class="feature-icon">🔀</div>
+        <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-si"/></svg></div>
         <h3 data-teks="si.flowchart.judul" data-label="Flowchart Proses Bisnis: judul">Flowchart Proses Bisnis</h3>
         <p data-teks="si.flowchart.teks" data-label="Flowchart Proses Bisnis: keterangan">Studi kasus siklus pengeluaran (expenditure cycle) Popuri Inc., flowchart swimlane-nya dibangun bertahap, mulai dari entitas dan dokumen, pool tiap entitas, sampai alur lengkapnya, yang diselaraskan dengan narasi di sampingnya.</p>
         <a href="si-flowchart-popuri.html" class="btn btn-gold" data-en="Open Visual">Buka Visualisasi</a>
       </div>
       <div class="feature-card" data-fitur="materi-si-erd" data-fitur-label="Sistem Informasi: ERD">
         <span class="badge badge-soon" data-en="Coming Soon">Segera Hadir</span>
-        <div class="feature-icon">🗄️</div>
+        <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-erd"/></svg></div>
         <h3 data-teks="si.erd.judul" data-label="ERD: judul">Entity Relationship Diagram (ERD)</h3>
         <p data-teks="si.erd.teks" data-label="ERD: keterangan">Merancang struktur basis data: entitas, atribut, dan relasi antar tabel.</p>
       </div>
@@ -107,7 +86,7 @@
 </section>
 
 <footer class="wrap" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 

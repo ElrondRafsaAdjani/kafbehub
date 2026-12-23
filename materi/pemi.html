@@ -8,24 +8,8 @@
 <title>Pengantar Mikroekonomi - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<style>
-  .back-link{font-weight:600; font-size:0.9rem; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
-  .back-link:hover{color:var(--owl-dark2);}
-  .course-hero{
-    background:linear-gradient(135deg, var(--owl-dark2), var(--owl-dark));
-    border-radius:32px; padding:36px 32px; color:#fff; margin-top:18px;
-    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
-  }
-  .course-hero .icon{
-    width:72px; height:72px; border-radius:20px; background:rgba(255,255,255,0.12);
-    display:flex; align-items:center; justify-content:center; font-size:2.1rem; flex-shrink:0;
-  }
-  .course-hero h1{color:#fff; font-size:1.8rem;}
-  .course-hero p{color:#CFE0EC; margin-top:6px; max-width:60ch; line-height:1.55;}
-</style>
-
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
      <head> dan tidak ditunda, supaya layar pemeliharaan sempat dipasang
      SEBELUM isi halaman tergambar. Jika berkas ini gagal, halaman tetap
@@ -74,11 +58,10 @@
   </symbol>
 </svg>
 
-<section class="wrap" style="padding-top:32px; padding-bottom:64px;">
+<section class="wrap halaman-isi">
   <a class="back-link" href="../index.html#visualisasi">← Kembali ke Hub</a>
 
   <div class="course-hero" data-bagian="Kepala Halaman">
-    <div class="icon">📈</div>
     <div>
       <h1 data-en="Introductory Microeconomics" data-teks="pemi.judul" data-label="Judul mata kuliah">Pengantar Mikroekonomi</h1>
       <p data-teks="pemi.teks" data-label="Keterangan mata kuliah">Visualisasi langkah kerja untuk konsep dasar mikroekonomi. Dimulai dari grafik supply dan demand, ekuilibrium, sampai elastisitas. Berlanjut ke surplus konsumen, surplus produsen, deadweight loss, dan bentuk-bentuk pasar.</p>
@@ -87,35 +70,35 @@
 
   <p class="catatan-layar" data-en="Visuals are more comfortable on a tablet, laptop, or desktop. They still open on a phone.">Visualisasi materi lebih nyaman dibuka melalui tablet, laptop, atau komputer. Halaman ini tetap dapat dibuka melalui ponsel.</p>
   <div data-bagian="Daftar Visualisasi">
-    <div class="section-head" style="margin-top:40px;">
+    <div class="section-head">
       <span class="kicker" data-en="Visual List" data-teks="pemi.daftar.label" data-label="Label bagian">Daftar Visualisasi</span>
       <h2 data-en="Choose a topic" data-teks="pemi.daftar.judul" data-label="Judul bagian">Pilih topik</h2>
     </div>
     <div class="card-grid card-grid-4" data-urutan="materi-pemi">
       <div class="feature-card" data-fitur="materi-pemi-supply-demand" data-fitur-label="Mikroekonomi: Grafik Supply dan Demand">
         <span class="badge badge-live" data-en="Active">Aktif</span>
-        <div class="feature-icon">⚖️</div>
+        <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-pemi"/></svg></div>
         <h3 data-en="Supply and Demand Graph" data-teks="pemi.supply-demand.judul" data-label="Grafik Supply dan Demand: judul">Grafik Supply dan Demand</h3>
         <p data-teks="pemi.supply-demand.teks" data-label="Grafik Supply dan Demand: keterangan">Penjelasan titik demi titik bagaimana kurva permintaan dan penawaran terbentuk, sampai ditemukan titik keseimbangannya melalui animasi.</p>
         <a href="pemi-supply-demand.html" class="btn btn-gold" data-en="Open Visual">Buka Visualisasi</a>
       </div>
       <div class="feature-card" data-fitur="materi-pemi-shift-movement" data-fitur-label="Mikroekonomi: Shift dan Movement">
         <span class="badge badge-live" data-en="Active">Aktif</span>
-        <div class="feature-icon">↔️</div>
+        <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-geser"/></svg></div>
         <h3 data-en="Shift vs. Movement Along the Curve" data-teks="pemi.shift-movement.judul" data-label="Shift dan Movement: judul">Shift vs. Movement Along the Curve</h3>
         <p data-teks="pemi.shift-movement.teks" data-label="Shift dan Movement: keterangan">Bedanya kurva yang "bergeser" (shift, dipicu faktor selain harga) dengan titik yang "bergerak menyusuri" kurva yang sama (movement, dipicu perubahan harga), termasuk excess demand dan excess supply yang muncul akibatnya.</p>
         <a href="pemi-shift-movement.html" class="btn btn-gold" data-en="Open Visual">Buka Visualisasi</a>
       </div>
       <div class="feature-card" data-fitur="materi-pemi-elastisitas" data-fitur-label="Mikroekonomi: Elastisitas">
         <span class="badge badge-live" data-en="Active">Aktif</span>
-        <div class="feature-icon">📐</div>
+        <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-elastis"/></svg></div>
         <h3 data-en="Elasticity and Its Curve Shapes" data-teks="pemi.elastisitas.judul" data-label="Elastisitas: judul">Elastisitas dan Bentuk Kurvanya</h3>
         <p data-teks="pemi.elastisitas.teks" data-label="Elastisitas: keterangan">Arti elastisitas sebagai derajat kepekaan, cara menghitung koefisien Ed langkah demi langkah, lalu gambar lima bentuk kurva permintaan mulai dari perfectly inelastic sampai perfectly elastic.</p>
         <a href="pemi-elastisitas.html" class="btn btn-gold" data-en="Open Visual">Buka Visualisasi</a>
       </div>
       <div class="feature-card" data-fitur="materi-pemi-surplus-dwl" data-fitur-label="Mikroekonomi: Surplus dan Deadweight Loss">
         <span class="badge badge-live" data-en="Active">Aktif</span>
-        <div class="feature-icon">🧾</div>
+        <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-surplus"/></svg></div>
         <h3 data-teks="pemi.surplus-dwl.judul" data-label="Surplus dan Deadweight Loss: judul">Surplus Konsumen, Produsen, dan Deadweight Loss</h3>
         <p data-teks="pemi.surplus-dwl.teks" data-label="Surplus dan Deadweight Loss: keterangan">Dilanjutkan dari kurva supply dan demand, lihat area surplus konsumen dan produsen, lalu apa yang terjadi ke keduanya (dan ke kesejahteraan sosial) ketika ada pajak dan monopoli.</p>
         <a href="pemi-surplus-dwl.html" class="btn btn-gold" data-en="Open Visual">Buka Visualisasi</a>
@@ -125,7 +108,7 @@
 </section>
 
 <footer class="wrap" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 

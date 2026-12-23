@@ -8,7 +8,7 @@
 <title>KAFBE Hub - Kelompok Asisten FBE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
@@ -72,17 +72,29 @@
 <section id="beranda" class="hero" data-bagian="Sambutan">
   <div class="wrap hero-inner">
     <div>
-      <span class="eyebrow" data-en="🦉 FBE Assistant Team" data-teks="beranda.sambutan.label" data-label="Label kecil di atas judul">🦉 Kelompok Asisten FBE</span>
+      <span class="eyebrow" data-en="FBE Assistant Team" data-teks="beranda.sambutan.label" data-label="Label kecil di atas judul">Kelompok Asisten FBE</span>
       <h1 data-en="Learn with the KAFBE &lt;em&gt;Owl&lt;/em&gt;" data-teks="beranda.sambutan.judul" data-label="Judul utama">Belajar bersama <em>Burung Hantu</em> KAFBE</h1>
       <p class="lead" data-en="Where FBE UBAYA students learn course material through visualisations and games." data-teks="beranda.sambutan.teks" data-label="Kalimat pembuka"> Platform belajar bagi mahasiswa FBE UBAYA untuk memahami materi kuliah melalui visualisasi dan game.</p>
       <div class="hero-cta">
-        <a href="#visualisasi" class="btn btn-primary" data-en="📊 Open Course Visuals" data-teks="beranda.sambutan.tombol1" data-label="Tombol pertama">📊 Buka Visualisasi Materi</a>
-        <a href="jadwal.html" class="btn btn-ghost" data-en="🗓️ Class Schedule" data-teks="beranda.sambutan.tombol2" data-label="Tombol kedua">🗓️ Jadwal Kelas</a>
-        <a href="#main-santai" class="btn btn-ghost" data-en="🎮 Casual Games" data-teks="beranda.sambutan.tombol3" data-label="Tombol ketiga">🎮 Game Santai</a>
+        <a href="#visualisasi" class="btn btn-primary" data-en="Open Course Visuals" data-teks="beranda.sambutan.tombol1" data-label="Tombol pertama">Buka Visualisasi Materi</a>
+        <a href="jadwal.html" class="btn btn-ghost" data-en="Class Schedule" data-teks="beranda.sambutan.tombol2" data-label="Tombol kedua">Jadwal Kelas</a>
+        <a href="#main-santai" class="btn btn-ghost" data-en="Casual Games" data-teks="beranda.sambutan.tombol3" data-label="Tombol ketiga">Game Santai</a>
       </div>
     </div>
     <div class="hero-owl-stage">
-      <svg class="hero-owl" viewBox="0 0 300 300"><use href="#kafbe-owl"/></svg>
+      <!-- Digambar oleh shared/grafik-pembuka.js. Tetap tersembunyi jika
+           berkas itu gagal dimuat. -->
+      <div class="grafik-pembuka" id="grafikPembuka" hidden>
+        <svg class="gp-kanvas" id="gpKanvas" viewBox="0 0 560 340" role="img" aria-labelledby="gpNarasi"></svg>
+        <div class="gp-kendali">
+          <label for="gpGeser" data-en="Shift demand">Geser permintaan</label>
+          <input type="range" id="gpGeser" min="-4" max="4" step="1" value="0" />
+        </div>
+        <div class="gp-narasi">
+          <svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
+          <p id="gpNarasi" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -93,31 +105,31 @@
     <span class="kicker" data-en="Four Features in This Hub" data-teks="beranda.ruang.label" data-label="Label bagian">Empat Fitur di Hub Ini</span>
     <h2 data-en="Play, learn, and see how it works." data-teks="beranda.ruang.judul" data-label="Judul bagian">Bermain, belajar, dan memahami cara kerjanya.</h2>
   </div>
-  <div class="card-grid card-grid-4" data-urutan="beranda-ruang">
+  <div class="card-grid card-grid-4 kisi-ringkas" data-urutan="beranda-ruang">
     <div class="feature-card" data-fitur="jadwal" data-fitur-label="Jadwal Kelas">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">🗓️</div>
+      <div class="feature-icon"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kalender"/></svg></div>
       <h3 data-en="Class Schedule" data-teks="beranda.kartu.jadwal.judul" data-label="Jadwal Kelas: judul">Jadwal Kelas</h3>
       <p data-en="Daily course schedule, with times, class groups, and rooms." data-teks="beranda.kartu.jadwal.teks" data-label="Jadwal Kelas: keterangan">Jadwal mata kuliah per hari, lengkap dengan jam, KP, dan ruangan.</p>
       <a href="jadwal.html" class="btn btn-gold" data-en="View Schedule" data-teks="beranda.kartu.jadwal.tombol" data-label="Jadwal Kelas: tombol">Lihat Jadwal</a>
     </div>
     <div class="feature-card" data-fitur="visualisasi" data-fitur-label="Visualisasi Materi">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">📊</div>
+      <div class="feature-icon"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-grafik"/></svg></div>
       <h3 data-en="Course Visuals" data-teks="beranda.kartu.visualisasi.judul" data-label="Visualisasi Materi: judul">Visualisasi Materi</h3>
       <p data-en="Learn course material through visuals that make it easier to grasp." data-teks="beranda.kartu.visualisasi.teks" data-label="Visualisasi Materi: keterangan">Belajar materi dengan visualisasi untuk memudahkan pemahaman.</p>
       <a href="#visualisasi" class="btn btn-gold" data-en="See All Courses" data-teks="beranda.kartu.visualisasi.tombol" data-label="Visualisasi Materi: tombol">Lihat Semua Mata Kuliah</a>
     </div>
     <div class="feature-card" data-fitur="main-santai" data-fitur-label="Game Santai">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">🎮</div>
+      <div class="feature-icon"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-permainan"/></svg></div>
       <h3 data-en="Casual Games" data-teks="beranda.kartu.santai.judul" data-label="Game Santai: judul">Game Santai</h3>
       <p data-en="Light games for a break between classes. Starting with &lt;strong&gt;Flappy Owl&lt;/strong&gt;, a Flappy Bird twist starring the KAFBE mascot." data-teks="beranda.kartu.santai.teks" data-label="Game Santai: keterangan">Game ringan untuk refreshing di sela kuliah atau asistensi. Dimulai dengan <strong>Flappy Owl</strong>, versi Flappy Bird dengan maskot KAFBE.</p>
       <a href="game-santai/flappy-owl.html" class="btn btn-gold" data-en="Play" data-teks="beranda.kartu.santai.tombol" data-label="Game Santai: tombol">Mainkan</a>
     </div>
     <div class="feature-card" data-fitur="belajar-main" data-fitur-label="Belajar Sambil Bermain">
       <span class="badge badge-soon" data-en="In Development">Dalam Pengembangan</span>
-      <div class="feature-icon">🧠</div>
+      <div class="feature-icon"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-belajar"/></svg></div>
       <h3 data-en="Learn by Playing" data-teks="beranda.kartu.belajar.judul" data-label="Belajar Sambil Bermain: judul">Belajar Sambil Bermain</h3>
       <p data-en="Learning through games, so exploring the material feels lighter." data-teks="beranda.kartu.belajar.teks" data-label="Belajar Sambil Bermain: keterangan">Belajar melalui game untuk memudahkan pemahaman dan membuat eksplorasi materi lebih menyenangkan.</p>
       <a href="#belajar-main" class="btn btn-ghost" data-en="See the Plan" data-teks="beranda.kartu.belajar.tombol" data-label="Belajar Sambil Bermain: tombol">Lihat Rencana</a>
@@ -136,42 +148,42 @@
   <div class="card-grid" data-urutan="beranda-visualisasi">
     <div class="feature-card" data-fitur="materi-pemi" data-fitur-label="Pengantar Mikroekonomi">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">📈</div>
+      <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-pemi"/></svg></div>
       <h3 data-en="Introductory Microeconomics" data-teks="beranda.mk.pemi.judul" data-label="Mikroekonomi: judul">Pengantar Mikroekonomi</h3>
       <p data-en="Demand and supply curves, elasticity, surplus, deadweight loss, and market structures." data-teks="beranda.mk.pemi.teks" data-label="Mikroekonomi: keterangan">Kurva demand dan supply, elastisitas, surplus, deadweight loss, serta bentuk pasar.</p>
       <a href="materi/pemi.html" class="btn btn-gold" data-en="Open">Buka</a>
     </div>
     <div class="feature-card" data-fitur="materi-si" data-fitur-label="Sistem Informasi">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">🗂️</div>
+      <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-si"/></svg></div>
       <h3 data-en="Information Systems" data-teks="beranda.mk.si.judul" data-label="Sistem Informasi: judul">Sistem Informasi</h3>
       <p data-en="Mapping business processes with flowcharts and ERDs, built step by step. Needs a wide screen (laptop, desktop, or tablet)." data-teks="beranda.mk.si.teks" data-label="Sistem Informasi: keterangan">Menggambarkan proses bisnis dengan flowchart dan ERD, dibangun langkah demi langkah. Membutuhkan layar lebar seperti laptop, PC, atau tablet.</p>
       <a href="materi/si.html" class="btn btn-gold" data-en="Open">Buka</a>
     </div>
     <div class="feature-card" data-fitur="materi-mo" data-fitur-label="Manajemen Operasi">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">🛠️</div>
+      <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-mo"/></svg></div>
       <h3 data-en="Operations Management" data-teks="beranda.mk.mo.judul" data-label="Manajemen Operasi: judul">Manajemen Operasi</h3>
       <p data-en="The Critical Path Method of a project: forward pass, backward pass, and slack time." data-teks="beranda.mk.mo.teks" data-label="Manajemen Operasi: keterangan">Critical Path Method sebuah proyek: perhitungan maju, perhitungan mundur, dan slack time.</p>
       <a href="materi/mo.html" class="btn btn-gold" data-en="Open">Buka</a>
     </div>
     <div class="feature-card" data-fitur="materi-mki" data-fitur-label="Manajemen Keuangan dan Investasi">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">💰</div>
+      <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-mki"/></svg></div>
       <h3 data-en="Financial Management and Investment" data-teks="beranda.mk.mki.judul" data-label="Manajemen Keuangan: judul">Manajemen Keuangan dan Investasi</h3>
       <p data-en="Time value of money, bond valuation, and stock valuation." data-teks="beranda.mk.mki.teks" data-label="Manajemen Keuangan: keterangan">Time value of money, valuasi obligasi, dan valuasi saham.</p>
       <a href="materi/mki.html" class="btn btn-gold" data-en="Open">Buka</a>
     </div>
     <div class="feature-card" data-fitur="materi-stat2" data-fitur-label="Statistika 2">
       <span class="badge badge-live" data-en="Active">Aktif</span>
-      <div class="feature-icon">📊</div>
+      <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-stat2"/></svg></div>
       <h3 data-en="Statistics 2" data-teks="beranda.mk.stat2.judul" data-label="Statistika 2: judul">Statistika 2</h3>
       <p data-en="The normal curve and how its shape emerges from real data." data-teks="beranda.mk.stat2.teks" data-label="Statistika 2: keterangan">Kurva normal dan bagaimana bentuknya muncul dari data nyata.</p>
       <a href="materi/stat2.html" class="btn btn-gold" data-en="Open">Buka</a>
     </div>
     <div class="feature-card" data-fitur="materi-akun" data-fitur-label="Pengantar Akuntansi">
       <span class="badge badge-soon" data-en="In Development">Dalam Pengembangan</span>
-      <div class="feature-icon">📒</div>
+      <div class="kartu-gambar"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-akun"/></svg></div>
       <h3 data-en="Introductory Accounting" data-teks="beranda.mk.akun.judul" data-label="Pengantar Akuntansi: judul">Pengantar Akuntansi</h3>
       <p data-en="In development." data-teks="beranda.mk.akun.teks" data-label="Pengantar Akuntansi: keterangan">Dalam pengembangan.</p>
     </div>
@@ -183,46 +195,28 @@
   <div class="section-head">
     <span class="kicker" data-en="Learn by Playing" data-teks="beranda.belajar.label" data-label="Label bagian">Belajar Sambil Bermain</span>
     <h2 data-en="Planned learning games" data-teks="beranda.belajar.judul" data-label="Judul bagian">Rencana game pembelajaran</h2>
-    <p data-en="In development." data-teks="beranda.belajar.teks" data-label="Keterangan bagian">Dalam pengembangan.</p>
+    <p data-en="The first learning games are still being prepared. For now, every topic already has a step-by-step visual you can open." data-teks="beranda.belajar.teks" data-label="Keterangan bagian">Game pembelajaran pertama masih disiapkan. Sementara itu, materinya sudah bisa dipelajari lewat visualisasi langkah demi langkah.</p>
   </div>
-  <div class="card-grid">
-    <div class="feature-card">
-      <span class="badge badge-soon" data-en="In Development">Dalam Pengembangan</span>
-      <div class="feature-icon">🔀</div>
-      <h3 data-en="In Development">Dalam Pengembangan</h3>
-      <p data-en="In development.">Dalam pengembangan.</p>
-    </div>
-    <div class="feature-card">
-      <span class="badge badge-soon" data-en="In Development">Dalam Pengembangan</span>
-      <div class="feature-icon">📈</div>
-      <h3 data-en="In Development">Dalam Pengembangan</h3>
-      <p data-en="In development.">Dalam pengembangan.</p>
-    </div>
-    <div class="feature-card">
-      <span class="badge badge-soon" data-en="In Development">Dalam Pengembangan</span>
-      <div class="feature-icon">🧩</div>
-      <h3 data-en="In Development">Dalam Pengembangan</h3>
-      <p data-en="In development.">Dalam pengembangan.</p>
-    </div>
-  </div>
+  <a href="#visualisasi" class="btn btn-ghost" data-en="Choose a course">Pilih mata kuliah</a>
 </section>
 
 <!-- ============ MAIN SANTAI (preview, game ada di file sendiri) ============ -->
 <section id="main-santai" class="wrap" data-bagian="Game Santai">
   <div class="section-head">
     <span class="kicker" data-en="Casual Games" data-teks="beranda.santai.label" data-label="Label bagian">Game Santai</span>
-    <h2 data-en="Flappy Owl 🦉" data-teks="beranda.santai.judul" data-label="Judul bagian">Flappy Owl 🦉</h2>
+    <h2 data-en="Flappy Owl" data-teks="beranda.santai.judul" data-label="Judul bagian">Flappy Owl</h2>
     <p data-en="Fly the blue KAFBE owl through the obstacles." data-teks="beranda.santai.teks" data-label="Keterangan bagian">Terbangkan Si Hantu Biru KAFBE melewati rintangan.</p>
   </div>
-  <div class="feature-card" style="max-width:420px;" data-fitur="main-santai" data-fitur-label="Game Santai (kartu bawah)">
+  <div class="feature-card kartu-game" data-fitur="main-santai" data-fitur-label="Game Santai (kartu bawah)">
     <span class="badge badge-live" data-en="Active">Aktif</span>
-    <svg viewBox="0 0 300 300" style="width:80px;"><use href="#kafbe-owl"/></svg>
+    <div class="kg-gambar"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg></div>
     <h3>Flappy Owl</h3>
     <p data-en="Click, tap, or press Space to fly. The leaderboard is shared by every visitor." data-teks="beranda.santai.cara" data-label="Cara bermain">Klik, ketuk, atau tekan Spasi untuk terbang. Papan peringkat berlaku untuk seluruh pengunjung.</p>
     <a href="game-santai/flappy-owl.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.santai.tombol" data-label="Tombol main">Mainkan Sekarang</a>
   </div>
-  <div class="feature-card" style="max-width:420px; margin-top:18px;" data-fitur="agenda-tersembunyi" data-fitur-label="Game Agenda Tersembunyi">
+  <div class="feature-card kartu-game" data-fitur="agenda-tersembunyi" data-fitur-label="Game Agenda Tersembunyi">
     <span class="badge badge-live" data-en="Active">Aktif</span>
+    <div class="kg-gambar kg-lukisan"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-agenda"/></svg></div>
     <h3 data-en="Hidden Agenda" data-teks="beranda.agenda.judul" data-label="Agenda Tersembunyi: judul">Agenda Tersembunyi</h3>
     <p data-en="A multiplayer mystery game for class ice breaking. Five factions, secret agendas, and group decisions. No account needed, just enter your name." data-teks="beranda.agenda.teks" data-label="Agenda Tersembunyi: keterangan">Game misteri multipemain untuk ice breaking kelas. Lima kubu, agenda rahasia, dan keputusan bersama. Tidak perlu akun, cukup isi nama.</p>
     <a href="game-santai/agenda-tersembunyi.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.agenda.tombol" data-label="Agenda Tersembunyi: tombol">Mainkan Sekarang</a>
@@ -230,11 +224,12 @@
 </section>
 
 <footer class="wrap" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 
 <script src="main.js"></script>
+<script src="/shared/grafik-pembuka.js"></script>
 <script>
 /*
   Pengumuman dari halaman /operasional. Sengaja dimuat setelah halaman tampil
@@ -280,7 +275,7 @@
 
       isi.innerHTML = daftar.map(p => `
         <article class="pengumuman${p.pin ? ' pengumuman-pin' : ''}">
-          ${p.pin ? '<span class="pengumuman-label">📌 Disematkan</span>' : ''}
+          ${p.pin ? '<span class="pengumuman-label"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-pin"/></svg>Disematkan</span>' : ''}
           <h3>${esc(p.judul)}</h3>
           ${p.isi ? `<p>${esc(p.isi)}</p>` : ''}
         </article>`).join('');

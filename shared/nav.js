@@ -74,14 +74,16 @@
     '<header class="nav">' +
       '<div class="nav-inner">' +
         '<a class="brand" href="/index.html">' +
-          '<svg viewBox="0 0 300 300"><use href="#kafbe-owl"/></svg>' +
+          '<svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>' +
           '<span class="brand-text"><span class="blue">KA</span><span class="gold">FBE</span><span class="blue"> Hub</span></span>' +
         '</a>' +
         '<div class="nav-kanan">' +
           saklarBahasa +
-          '<button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>' +
+          '<button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">' +
+            '<svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-menu"/></svg>' +
+          '</button>' +
         '</div>' +
-        '<nav class="links" id="navLinks">' + butir + '</nav>' +
+        '<nav class="links" id="navLinks" aria-label="Menu utama">' + butir + '</nav>' +
       '</div>' +
     '</header>';
 
@@ -120,5 +122,14 @@
       daftar.classList.remove('open');
       tombol.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  // Menu yang terbuka bisa ditutup dengan Escape, dan fokusnya dikembalikan
+  // ke tombolnya supaya pemakai papan ketik tidak kehilangan posisi.
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' || !daftar.classList.contains('open')) return;
+    daftar.classList.remove('open');
+    tombol.setAttribute('aria-expanded', 'false');
+    tombol.focus();
   });
 })();

@@ -8,7 +8,7 @@
 <title>Jadwal Kelas - KAFBE Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 <!-- Status situs, status fitur, dan naskah pengganti. Sengaja dimuat di
@@ -55,23 +55,25 @@
 </svg>
 
 <!-- ============ ISI ============ -->
-<section class="wrap wrap-sedang" style="padding-top:44px;" data-bagian="Kepala Halaman">
-  <div class="section-head">
-    <span class="kicker" data-teks="jadwal.label" data-label="Label bagian">Jadwal Kelas</span>
-    <h2 data-teks="jadwal.judul" data-label="Judul halaman">Jadwal mata kuliah per minggu</h2>
+<section class="wrap wrap-sedang" data-bagian="Kepala Halaman">
+  <div class="jadwal-kepala">
+    <div class="section-head">
+      <span class="kicker" data-teks="jadwal.label" data-label="Label bagian">Jadwal Kelas</span>
+      <h1 data-teks="jadwal.judul" data-label="Judul halaman">Jadwal mata kuliah per minggu</h1>
+    </div>
+
+    <div class="week-nav" id="weekNav" hidden>
+      <button class="week-btn" id="prevWeek" aria-label="Minggu sebelumnya"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kiri"/></svg></button>
+      <div class="week-label">
+        <strong id="weekRange"></strong>
+        <button class="week-reset" id="thisWeek" hidden>Kembali ke minggu ini</button>
+      </div>
+      <button class="week-btn" id="nextWeek" aria-label="Minggu berikutnya"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kanan"/></svg></button>
+    </div>
   </div>
 
   <div id="kotakPerubahan"></div>
   <div id="kotakPeringatan"></div>
-
-  <div class="week-nav" id="weekNav" hidden>
-    <button class="week-btn" id="prevWeek" aria-label="Minggu sebelumnya">‹</button>
-    <div class="week-label">
-      <strong id="weekRange"></strong>
-      <button class="week-reset" id="thisWeek" hidden>Kembali ke minggu ini</button>
-    </div>
-    <button class="week-btn" id="nextWeek" aria-label="Minggu berikutnya">›</button>
-  </div>
 
   <div class="jadwal-toolbar">
     <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Pilih hari"></div>
@@ -92,7 +94,7 @@
 </section>
 
 <footer class="wrap wrap-sedang" data-bagian="Penutup">
-  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
   <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
 </footer>
 
@@ -481,7 +483,7 @@
 
     elPerub.innerHTML = `
       <div class="kotak kotak-info">
-        <h3>📌 Perubahan jadwal terdekat</h3>
+        <h3><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-pin"/></svg>Perubahan jadwal terdekat</h3>
         <ul class="perub-list">${item}</ul>
         ${penutup}
       </div>`;
@@ -498,7 +500,7 @@
     if(data._cadangan){
       elPering.innerHTML = `
         <div class="kotak kotak-warn">
-          <h3>⚠️ Jadwal mungkin belum yang terbaru</h3>
+          <h3><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-peringatan"/></svg>Jadwal mungkin belum yang terbaru</h3>
           <p>Untuk kepastian, konfirmasi ke asisten atau cek Instagram KAFBE.</p>
         </div>`;
       return;
@@ -508,7 +510,7 @@
     if(s.length === 0) return;
     elPering.innerHTML = `
       <div class="kotak kotak-warn">
-        <h3>⚠️ Sebagian perubahan jadwal belum tampil</h3>
+        <h3><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-peringatan"/></svg>Sebagian perubahan jadwal belum tampil</h3>
         <p>Untuk kepastian, konfirmasi ke asisten atau cek Instagram KAFBE.</p>
       </div>`;
   }
