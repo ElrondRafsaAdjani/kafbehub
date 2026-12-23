@@ -79,7 +79,7 @@ function muatSkrip(berkas, namaGlobal, sebutan){
       ? selesai(window[namaGlobal])
       : gagal(new Error(`Pustaka ${sebutan} termuat tetapi tidak bisa digunakan.`));
     s.onerror = () => gagal(new Error(
-      `Pustaka ${sebutan} gagal dimuat. Muat ulang halaman ini, lalu coba lagi.`));
+      `Pustaka ${sebutan} gagal dimuat. Refresh halaman ini, lalu coba lagi.`));
     document.head.appendChild(s);
   });
 }
@@ -431,7 +431,7 @@ function bacaClassroom(lembar, masalah){
     const kelas = ambil(baris, kepala.kolom, 'classroom');
     if(!kp && !kelas) continue;
     if(!kodeAkhir || !kp){
-      masalah.push(`Baris ${i + 1} lembar "${lembar.nama}": kode kelas daring "${kelas}" belum jelas milik kelas mana.`);
+      masalah.push(`Baris ${i + 1} lembar "${lembar.nama}": kode Google Classroom "${kelas}" belum jelas milik kelas mana.`);
       continue;
     }
     out.push({ baris: i + 1, kode: kodeAkhir, nama: namaAkhir, kp: kp.toUpperCase(), classroom: kelas });
@@ -502,7 +502,7 @@ export async function bacaBerkas(file){
     [LEMBAR.jadwal, lembarJadwal], [LEMBAR.pengajar, lembarPengajar],
     [LEMBAR.classroom, lembarClassroom], [LEMBAR.koordinator, lembarKoordinator],
   ]){
-    if(!lembar) masalah.push(`Lembar "${nama}" tidak ditemukan di berkas ini, jadi bagian itu dilewati.`);
+    if(!lembar) masalah.push(`Lembar "${nama}" tidak ditemukan di file ini, jadi bagian itu dilewati.`);
   }
 
   const jadwal = bacaJadwal(lembarJadwal, masalah);

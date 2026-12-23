@@ -297,7 +297,7 @@ function gambarDasbor(){
     { label: 'Halaman dibuka hari ini', nilai: angka(r.hariIni) },
     { label: 'Halaman dibuka bulan ini', nilai: angka(r.bulanIni) },
     { label: 'Halaman dibuka pada rentang ini', nilai: angka(r.tampilan) },
-    { label: 'Perangkat berbeda pada rentang ini', nilai: angka(r.perangkat) },
+    { label: 'Device berbeda pada rentang ini', nilai: angka(r.perangkat) },
     { label: 'Rata-rata lama membuka halaman',
       nilai: r.durasiJumlah ? lamaTerbaca(r.rataDurasi) : 'belum ada',
       catatan: r.durasiJumlah ? `dari ${angka(r.durasiJumlah)} kunjungan yang sempat tercatat` : '' },

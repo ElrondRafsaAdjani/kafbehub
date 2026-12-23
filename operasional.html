@@ -28,7 +28,7 @@
       <label for="email">Email admin</label>
       <input type="email" id="email" name="email" required autocomplete="username" placeholder="nama@contoh.com" />
 
-      <label for="sandi">Kata sandi</label>
+      <label for="sandi">Password</label>
       <input type="password" id="sandi" name="sandi" required autocomplete="current-password" />
 
       <button type="submit" class="btn btn-primary op-penuh" id="tombolMasuk">Masuk</button>
@@ -53,11 +53,11 @@
         <label for="dfEmail">Email</label>
         <input type="email" id="dfEmail" name="emailBaru" autocomplete="email" placeholder="nama@contoh.com" />
 
-        <label for="dfSandi">Kata sandi baru</label>
+        <label for="dfSandi">Password baru</label>
         <input type="password" id="dfSandi" name="sandiBaru" minlength="8" autocomplete="new-password" aria-describedby="dfSandiKet" />
-        <p class="op-catatan op-daftar-ket" id="dfSandiKet">Paling sedikit 8 karakter. Akun ini bisa mengubah jadwal yang dilihat semua mahasiswa, jadi pakailah kata sandi yang panjang.</p>
+        <p class="op-catatan op-daftar-ket" id="dfSandiKet">Paling sedikit 8 karakter. Akun ini bisa mengubah jadwal yang dilihat semua mahasiswa, jadi pakailah password yang panjang.</p>
 
-        <label for="dfSandi2">Ulangi kata sandi</label>
+        <label for="dfSandi2">Ulangi password</label>
         <input type="password" id="dfSandi2" name="sandiUlang" minlength="8" autocomplete="new-password" />
       </div>
 
@@ -80,7 +80,7 @@
     <p class="op-catatan" id="catatanMasuk">
       Belum punya akun? <button type="button" class="op-tautan-teks" id="bukaDaftar">Daftar akun baru</button>.
       Pengajuan Anda diterima atau ditolak oleh pengurus yang sudah ada.
-      Lupa kata sandi? Hubungi pengurus yang memegang akses Firebase Console.
+      Lupa password? Hubungi pengurus yang memegang akses Firebase Console.
     </p>
     <p class="op-catatan" id="catatanDaftar" hidden>
       Sudah punya akun? <button type="button" class="op-tautan-teks" id="bukaMasuk">Kembali ke halaman masuk</button>.
@@ -157,7 +157,7 @@
       <details class="op-massal op-grup">
         <summary>Grup mata kuliah</summary>
         <div class="op-form" style="margin-top:14px;">
-          <p class="op-catatan">Kelompokkan mata kuliah sesuai kebutuhan, misalnya "Mahasiswa baru" dan "Mahasiswa lama", supaya perubahan massal bisa dibuat per grup. Grup hanya dipakai di halaman operasional ini: tidak tampil ke mahasiswa, tidak ikut ke Excel yang diunduh, dan tidak berubah saat Excel diunggah.</p>
+          <p class="op-catatan">Kelompokkan mata kuliah sesuai kebutuhan, misalnya "Mahasiswa baru" dan "Mahasiswa lama", supaya perubahan massal bisa dibuat per grup. Grup hanya dipakai di halaman operasional ini: tidak tampil ke mahasiswa, tidak ikut ke Excel hasil download, dan tidak berubah saat upload Excel.</p>
           <form class="op-baris" id="formGrup">
             <div class="op-field op-lebar">
               <label for="grNama">Nama grup baru</label>
@@ -258,7 +258,7 @@
              daftar pilihan yang isinya puluhan kelas. -->
         <div class="op-baris op-saring-kelas">
           <div class="op-field">
-            <label for="pbSaringHari">Saring: hari</label>
+            <label for="pbSaringHari">Filter: hari</label>
             <select id="pbSaringHari">
               <option value="">Semua hari</option>
               <option value="Senin">Senin</option>
@@ -270,7 +270,7 @@
             </select>
           </div>
           <div class="op-field">
-            <label for="pbSaringKampus">Saring: kampus</label>
+            <label for="pbSaringKampus">Filter: kampus</label>
             <select id="pbSaringKampus">
               <option value="">Semua kampus</option>
               <option value="utama">Kampus utama</option>
@@ -284,7 +284,7 @@
             <label for="pbTipe">Jenis perubahan</label>
             <select id="pbTipe" required>
               <option value="libur">Kelas ditiadakan</option>
-              <option value="daring">Kelas jadi daring (online)</option>
+              <option value="daring">Kelas jadi online</option>
               <option value="pindah">Dipindah ke tanggal lain</option>
               <option value="menyusul">Dipindah, jadwalnya menyusul</option>
               <option value="ruang">Pindah ruangan saja</option>
@@ -353,14 +353,14 @@
 
       <!-- ---------- Pembuatan massal ---------- -->
       <details class="op-massal" id="massalBungkus">
-        <summary>Buat banyak sekaligus, misalnya satu pekan daring</summary>
+        <summary>Buat banyak sekaligus, misalnya satu pekan online</summary>
 
         <div class="op-form" style="margin-top:14px;">
           <div class="op-baris">
             <div class="op-field">
               <label for="msTipe">Jenis</label>
               <select id="msTipe">
-                <option value="daring">Kelas jadi daring (online)</option>
+                <option value="daring">Kelas jadi online</option>
                 <option value="libur">Kelas ditiadakan</option>
               </select>
             </div>
@@ -515,7 +515,7 @@
 
       <div class="op-saring op-saring-dua">
         <input type="search" id="cariAkun" placeholder="Cari nama, NRP, atau email…" aria-label="Cari akun pengajar" />
-        <select id="saringStatusAkun" aria-label="Saring status akun">
+        <select id="saringStatusAkun" aria-label="Filter status akun">
           <option value="">Semua status</option>
           <option value="menunggu">Menunggu</option>
           <option value="diterima">Diterima</option>
@@ -533,7 +533,7 @@
       <div class="op-panel-kepala">
         <div>
           <h2>Akun Operasional</h2>
-          <p>Pengajuan dari tautan "Daftar akun baru" di halaman masuk. Selama belum diterima di sini, akunnya bisa masuk tetapi tidak bisa membuka apa pun.</p>
+          <p>Pengajuan dari link "Daftar akun baru" di halaman masuk. Selama belum diterima di sini, akunnya bisa masuk tetapi tidak bisa membuka apa pun.</p>
           <p><strong>Terima</strong> mengangkatnya menjadi admin operasional, dengan wewenang menerima pendaftar berikutnya dan mencabut admin operasional lain. <strong>Tolak</strong> menutup pintunya dan barisnya tetap ada, sehingga orangnya tidak bisa mendaftar lagi. <strong>Hapus</strong> membuang baris yang belum diangkat, dan itulah yang membuka kesempatan mendaftar ulang.</p>
         </div>
       </div>
@@ -571,7 +571,7 @@
 
       <div class="op-saring op-saring-dua">
         <input type="search" id="cariAkunOp" placeholder="Cari nama, NRP, atau email…" aria-label="Cari pengajuan akun operasional" />
-        <select id="saringStatusAkunOp" aria-label="Saring status pengajuan">
+        <select id="saringStatusAkunOp" aria-label="Filter status pengajuan">
           <option value="">Semua status</option>
           <option value="menunggu">Menunggu</option>
           <option value="diterima">Diterima</option>
@@ -648,7 +648,7 @@
       <div class="op-panel-kepala">
         <div>
           <h2>Google Classroom</h2>
-          <p>Kode kelas Google Classroom untuk tiap KP. Bisa diisi di sini atau ikut terisi saat mengunggah berkas Excel di tab Upload dan Download.</p>
+          <p>Kode kelas Google Classroom untuk tiap KP. Bisa diisi di sini atau ikut terisi saat upload file Excel di tab Upload dan Download.</p>
         </div>
       </div>
 
@@ -707,17 +707,16 @@
       <h3 class="op-subjudul" id="tplJudulJenis">Perpindahan jadwal sementara</h3>
 
       <p class="op-catatan">
-        Story Instagram dibuat dengan menempelkan teks pengumuman ke template yang
-        diunggah di sini. Template cukup diunggah <strong>sekali per periode
-        kepengurusan</strong>; periode berikutnya tinggal mengunggah template baru,
-        dan template lama otomatis tergantikan. Pengumuman kelas ditiadakan dan
+        Story Instagram dibuat dengan menempelkan teks pengumuman ke template
+        hasil upload di sini. Upload template cukup <strong>sekali per periode kepengurusan</strong>.
+        Periode berikutnya tinggal upload template baru, dan template lama otomatis tergantikan. Pengumuman kelas ditiadakan dan
         campuran beberapa jenis memakai template perpindahan jadwal sementara.
       </p>
       <p class="op-catatan">
         Ukurannya <strong>1080 × 1920</strong> (9:16). Semua hiasan, seperti batik, logo,
         PENGUMUMAN, kartu putih, ornamen, TERIMA KASIH, dan slogan, sudah ada di gambar
         template. Yang ditulis hanya teksnya, di dalam <strong>area teks</strong> (kotak
-        garis putus-putus merah muda di pratinjau), jadi bagian itu dikosongkan di template.
+        garis putus-putus merah muda di preview), jadi bagian itu dikosongkan di template.
       </p>
       <p class="op-catatan" id="tplStatus">Memuat template…</p>
 
@@ -823,7 +822,7 @@
           </div>
 
           <h4 class="op-subjudul">Posisi</h4>
-          <p class="op-catatan">Seperti di Canva: header, body, daftar kelas, dan footer adalah empat elemen terpisah di pratinjau. Seret elemennya untuk memindahkan, seret sisi kiri/kanan untuk mengubah lebar, dan sisi bawah daftar kelas untuk mengubah tingginya. Posisi yang disimpan di sini menjadi posisi awal semua story.</p>
+          <p class="op-catatan">Seperti di Canva: header, body, daftar kelas, dan footer adalah empat elemen terpisah di preview. Drag elemennya untuk memindahkan, drag sisi kiri/kanan untuk mengubah lebar, dan sisi bawah daftar kelas untuk mengubah tingginya. Posisi yang disimpan di sini menjadi posisi awal semua story.</p>
 
           <div class="op-aksi">
             <button type="button" class="btn btn-primary op-kecil" id="tplSimpan">Simpan pengaturan</button>
@@ -835,7 +834,7 @@
           <div class="op-tpl-kanvas" id="tplKanvas" hidden>
             <img class="op-template-pratinjau" id="tplPratinjau" alt="Pratinjau template story dengan contoh isi" draggable="false" />
           </div>
-          <div class="op-template-kosong" id="tplKosong">Pratinjau muncul setelah template diunggah.</div>
+          <div class="op-template-kosong" id="tplKosong">Preview muncul setelah upload template.</div>
         </div>
       </div>
     </section>
@@ -845,20 +844,20 @@
       <div class="op-panel-kepala">
         <div>
           <h2>Upload dan Download</h2>
-          <p>Berkas Excel Informasi Kelas Asistensi.</p>
+          <p>File Excel Informasi Kelas Asistensi.</p>
         </div>
       </div>
 
-      <p class="op-catatan">Menarik data dari berkas Informasi Kelas Asistensi, dan mengunduh kembali isi terkini sebagai berkas Excel. Lembar Rekap Jumlah Ngajar tidak dibaca dan tidak ditulis.</p>
+      <p class="op-catatan">Menarik data dari file Informasi Kelas Asistensi, dan menyusun isi terkini menjadi file Excel siap download. Lembar Rekap Jumlah Ngajar tidak dibaca dan tidak ditulis.</p>
 
       <h3 class="op-subjudul">Download</h3>
       <p class="op-catatan">
-        Berkasnya disusun dari data yang sedang tersimpan, jadi setiap perubahan yang
+        File disusun dari data yang sedang tersimpan, jadi setiap perubahan yang
         dilakukan di halaman ini sudah ikut di dalamnya. Excel lama tidak perlu disunting
-        lagi, cukup diunduh ulang kapan pun dibutuhkan.
+        lagi, cukup download ulang kapan pun dibutuhkan.
       </p>
       <div class="op-aksi">
-        <button type="button" class="btn btn-primary op-kecil" id="xlUnduh">Unduh Excel</button>
+        <button type="button" class="btn btn-primary op-kecil" id="xlUnduh">Download Excel</button>
       </div>
       <p class="op-pesan" id="pesanUnduh" role="alert"></p>
 
@@ -866,7 +865,7 @@
 
       <h3 class="op-subjudul">Upload</h3>
       <p class="op-catatan">
-        Berkas dibandingkan dulu dengan data yang ada di web, dan hasilnya ditampilkan
+        File dibandingkan dulu dengan data yang ada di web, dan hasilnya ditampilkan
         baris per baris dengan tanda warna: hijau untuk yang ditambahkan, kuning untuk
         yang berubah, merah untuk yang dihapus. Tidak ada satu pun yang tersimpan
         sebelum tombol <strong>Simpan perubahan</strong> ditekan.
@@ -874,7 +873,7 @@
       <form class="op-form" id="formExcel">
         <div class="op-baris">
           <div class="op-field op-lebar">
-            <label for="xlBerkas">Berkas Excel</label>
+            <label for="xlBerkas">File Excel</label>
             <input type="file" id="xlBerkas" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
           </div>
         </div>
@@ -882,13 +881,13 @@
           <div class="op-field op-centang">
             <label for="xlBersihkan">
               <input type="checkbox" id="xlBersihkan" />
-              Hapus data yang tidak ada di berkas
+              Hapus data yang tidak ada di file
             </label>
           </div>
         </div>
         <p class="op-catatan">
-          Tanpa centang itu, unggahan hanya menambah dan memperbarui. Kelas yang sudah
-          dihapus dari Excel akan tetap tersimpan di basis data sampai dihapus sendiri.
+          Tanpa centang itu, upload hanya menambah dan memperbarui. Kelas yang sudah
+          dihapus dari Excel akan tetap tersimpan di database sampai dihapus sendiri.
         </p>
         <div class="op-aksi">
           <button type="submit" class="btn btn-ghost op-kecil" id="xlPeriksa">Bandingkan dengan data di web</button>
@@ -981,7 +980,7 @@
               <option value="pengumuman">Pengumuman</option>
               <option value="classroom">Kode Google Classroom</option>
               <option value="koordinator">Koordinator</option>
-              <option value="excel">Berkas Excel</option>
+              <option value="excel">File Excel</option>
               <option value="akunpengajar">Akun pengajar</option>
               <option value="akunoperasional">Akun operasional</option>
               <option value="materi">Naskah materi</option>
@@ -1012,14 +1011,14 @@
             </select>
           </div>
           <div class="op-field op-centang">
-            <button type="button" class="btn btn-ghost op-kecil" id="logBersihkan">Hapus saringan</button>
+            <button type="button" class="btn btn-ghost op-kecil" id="logBersihkan">Hapus filter</button>
           </div>
         </div>
       </form>
 
       <div class="op-log-kepala">
         <span id="logJumlah" class="op-samar"></span>
-        <button type="button" class="op-mini" id="logSegarkan">Muat ulang</button>
+        <button type="button" class="op-mini" id="logSegarkan">Refresh</button>
       </div>
 
       <div class="op-tabel-bungkus">
@@ -1066,7 +1065,7 @@
   </div>
   <div class="op-ig-susun">
     <div class="op-ig-teks">
-      <p class="op-catatan">Seperti di Canva: header, body, daftar kelas, dan footer adalah empat elemen terpisah. Sunting tulisannya di sini, lalu seret elemennya di pratinjau untuk memindahkan, atau seret sisi kiri/kanan untuk mengubah lebarnya.</p>
+      <p class="op-catatan">Seperti di Canva: header, body, daftar kelas, dan footer adalah empat elemen terpisah. Sunting tulisannya di sini, lalu drag elemennya di preview untuk memindahkan, atau drag sisi kiri/kanan untuk mengubah lebarnya.</p>
       <div class="op-field"><label for="igTeksHeader">Header</label>
         <textarea id="igTeksHeader" rows="2"></textarea></div>
       <div class="op-field"><label for="igTeksBody">Body</label>
@@ -1078,7 +1077,7 @@
       <p class="op-catatan">Kata yang diapit tanda bintang, misalnya <code>*PERMANEN*</code>, memakai warna sekunder. Yang diapit dua bintang, misalnya <code>**TF 02.02**</code>, ditulis tebal dengan garis tepi, seperti jadwal yang berubah. Di daftar kelas, baris kosong memisahkan kelas.</p>
       <div class="op-aksi">
         <button type="button" class="btn btn-ghost op-kecil" id="igPosisiAwal">Kembalikan posisi awal</button>
-        <button type="button" class="btn btn-primary op-kecil" id="igUnduhSemua" hidden>Unduh semua</button>
+        <button type="button" class="btn btn-primary op-kecil" id="igUnduhSemua" hidden>Download semua</button>
         <button type="button" class="btn btn-ghost op-kecil" id="igBagikanSemua" hidden>Bagikan semua</button>
       </div>
       <p class="op-pesan" id="igPesan" role="status"></p>

@@ -137,8 +137,8 @@ $('formDaftar').addEventListener('submit', async (e) => {
 
   // Kata sandi hanya diperiksa saat akunnya memang belum ada.
   if(!akunAda){
-    if(sandi.length < 8) salah.push('Kata sandi minimal delapan karakter.');
-    if(sandi !== $('dfSandi2').value) salah.push('Kedua kata sandi belum sama.');
+    if(sandi.length < 8) salah.push('Password minimal delapan karakter.');
+    if(sandi !== $('dfSandi2').value) salah.push('Kedua password belum sama.');
   }
 
   if(salah.length){

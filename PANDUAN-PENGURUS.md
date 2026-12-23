@@ -34,7 +34,7 @@ Semua langkah di bawah butuh akses ke
 > |---|---|
 > | 1.1 Metode masuk | <https://console.firebase.google.com/project/kafbe-hub/authentication/providers> |
 > | 1.2 Daftar akun | <https://console.firebase.google.com/project/kafbe-hub/authentication/users> |
-> | 1.3 Isi basis data | <https://console.firebase.google.com/project/kafbe-hub/firestore/databases/-default-/data> |
+> | 1.3 Isi database | <https://console.firebase.google.com/project/kafbe-hub/firestore/databases/-default-/data> |
 > | 1.4 Aturan keamanan | <https://console.firebase.google.com/project/kafbe-hub/firestore/databases/-default-/rules> |
 >
 > Halaman Firestore punya beberapa tab berjajar di atas panel utama, kira-kira
@@ -51,13 +51,13 @@ Jangan aktifkan metode lain kalau tidak dibutuhkan.
 ### 1.2 Buat akun admin pertama
 
 1. Tab **Users** → **Add user**
-2. Isi email dan kata sandi
+2. Isi email dan password
 
 Pakai **email yang benar-benar Anda miliki**. Kalau memakai alamat karangan,
-fitur "lupa kata sandi" tidak akan bisa dipakai dan satu-satunya jalan
+fitur "lupa password" tidak akan bisa dipakai dan satu-satunya jalan
 memulihkan akun adalah lewat Firebase Console.
 
-Kata sandi minimal 6 karakter, tapi pakailah yang jauh lebih panjang. Akun ini
+Password minimal 6 karakter, tapi pakailah yang jauh lebih panjang. Akun ini
 bisa mengubah seluruh jadwal yang dilihat semua mahasiswa.
 
 ### 1.3 Daftarkan akun itu sebagai admin
@@ -75,7 +75,7 @@ Punya akun saja **belum cukup**. Wewenangnya ditentukan di sini.
 
 1. **Firestore Database** → tab **Rules**
 2. Hapus seluruh isinya
-3. Buka berkas [`firestore.rules`](firestore.rules) di repo ini, salin seluruh isinya, tempel
+3. Buka file [`firestore.rules`](firestore.rules) di repo ini, salin seluruh isinya, tempel
 4. **Publish**
 
 > Langkah ini **wajib**. Tanpa aturan itu, halaman operasional tidak bisa
@@ -87,10 +87,10 @@ Punya akun saja **belum cukup**. Wewenangnya ditentukan di sini.
 
 1. Buka <https://kafbehub.vercel.app/operasional>
 2. Masuk dengan akun tadi
-3. Tab **Upload dan Download** → unggah berkas Informasi Kelas Asistensi semester berjalan
+3. Tab **Upload dan Download** → upload file Informasi Kelas Asistensi semester berjalan
 
 Cara kerjanya dijelaskan di bagian **Upload dan Download** di bawah. Perubahan sementara
-tidak ada di berkas itu, jadi masukkan manual lewat tabnya sendiri.
+tidak ada di file itu, jadi masukkan manual lewat tabnya sendiri.
 
 ---
 
@@ -115,16 +115,16 @@ Menghapus mata kuliah yang masih dipakai jadwal akan ditolak.
 mata kuliah**, misalnya "Mahasiswa baru" dan "Mahasiswa lama": tambah, ganti
 nama, atau hapus (menghapus grup tidak menghapus mata kuliahnya, hanya
 membuatnya tanpa grup). Tiap mata kuliah dimasukkan ke satu grup lewat kolom
-**Grup** di tabel atau di formulir, dan tabelnya bisa disaring per grup.
+**Grup** di tabel atau di formulir, dan tabelnya punya filter per grup.
 
 Grup dipakai di **Buat banyak sekaligus** (tab Perubahan Sementara): pilih
 **Grup mata kuliah**, lalu **Tampilkan kelas** hanya menampilkan kelas grup
 itu. Misalnya, saat mahasiswa lama UTS dan kelas mahasiswa baru dijadikan
-daring, pilih grup "Mahasiswa baru" dan jenis "daring".
+online, pilih grup "Mahasiswa baru" dan jenis "online".
 
 Grup **hanya dipakai di halaman operasional**: tidak tampil ke mahasiswa,
-tidak ikut ke berkas Excel yang diunduh, dan tidak berubah saat Excel
-diunggah. Grupnya disimpan di koleksi Firestore `grupmatkul`.
+tidak ikut ke file Excel hasil download, dan tidak berubah saat upload
+Excel. Grupnya disimpan di koleksi Firestore `grupmatkul`.
 ### Jadwal Permanen
 
 Jadwal mingguan yang berulang. Sistem menolak menyimpan bila:
@@ -145,7 +145,7 @@ Berlaku hanya pada satu tanggal. Tiga jenisnya:
 | Jenis | Untuk apa |
 |---|---|
 | Kelas ditiadakan | Tanggal merah atau acara kampus, tanpa kelas pengganti |
-| Kelas jadi daring | Jam tetap, kelas berlangsung online. Di halaman jadwal ruangnya berubah jadi label **Online** |
+| Kelas jadi online | Jam tetap, kelas berlangsung online. Di halaman jadwal ruangnya berubah jadi label **Online** |
 | Dipindah ke tanggal lain | Kelas diganti di hari lain, sekalian atur jam dan ruangnya |
 | **Dipindah, jadwalnya menyusul** | Perpindahannya sudah pasti, tapi belum tentu kapan dan di mana |
 | Pindah ruangan saja | Jam tetap, hanya ruangnya berubah hari itu |
@@ -204,11 +204,11 @@ dibaca.
 
 #### Membuat banyak sekaligus
 
-Untuk kejadian yang menyentuh puluhan kelas, misalnya sepekan kuliah daring
+Untuk kejadian yang menyentuh puluhan kelas, misalnya sepekan kuliah online
 saat orientasi, jangan memasukkannya satu per satu. Buka **"Buat banyak
 sekaligus"** di tab yang sama.
 
-1. Pilih jenisnya: **daring** atau **ditiadakan**
+1. Pilih jenisnya: **online** atau **ditiadakan**
 2. Isi **dari tanggal** dan **sampai tanggal**, misalnya Senin sampai Jumat
 3. Tekan **Tampilkan kelas**
 
@@ -238,11 +238,11 @@ satu per satu, yaitu persoalan yang justru ingin dihindari.
 #### Story Instagram
 
 Perubahan jadwal bisa langsung dijadikan story pengumuman untuk Instagram
-KAFBE. Teks pengumumannya ditempelkan ke **template yang diunggah tim** di tab
-**PR**, jadi story baru bisa dibuat setelah template periode itu diunggah. Daftar kelas yang berubah ditulis langsung di story, jadi tidak
+KAFBE. Teks pengumumannya ditempelkan ke **template hasil upload tim** di tab
+**PR**, jadi story baru bisa dibuat setelah upload template periode itu. Daftar kelas yang berubah ditulis langsung di story, jadi tidak
 perlu lagi menempelkan tangkapan layar tabel Excel. Situs ini tidak
-mengunggah apa pun ke Instagram. Gambarnya diunduh atau disalin, lalu
-diunggah sendiri.
+upload apa pun ke Instagram. Gambarnya perlu Anda download atau salin,
+lalu upload sendiri.
 
 **Perubahan sementara.** Centang perubahan yang ingin diumumkan, lalu tekan
 **Buat story Instagram**. Kotak centang di kepala tabel mencentang semua
@@ -261,9 +261,9 @@ KASIH):
 
 - Tulisan keempatnya bisa disunting di kotak isian sebelah kiri. Isinya
   sudah disusun otomatis dari data jadwal
-- Di pratinjau, seret elemennya untuk memindahkan, seret pegangan kiri/kanan
+- Di preview, drag elemennya untuk memindahkan, drag pegangan kiri/kanan
   untuk mengubah lebar, dan pegangan bawah daftar kelas untuk mengubah
-  tingginya. Mengeklik elemen di pratinjau langsung membuka isian tulisannya
+  tingginya. Mengeklik elemen di preview langsung membuka isian tulisannya
 - Kata yang diapit tanda bintang, misalnya `*PERMANEN*`, memakai warna
   sekunder. Yang diapit dua bintang, misalnya `**TF 02.02**`, ditulis tegas:
   tebal, dengan warna isi dan warna garis tepi teks perpindahan dari tab PR. Jadwal semula
@@ -272,7 +272,7 @@ KASIH):
 - Posisi yang digeser di sini hanya berlaku untuk story itu. **Kembalikan
   posisi awal** memakai lagi posisi dari tab PR
 
-Lalu tekan **Unduh** atau **Salin**. Di ponsel, **Bagikan** membuka menu
+Lalu tekan **Download** atau **Salin**. Di smartphone, **Bagikan** membuka menu
 bagikan, jadi gambarnya bisa langsung dikirim ke Instagram. Bila daftar
 kelasnya terlalu panjang untuk satu story, story dibagi otomatis dan diberi
 nomor.
@@ -287,8 +287,8 @@ Jenis yang belum punya gambar template sendiri meminjam gambar template itu
 **Salin template dan pengaturan dari** menyalin template beserta seluruh
 pengaturan dari jenis lain supaya tidak perlu diatur dari nol.
 
-Template diunggah **sekali per periode kepengurusan**, lalu dipakai untuk
-semua story selama periode itu. Periode berikutnya cukup mengunggah template
+Upload template cukup **sekali per periode kepengurusan**, lalu dipakai untuk
+semua story selama periode itu. Periode berikutnya cukup upload template
 baru; template lama otomatis tergantikan (ada konfirmasi dulu sebelum
 menimpa).
 konfirmasi dulu sebelum menimpa).
@@ -299,7 +299,7 @@ konfirmasi dulu sebelum menimpa).
   daftar lengkapnya ada di bagian **Penanda yang bisa dipakai**. Teks daftar
   kelas dipakai untuk tiap kelas, dan baris yang semua penandanya kosong
   (misalnya `{catatan}` tanpa catatan) dihilangkan. Mengeklik elemen di
-  pratinjau langsung membuka isian teksnya. Pengumuman kelas ditiadakan dan
+  preview langsung membuka isian teksnya. Pengumuman kelas ditiadakan dan
   campuran beberapa jenis tetap disusun otomatis
 - Template berukuran 1080 × 1920 (PNG atau JPG) dan sudah memuat semua
   hiasan: batik, logo, PENGUMUMAN, kartu putih, ornamen, dan slogan. Situs
@@ -334,16 +334,16 @@ konfirmasi dulu sebelum menimpa).
   punya dua warna sendiri, warna isi dan warna garis tepi, serta tebal garis
   tepinya (0 berarti tanpa garis). Awalnya sama dengan warna sekunder dan
   primer, dengan garis 3 px. Kode hex bisa diketik langsung
-- **Posisi** keempat elemen diatur dengan menyeretnya di pratinjau, sama
+- **Posisi** keempat elemen diatur dengan drag di preview, sama
   seperti di jendela story. Yang disimpan di sini menjadi posisi awal semua
   story
 - Tekan **Simpan pengaturan** setelah semuanya pas. Cukup diatur sekali
   setiap kali template diganti
-- **Download template** mengunduh template yang sedang dipakai, misalnya
+- **Download template** mengambil template yang sedang dipakai, misalnya
   untuk disunting desainer periode berikutnya
 
 Template disimpan di koleksi Firestore `templateig`. Aturan aksesnya ada di
-`firestore.rules`, jadi setelah pembaruan ini isi berkas itu perlu ditempel
+`firestore.rules`, jadi setelah pembaruan ini isi file itu perlu ditempel
 ulang di Firebase Console (langkah 1.4).
 
 ### Pengajar
@@ -368,22 +368,22 @@ bentrok.
 
 ### Upload dan Download
 
-Tab ini menjembatani berkas **Informasi Kelas Asistensi** yang tiap semester
+Tab ini menjembatani file **Informasi Kelas Asistensi** yang tiap semester
 disusun pengurus dengan data yang dipakai situs.
 
-**Unduh.** Menyusun berkas Excel dari data yang sedang tersimpan. Karena
-berkasnya dibuat ulang tiap kali diunduh, Excel lama tidak perlu ikut disunting
-setiap ada perubahan jadwal. Ubah di halaman ini, lalu unduh ketika berkasnya
+**Download.** Menyusun file Excel dari data yang sedang tersimpan. Karena
+file ini disusun ulang tiap kali download, Excel lama tidak perlu ikut disunting
+setiap ada perubahan jadwal. Ubah di halaman ini, lalu download ketika file itu
 dibutuhkan untuk dibagikan.
 
-Bentuknya dibuat semirip berkas yang biasa diedarkan: kepala tabel berwarna
+Bentuknya dibuat semirip file yang biasa diedarkan: kepala tabel berwarna
 merah dengan tulisan putih, seluruh sel bergaris, kolom kode dan nama mata
 kuliah digabung ke bawah untuk semua KP-nya, dan baris kepalanya dibekukan
-supaya tetap terlihat saat digulir. Pada lembar Tim Pengajar, kolom KP ikut
+supaya tetap terlihat saat scroll. Pada lembar Tim Pengajar, kolom KP ikut
 digabung untuk pengajar yang mengampu kelas yang sama. Lembar Contact Koor dan
 Tim Pengajar juga diberi baris judul seperti aslinya.
 
-**Unggah.** Membaca berkas Excel dan memasukkan isinya ke basis data. Empat
+**Upload.** Membaca file Excel dan memasukkan isinya ke database. Empat
 lembar dibaca:
 
 | Lembar | Mengisi |
@@ -396,8 +396,8 @@ lembar dibaca:
 Lembar **Rekap Jumlah Ngajar** sengaja tidak dibaca dan tidak ikut ditulis,
 karena isinya hitungan yang bisa diturunkan sendiri dari lembar Tim Pengajar.
 
-Berkas tidak langsung disimpan. Tombol **Bandingkan dengan data di web**
-membaca berkasnya, lalu menampilkan perbedaannya baris per baris. Tidak ada
+File tidak langsung disimpan. Tombol **Bandingkan dengan data di web**
+membaca file itu, lalu menampilkan perbedaannya baris per baris. Tidak ada
 satu pun mata kuliah, jadwal, ruang, atau pengajar yang berubah sampai tombol
 **Simpan perubahan** ditekan.
 
@@ -406,10 +406,10 @@ halamannya dicetak hitam putih:
 
 | Tanda | Warna | Artinya |
 | --- | --- | --- |
-| Baru | hijau | ada di berkas, belum ada di web |
+| Baru | hijau | ada di file, belum ada di web |
 | Berubah | kuning | ada di keduanya, isinya berbeda |
-| Dihapus | merah | ada di web, tidak ada di berkas, dan akan dibuang |
-| Dibiarkan | biru muda | ada di web, tidak ada di berkas, tapi tidak disentuh |
+| Dihapus | merah | ada di web, tidak ada di file, dan akan dibuang |
+| Dibiarkan | biru muda | ada di web, tidak ada di file, tapi tidak disentuh |
 
 Pada baris yang berubah, nilai lamanya ditampilkan dicoret di sebelah kiri dan
 nilai barunya ditebalkan di sebelah kanan, jadi arah perubahannya kelihatan
@@ -436,15 +436,15 @@ tombol simpannya mati sendiri.
 Baris yang tidak bisa dibaca, misalnya jam yang formatnya kacau, masuk ke
 bagian **Baris yang dilewati** beserta nomor barisnya di Excel.
 
-Bentuk lembarnya boleh seperti berkas aslinya, dengan sel kode dan nama mata
+Bentuk lembarnya boleh seperti file aslinya, dengan sel kode dan nama mata
 kuliah yang digabung ke bawah, tiap KP memakan dua baris, dan baris kosong
 penyekat. Catatan kerja yang biasa ditulis di kolom jauh, seperti "ganti
 jadwal" dan "Y", tidak mengganggu pembacaan. Jam ditulis seperti
-`13.00 - 14.40`. Berkas hasil unduhan juga bisa diunggah kembali apa adanya.
+`13.00 - 14.40`. File hasil download juga bisa dipakai lagi untuk upload apa adanya.
 
-Centang **Hapus data yang tidak ada di berkas** menentukan keadaan awal baris
+Centang **Hapus data yang tidak ada di file** menentukan keadaan awal baris
 merahnya. Tanpa centang itu, semua baris yang ada di web tapi tidak ada di
-berkas tampil sebagai "Dibiarkan" dan tidak akan disentuh. Dengan centang itu,
+file tampil sebagai "Dibiarkan" dan tidak akan disentuh. Dengan centang itu,
 semuanya langsung tercentang sebagai "Dihapus". Apa pun pilihannya, tiap baris
 tetap bisa diatur satu per satu sesudahnya, jadi menghapus satu kelas saja pun
 bisa tanpa ikut membuang yang lain.
@@ -458,9 +458,9 @@ terjadi. Tekan tombol bandingkan sekali lagi.
 
 **Koordinator Mata Kuliah** dikelola di tab ini juga, sedangkan **kode Google
 Classroom** punya tab sendiri, **Google Classroom**. Keduanya tetap ikut terisi
-saat berkas Excel diunggah di sini. Keduanya hanya dipakai pengurus,
+saat upload file Excel di sini. Keduanya hanya dipakai pengurus,
 tidak ditampilkan ke mahasiswa, dan tidak bisa dibaca pengunjung sama sekali.
-Kode kelas adalah kunci masuk kelas daring, dan daftar kontak koordinator berisi
+Kode kelas adalah kunci masuk Google Classroom, dan daftar kontak koordinator berisi
 nomor pribadi, jadi keduanya ditutup di aturan keamanan.
 
 > Kode di lembar **Contact Koor** kerap berbeda dari kode di lembar jadwal,
@@ -469,9 +469,9 @@ nomor pribadi, jadi keduanya ditutup di aturan keamanan.
 
 ### Akun Operasional
 
-Antrean calon pengurus yang mendaftar sendiri lewat tautan **Daftar akun
+Antrean calon pengurus yang mendaftar sendiri lewat link **Daftar akun
 baru** di halaman masuk `/operasional`. Pendaftar mengisi nama, NRP, email,
-dan kata sandi. Sampai diterima, akunnya bisa masuk tetapi hanya melihat
+dan password. Sampai diterima, akunnya bisa masuk tetapi hanya melihat
 keterangan bahwa pengajuannya masih menunggu.
 
 Tiap baris punya tiga tindakan:
@@ -517,7 +517,7 @@ orangnya. Yang kedua sengaja bukan sekadar tombol OK lagi, karena tombol OK
 kedua terlalu mudah ditekan sambil lalu.
 
 Akibatnya langsung. Orang itu tidak bisa lagi membuka halaman operasional,
-bahkan jika halamannya sedang terbuka di perambannya, dan saat mencoba masuk ia
+bahkan jika halamannya sedang terbuka di browser, dan saat mencoba masuk ia
 membaca keterangan bahwa wewenangnya sudah dicabut. Baris pengajuannya berubah
 menjadi **Dicabut** dan tetap ada, jadi kalau pencabutannya keliru, wewenangnya
 bisa diberikan lagi lewat tombol **Putuskan** pada baris itu.
@@ -536,7 +536,7 @@ Catatan setiap penambahan, perubahan, dan penghapusan yang dilakukan di halaman
 operasional, lengkap dengan waktu dan pelakunya. Yang tercatat mencakup mata
 kuliah, jadwal permanen beserta ruangnya, perubahan sementara, pengajar,
 pengumuman, kode Google Classroom, koordinator, pembuatan massal, dan
-penyimpanan dari berkas Excel.
+penyimpanan dari file Excel.
 
 Catatan aksi **Ubah** menyebut apa persisnya yang berubah, kolom per kolom,
 misalnya "ruang SGFBE menjadi EC 04.04" atau "hari Kamis menjadi Jumat; jam
@@ -549,10 +549,10 @@ Waktunya diambil dari server, bukan dari jam komputer yang dipakai, dan
 ditampilkan dalam waktu Jakarta. Jadi catatannya tetap benar walau ada yang jam
 komputernya meleset atau membukanya dari zona waktu lain.
 
-Tersedia kotak pencarian, saringan aksi, jenis data, pelaku, dan rentang
-tanggal, serta pilihan urutan. Saringan bekerja pada catatan yang sedang
+Tersedia kotak pencarian, filter aksi, jenis data, pelaku, dan rentang
+tanggal, serta pilihan urutan. Filter bekerja pada catatan yang sedang
 termuat, yaitu 200 catatan terbaru. Tombol **Muat catatan yang lebih lama**
-menambah 200 berikutnya, dan **Muat ulang** mengambil yang paling baru.
+menambah 200 berikutnya, dan **Refresh** mengambil yang paling baru.
 
 Baris pada tab lain diberi warna berbeda menurut aksinya: hijau untuk
 penambahan, kuning untuk perubahan, merah untuk penghapusan, biru untuk
@@ -564,8 +564,8 @@ pembuatan massal, dan abu-abu untuk penyimpanan dari Excel.
 > Kalau suatu saat catatannya sudah terlalu banyak dan ingin dipangkas, itu
 > hanya bisa dikerjakan lewat Firebase Console, pada koleksi `log`.
 
-Unggahan Excel dicatat sebagai satu baris berisi hitungan, bukan satu baris per
-data. Satu berkas bisa berisi ratusan baris, dan mencatatnya satu per satu akan
+Upload Excel dicatat sebagai satu baris berisi hitungan, bukan satu baris per
+data. Satu file bisa berisi ratusan baris, dan mencatatnya satu per satu akan
 menenggelamkan catatan lain yang justru dicari orang.
 
 ---
@@ -577,7 +577,7 @@ diatur **tampilan** situs: naskah judul dan keterangan, status tiap fitur, dan
 status seluruh situs.
 
 Yang **tidak** diatur di sini: isi materi, isi jadwal, dan isi permainan.
-Semua itu tetap lewat `/operasional` atau lewat berkas materinya.
+Semua itu tetap lewat `/operasional` atau lewat file materinya.
 
 ### Kenapa akun operasional tidak bisa masuk
 
@@ -590,7 +590,7 @@ Cara memberi akses admin utama ada di **Bagian 3**.
 ### Aturan yang paling sering bikin bingung
 
 **Naskah dan status fitur hanya bisa diubah saat situs berstatus
-pemeliharaan.** Selama situs aktif, semua kotak isian mati dan tombol
+maintenance.** Selama situs aktif, semua kotak isian mati dan tombol
 simpannya menolak bekerja.
 
 Ini bukan sekadar tombol yang dimatikan di halaman. Aturan Firestore menolak
@@ -598,7 +598,7 @@ penyimpanannya di server, jadi tidak bisa dilewati dengan cara apa pun.
 
 Urutan kerjanya:
 
-1. Buka tab **Status Situs**, pilih **Pemeliharaan**, tekan **Terapkan status**.
+1. Buka tab **Status Situs**, pilih **Maintenance**, tekan **Terapkan status**.
    Mulai saat ini pengunjung melihat layar pemberitahuan.
 2. Kerjakan perubahannya di tab **Tampilan Situs**, lalu tekan
    **Simpan perubahan**.
@@ -607,18 +607,18 @@ Urutan kerjanya:
 Palang berwarna di bagian atas halaman selalu menunjukkan keadaan yang sedang
 berlaku, lengkap dengan tombol pintas untuk berpindah status.
 
-### Tab Dasbor
+### Tab Dashboard
 
 Catatan kunjungan halaman publik. Halaman `/adminkafbe` dan `/operasional`
 sengaja tidak ikut dihitung, supaya angkanya tidak naik sendiri tiap kali
-dasbornya dibuka.
+dashboard ini dibuka.
 
 Rentangnya dipilih lewat tombol **1 hari, 1 minggu, 1 bulan, 3 bulan, 6 bulan**.
 Pada rentang 1 hari grafiknya berisi 24 batang per jam, selebihnya satu batang
-per hari. Arahkan tetikus ke sebuah batang untuk melihat angka persisnya.
+per hari. Arahkan mouse ke sebuah batang untuk melihat angka persisnya.
 
 Yang ditampilkan: halaman dibuka hari ini, bulan ini, dan pada rentang terpilih;
-jumlah perangkat berbeda; rata-rata lama membuka halaman; jam paling ramai;
+jumlah device berbeda; rata-rata lama membuka halaman; jam paling ramai;
 serta daftar halaman yang paling sering dibuka.
 
 > **Pencatatan dimulai sejak fitur ini dipasang.** Hari-hari sebelumnya tidak
@@ -627,15 +627,15 @@ serta daftar halaman yang paling sering dibuka.
 
 **Tiga hal yang perlu diingat saat membaca angkanya:**
 
-Lama kunjungan dicatat pada saat halaman ditinggalkan, dan peramban tidak
+Lama kunjungan dicatat pada saat halaman ditinggalkan, dan browser tidak
 menjamin ada waktu untuk mengirimnya. Kunjungan yang sangat singkat atau tab
 yang ditutup paksa bisa tidak terhitung, jadi rata-ratanya perkiraan.
 
-Perangkat dihitung dari penanda acak yang disimpan peramban. Satu orang yang
-memakai ponsel dan laptop terhitung dua, dan orang yang membersihkan data
-perambannya akan terhitung sebagai perangkat baru.
+Device dihitung dari penanda acak yang disimpan browser. Satu orang yang
+memakai smartphone dan laptop terhitung dua, dan orang yang membersihkan data
+browser akan terhitung sebagai device baru.
 
-Angkanya ditulis langsung dari peramban pengunjung, jadi secara teknis bisa
+Angkanya ditulis langsung dari browser pengunjung, jadi secara teknis bisa
 dinaikkan orang yang memang berniat begitu. Bacalah sebagai gambaran ramai
 sepinya kunjungan, bukan hitungan yang bisa dipertanggungjawabkan.
 
@@ -653,12 +653,12 @@ cerminan tadi.
 
 | Saklar | Kalau dimatikan |
 |---|---|
-| Kepala navigasi | Bilah menu di atas halaman hilang dari seluruh situs |
+| Kepala navigasi | Navigation bar di atas halaman hilang dari seluruh situs |
 | Penutup halaman | Bagian paling bawah, berisi kalimat penutup dan nomor versi, ikut hilang |
 | Saklar bahasa ID dan EN | Tombol pengganti bahasa hilang dan situs tampil dalam bahasa Indonesia saja |
 
 Ketiganya berlaku untuk seluruh situs, bukan satu halaman saja. Sama seperti
-naskah, saklarnya hanya bisa digeser saat situs berstatus pemeliharaan, dan
+naskah, saklarnya hanya bisa digeser saat situs berstatus maintenance, dan
 baru berlaku setelah **Simpan perubahan** ditekan.
 
 Pengunjung yang terakhir kali memilih bahasa Inggris akan dikembalikan ke
@@ -678,7 +678,7 @@ Tiap kartu punya dua alat di pojok kanan atas:
 | Alat | Gunanya |
 |---|---|
 | **Ubah** | Membuka jendela penyuntingan: status fitur, judul, keterangan, dan tombol, dalam dua bahasa |
-| Pegangan **⠿** | Diseret untuk menukar urutan kartu |
+| Pegangan **⠿** | Drag untuk menukar urutan kartu |
 
 Naskah yang bukan milik kartu, misalnya judul bagian dan kalimat pembuka,
 diubah lewat tombol **Ubah teks bagian** di kepala tiap bingkai.
@@ -698,7 +698,7 @@ menunggu. Palang itu terlihat dari tab mana pun, termasuk dari tab Status Situs.
 
 Menyalakan situs sambil membawa perubahan yang belum disimpan akan ditanya
 lebih dulu. Kalau diteruskan, perubahan itu **tidak bisa disimpan lagi** sampai
-situs ditutup untuk pemeliharaan sekali lagi, sebab saat aktif isinya terkunci.
+situs ditutup untuk maintenance sekali lagi, sebab saat aktif isinya terkunci.
 
 Mengubah sesuatu lalu mengembalikannya seperti semula membuat palang itu hilang
 sendiri. Yang dibandingkan isinya, bukan sekadar apakah sesuatu pernah disentuh.
@@ -715,25 +715,25 @@ tanda itu masih ada, apa pun yang Anda ubah **belum berlaku di situs publik**.
 
 > **Kalau sebuah fitur sudah dikunci tapi masih bisa dibuka pengunjung**,
 > hampir pasti perubahannya belum tersimpan. Buka tab Tampilan Situs dan cari
-> tanda merah. Kalau ada, situsnya harus ditutup untuk pemeliharaan dulu, lalu
+> tanda merah. Kalau ada, situsnya harus ditutup untuk maintenance dulu, lalu
 > tekan **Simpan perubahan**.
 
 #### Memindahkan urutan kartu
 
-Seret kartu ke kiri atau ke kanan untuk menukar posisinya dengan kartu lain.
+Drag kartu ke kiri atau ke kanan untuk menukar posisinya dengan kartu lain.
 Urutannya langsung tercatat begitu kartu dilepas.
 
 **Yang bisa dipindah hanya urutan.** Tidak ada pengaturan posisi bebas,
 kemiringan, atau ukuran, dan itu disengaja. Tata letak situs diatur `styles.css`
-supaya menyesuaikan diri dari layar ponsel sampai layar lebar. Kartu yang
+supaya menyesuaikan diri dari layar smartphone sampai layar lebar. Kartu yang
 ditaruh di titik bebas akan berantakan begitu lebar layarnya berubah, dan
-kerusakan itu baru ketahuan di perangkat orang lain, bukan di layar Anda.
+kerusakan itu baru ketahuan di device orang lain, bukan di layar Anda.
 
 Tombol **Kembalikan urutan** di atas mengembalikan semua kartu ke urutan
 bawaan halaman sekaligus.
 
 Kartu yang tidak berada di dalam kelompok yang bisa diurutkan tidak punya
-pegangan seret. Itu bukan kerusakan, memang tidak ada kartu lain untuk ditukar.
+pegangan drag. Itu bukan kerusakan, memang tidak ada kartu lain untuk ditukar.
 
 **Status fitur** punya tiga pilihan:
 
@@ -741,11 +741,11 @@ pegangan seret. Itu bukan kerusakan, memang tidak ada kartu lain untuk ditukar.
 |---|---|
 | Aktif | Lencana hijau, tombolnya bisa ditekan |
 | Dalam Pengembangan | Lencana kuning, tombolnya disembunyikan, kartunya diredupkan |
-| Pemeliharaan | Lencana merah, tombolnya disembunyikan, kartunya diredupkan |
+| Maintenance | Lencana merah, tombolnya disembunyikan, kartunya diredupkan |
 
 Mematikan sebuah fitur juga menutup halamannya. Misalnya, menyetel
-**Statistika 2** ke Pemeliharaan membuat `/materi/stat2` dan seluruh halaman
-visualisasinya menampilkan pemberitahuan, bukan isinya. Menu di bilah atas
+**Statistika 2** ke Maintenance membuat `/materi/stat2` dan seluruh halaman
+visualisasinya menampilkan pemberitahuan, bukan isinya. Menu di navigation bar
 yang menuju fitur itu ikut diredupkan.
 
 **Tiap topik materi punya statusnya sendiri.** Di dalam halaman mata kuliah,
@@ -767,19 +767,19 @@ Penebalan dan miring boleh dipakai dengan `<b>`, `<i>`, `<em>`, `<strong>`, dan
 format.
 
 Butir yang sedang menimpa naskah bawaan diberi tanda **Diubah**, dan punya
-tautan **Kembalikan ke bawaan** untuk melepasnya.
+link **Kembalikan ke bawaan** untuk melepasnya.
 
 > **Yang disimpan hanya selisihnya.** Kolom yang isinya sama dengan naskah asli
-> di HTML tidak ikut tersimpan. Jadi kalau suatu hari naskah di berkas HTML
+> di HTML tidak ikut tersimpan. Jadi kalau suatu hari naskah di file HTML
 > diperbaiki, perbaikan itu tetap sampai ke pengunjung selama kolomnya belum
 > pernah ditimpa lewat halaman ini.
 
 ### Tab Status Situs
 
-Selain saklar aktif dan pemeliharaan, di sini juga diatur naskah yang dibaca
+Selain saklar aktif dan maintenance, di sini juga diatur naskah yang dibaca
 pengunjung selama situs ditutup. Dikosongkan berarti memakai kalimat bawaan.
 
-Halaman `/adminkafbe` dan `/operasional` tetap bisa dibuka selama pemeliharaan.
+Halaman `/adminkafbe` dan `/operasional` tetap bisa dibuka selama maintenance.
 
 ### Tab Catatan Versi
 
@@ -806,7 +806,7 @@ Halaman untuk asisten dan pengajar yang mengampu mata kuliah. Di sini diubah
 langkah cerita, dan nama tiap bagian.
 
 Yang **tidak** diubah di sini: grafik, bagan, angka contoh soal, dan cara
-halaman menggambar. Semua itu tetap milik berkas materinya dan hanya bisa
+halaman menggambar. Semua itu tetap milik file materinya dan hanya bisa
 diubah lewat kode. Jadi kalimatnya boleh dirapikan sesering apa pun tanpa
 risiko merusak gambarnya.
 
@@ -817,7 +817,7 @@ langkah di Firebase Console sama sekali.
 
 1. Pengajar membuka `/pengajar`, menekan **Buat akun pengajar** sehingga
    berpindah ke `/pengajar-daftar`, lalu mengisi nama lengkap, NRP, email
-   student UBAYA, dan kata sandi barunya dalam satu halaman.
+   student UBAYA, dan password barunya dalam satu halaman.
 2. Akunnya langsung jadi, tapi belum bisa mengubah apa pun. Yang dia lihat
    adalah layar **Pengajuan sedang ditinjau**.
 3. Pengurus operasional membuka `/operasional` tab **Akun Pengajar**, menilai
@@ -830,7 +830,7 @@ Email yang diterima hanya email student UBAYA berbentuk
 dikerjakan aturan Firestore di server, bukan cuma oleh halamannya.
 
 Halaman pendaftaran sengaja berdiri sendiri dan tidak memuat formulir masuk
-sama sekali. Selama keduanya berada di satu halaman, pengelola kata sandi
+sama sekali. Selama keduanya berada di satu halaman, pengelola password
 membaca keduanya, menyimpulkan itu halaman masuk, lalu mengisi kotak email
 dengan alamat pribadi yang tersimpan, bahkan kadang mengirimkannya sendiri.
 Menyembunyikan formulir tidak menghapusnya dari dokumen, jadi memisahkan
@@ -845,14 +845,14 @@ menyembunyikan daftarnya di halaman.
 
 Pendaftar hanya boleh membuat baris pengajuan atas namanya sendiri, dengan
 status menunggu dan tanpa satu pun kolom wewenang. Jadi tidak ada cara
-menyetujui diri sendiri, bahkan lewat Console peramban.
+menyetujui diri sendiri, bahkan lewat Console browser.
 
 ### Cara memakainya
 
-1. Buka `/pengajar`, masuk dengan email dan kata sandi akun pengajar.
+1. Buka `/pengajar`, masuk dengan email dan password akun pengajar.
 2. Pilih topiknya di daftar sebelah kiri. Halaman materinya dibuka diam-diam
    di latar belakang untuk diambil naskah aslinya, jadi tunggu sebentar.
-3. Ubah kalimatnya di kotak isian. Kotak **Pratinjau** di bawahnya menunjukkan
+3. Ubah kalimatnya di kotak isian. Kotak **Preview** di bawahnya menunjukkan
    hasil akhirnya, termasuk penebalan dan miring.
 4. Tekan **Simpan perubahan**. Mahasiswa yang membuka halaman materinya
    sesudah itu langsung membaca naskah yang baru.
@@ -865,19 +865,34 @@ disimpan.
 ### Markup yang boleh dipakai
 
 Naskah boleh memuat HTML sederhana, misalnya `<strong>tebal</strong>`,
-`<em>miring</em>`, `<br>`, daftar `<ul><li>`, dan tautan `<a href="...">`.
+`<em>miring</em>`, `<br>`, daftar `<ul><li>`, dan link `<a href="...">`.
 
 Yang tidak boleh akan dibuang sendiri saat naskahnya ditampilkan, termasuk
-`<script>`, `<style>`, dan tautan berskema `javascript:`. Ini bukan untuk
+`<script>`, `<style>`, dan link berskema `javascript:`. Ini bukan untuk
 membatasi pengajar, melainkan supaya akun pengajar yang suatu hari diambil
 alih tidak bisa dipakai menanam apa pun di halaman yang dibaca mahasiswa.
 
 Kelas CSS boleh ditulis dan tetap berlaku, sehingga potongan rumus yang sudah
 ada di halaman bisa dipindah atau disalin tanpa kehilangan bentuknya.
 
+### Teks contoh di Time Value of Money
+
+Kalimat contoh di halaman ini memuat kata dalam kurung kurawal, misalnya
+`{uang}` atau `{tahun}`. Kata itu diisi angka yang sedang dipilih mahasiswa,
+jadi biarkan bentuknya dan ubah kalimat di sekitarnya saja.
+
+| Penanda | Diisi dengan |
+|---|---|
+| `{uang}` | jumlah uang yang diisi |
+| `{pv}` | nilainya jika ditarik ke hari ini |
+| `{fv}` | nilainya jika dibungakan sampai akhir |
+| `{sisa}` | selisih `{uang}` dan `{pv}` |
+| `{tambahan}` | selisih `{fv}` dan `{uang}` |
+| `{bunga}`, `{tahun}`, `{n}` | misalnya 6%, 5 tahun, dan 5 |
+
 ### Naskah yang belum ada di daftar
 
-Panel pengajar hanya menampilkan naskah yang sudah ditandai di berkas
+Panel pengajar hanya menampilkan naskah yang sudah ditandai di file
 materinya. Kalau ada kalimat di halaman materi yang tidak muncul di panel,
 kalimat itu belum ditandai, dan penandaannya harus dikerjakan lewat kode.
 Caranya dijelaskan di komentar bagian atas `shared/materi.js`.
@@ -927,7 +942,7 @@ Semua keputusan di tab ini ikut tercatat di tab **Log** dengan jenis
 
 ## Bagian 2D - Game Agenda Tersembunyi
 
-Game misteri multipemain untuk ice breaking kelas, terutama materi Critical
+Game misteri multiplayer untuk ice breaking kelas, terutama materi Critical
 Thinking, Problem Solving, dan Decision Making. Halamannya ada di
 `/game-santai/agenda-tersembunyi`, dan kartunya tampil di bagian Game Santai
 pada beranda.
@@ -960,7 +975,7 @@ masuk otomatis mengambil alih dalam waktu sekitar satu menit.
 
 ### Membuka ruang terkunci
 
-Halaman `/agenda-asisten` (tautannya juga ada di kepala halaman `/pengajar`)
+Halaman `/agenda-asisten` (link halaman ini juga ada di kepala halaman `/pengajar`)
 memakai akun pengajar yang sama. Akun pengajar yang sudah diterima dan pengurus
 operasional bisa membuka, mengganti kode, mengosongkan lobi, dan menutup
 ruang terkunci. Kode akses disimpan di koleksi `agendakunci` yang tidak bisa
@@ -969,7 +984,7 @@ dibaca pemain.
 ### Hal yang perlu diketahui
 
 - **Rahasia kubu dijaga tampilan, bukan server.** Pemain yang membuka Console
-  peramban bisa mengintip isi permainan. Untuk ice breaking hal ini wajar dan
+  browser bisa mengintip isi permainan. Untuk ice breaking hal ini wajar dan
   disengaja, karena situs ini tidak punya server sendiri.
 - **Kuota Firestore.** Satu permainan dengan 90 pemain bisa memakai puluhan
   ribu pembacaan. Paket gratis (Spark) membatasi 50.000 pembacaan per hari,
@@ -981,11 +996,50 @@ dibaca pemain.
 
 ---
 
+## Bagian 2E - Game Di Balik Angka
+
+Game cerita tentang audit dan due diligence. Halamannya ada di
+`/belajar-sambil-main/di-balik-angka`, dan kartunya tampil di bagian Belajar
+Sambil Bermain pada beranda. Tidak ada yang perlu dipasang: skor dan progres
+disimpan di device masing-masing pemain, dan tidak ada data yang dikirim ke
+Firestore.
+
+| Stage | Role pemain | Kasus | Jumlah kesalahan diberitahukan |
+|---|---|---|---|
+| Tutorial | Latihan | Kedai Kopi Senja | Ya |
+| 1 | Audit Intern | PT Roti Awan Pagi, pengajuan kredit bank | Ya |
+| 4 | Junior Auditor | PT Kilat Elektro Raya, menjelang IPO | Tidak |
+| 8 | Senior Auditor | PT Lumbung Farma Sentosa, akuisisi | Tidak |
+
+Stage lain tampil sebagai segera hadir. Skor minimal 60 membuka stage
+berikutnya yang sudah tersedia.
+
+### Mengubah atau menambah kasus
+
+Setiap kasus adalah satu file di `belajar-sambil-main/angka/kasus/`. Isinya
+dokumen, kunci jawaban, petunjuk, dan naskah scene. Daftar stage ada di
+`daftar.js` pada folder yang sama.
+
+Setelah mengubah kasus, jalankan pemeriksanya:
+
+```
+node scripts/periksa-kasus.mjs
+```
+
+Pemeriksa itu memastikan neraca seimbang, laba cocok dengan arus kas, dan
+kunci jawaban menunjuk baris yang benar-benar ada. Angka yang tidak seimbang
+akan dikira pemain sebagai anomali.
+
+**Kunci jawaban ikut terkirim ke browser.** Pemain yang membuka Console bisa
+melihatnya. Karena itu skor game ini jangan dipakai sebagai nilai tugas.
+
+---
+
 ## Bagian 3 - Mengelola admin
 
 ### Menambah admin operasional baru
 
-Calon pengurus mendaftar sendiri lewat tautan **Daftar akun baru** di halaman
+Calon pengurus mendaftar sendiri lewat link **Daftar akun baru** di halaman
 masuk `/operasional`, lalu pengurus yang sudah ada menerimanya di tab **Akun
 Operasional**. Tidak perlu membuka Firebase Console.
 
@@ -1055,7 +1109,7 @@ akunnya memang harus dimatikan sekalian, nonaktifkan lewat Firebase Console
 pada menu Authentication.
 
 Saat kepengurusan berganti, **cabut akses pengurus lama** dan buatkan akun baru
-untuk penggantinya. Jangan mewariskan akun beserta kata sandinya.
+untuk penggantinya. Jangan mewariskan akun beserta password akun itu.
 
 ---
 
@@ -1065,7 +1119,7 @@ untuk penggantinya. Jangan mewariskan akun beserta kata sandinya.
 Langkah 1.3 belum dikerjakan untuk akun itu, atau Document ID-nya salah ketik.
 Document ID harus **persis** sama dengan User UID.
 
-**"Metode masuk email dan kata sandi belum diaktifkan"**
+**"Metode masuk email dan password belum diaktifkan"**
 Langkah 1.1 belum dikerjakan.
 
 **Tombol Simpan menampilkan "Missing or insufficient permissions"**
@@ -1076,11 +1130,11 @@ Situs gagal membaca data dari Firestore dan sedang menampilkan salinan
 cadangan yang mungkin usang. Periksa status Firebase dan aturan di langkah 1.4.
 
 **Data tersimpan tapi halaman publik tidak berubah**
-Muat ulang halaman publik dengan Ctrl+F5. Kalau tetap, buka halaman
+Refresh halaman publik dengan Ctrl+F5. Kalau tetap, buka halaman
 operasional lalu simpan ulang salah satu data untuk memicu penerbitan ulang.
 
 **Di `/adminkafbe`, semua kotak isian mati dan tidak bisa diketik**
-Situsnya sedang berstatus aktif. Masuk ke pemeliharaan dulu lewat tab
+Situsnya sedang berstatus aktif. Masuk ke maintenance dulu lewat tab
 **Status Situs**, atau lewat tombol pintas di palang atas halaman.
 
 **Di `/pengajar`, layarnya berhenti di "Pengajuan sedang ditinjau"**
@@ -1106,12 +1160,12 @@ akan menjelaskannya, dan naskahnya tetap bisa dipulihkan dengan cara di atas.
 Akun Firebase-nya sudah jadi tapi baris pengajuannya belum tersimpan, biasanya
 karena jaringan putus saat mendaftar, atau karena mendaftar sebelum aturan
 Firestore sempat dipasang. Formulirnya muncul dengan email yang sudah terkunci
-dan tanpa kotak kata sandi, jadi tinggal mengisi nama dan NRP lalu mengirim.
+dan tanpa kotak password, jadi tinggal mengisi nama dan NRP lalu mengirim.
 Tidak perlu membuat akun baru.
 
 **Saat mendaftar muncul "Email ini sudah punya akun"**
-Email itu pernah dipakai mendaftar. Masuk saja memakai kata sandi lama. Kalau
-lupa kata sandinya, minta pengurus mengatur ulang lewat Firebase Console pada
+Email itu pernah dipakai mendaftar. Masuk saja memakai password lama. Kalau
+lupa password, minta pengurus mengatur ulang lewat Firebase Console pada
 menu Authentication.
 
 **Saat mendaftar muncul "Pendaftaran akun baru sedang dimatikan"**
@@ -1131,8 +1185,8 @@ Halaman materi itu belum dipasangi penerap naskah. Jalankan
 `node scripts/periksa-halaman.mjs` untuk tahu halaman mana saja yang kurang.
 
 **Naskah tersimpan di `/pengajar`, tapi halaman materinya masih naskah lama**
-Muat ulang halaman materinya dengan Ctrl+F5. Halaman menyimpan salinan naskah
-di peramban supaya tidak berkedip saat dibuka, dan salinan itu baru diperbarui
+Refresh halaman materinya dengan Ctrl+F5. Halaman menyimpan salinan naskah
+di browser supaya tidak berkedip saat dibuka, dan salinan itu baru diperbarui
 setelah jawaban Firestore yang baru diterima.
 
 **"Akun ini bukan admin utama"**
@@ -1140,8 +1194,8 @@ Akun itu belum didaftarkan di koleksi `adminutama`. Terdaftar di `admins` saja
 tidak cukup, karena `/operasional` dan `/adminkafbe` memakai daftar terpisah.
 Lihat Bagian 3.
 
-**Menyimpan di `/adminkafbe` ditolak padahal statusnya sudah pemeliharaan**
-Layarnya mungkin memegang keadaan lama. Tekan **Muat ulang dari situs**, lalu
+**Menyimpan di `/adminkafbe` ditolak padahal statusnya sudah maintenance**
+Layarnya mungkin memegang keadaan lama. Tekan **Refresh dari situs**, lalu
 periksa lagi warna palang di atas halaman.
 
 **Situs publik terlanjur tertutup dan lupa cara membukanya**
@@ -1166,7 +1220,7 @@ Cara memastikannya, dari wifi kampus:
 2. Buka <https://vercel.com>. Kalau ini berhasil, dugaan di atas menguat,
    sebab domainnya berbeda meski perusahaannya sama.
 3. Buka `chrome://flags/#enable-quic`, setel **Disabled**, mulai ulang
-   peramban, lalu coba lagi. Kalau tiba-tiba bisa, penyebabnya bukan blokir
+   browser, lalu coba lagi. Kalau tiba-tiba bisa, penyebabnya bukan blokir
    domain melainkan penyaringan protokol QUIC.
 
 Jalan keluarnya, berurutan dari yang paling menyelesaikan masalah:
@@ -1185,9 +1239,9 @@ paling dibutuhkan saat sedang di kampus.
 yang ditampilkan Vercel ke tempat domain itu dibeli. Sertifikat HTTPS-nya
 diurus Vercel sendiri.
 
-**Semua halaman publik menampilkan layar pemeliharaan padahal statusnya aktif**
-Peramban menyimpan status kunjungan sebelumnya untuk menghindari kedipan.
-Muat ulang dengan Ctrl+F5. Status tersimpan itu selalu ditimpa jawaban dari
+**Semua halaman publik menampilkan layar maintenance padahal statusnya aktif**
+Browser menyimpan status kunjungan sebelumnya untuk menghindari kedipan.
+Refresh dengan Ctrl+F5. Status tersimpan itu selalu ditimpa jawaban dari
 Firestore, jadi keadaannya akan menyesuaikan sendiri.
 
 ---
@@ -1212,7 +1266,7 @@ dan aturannya hanya mengizinkan menambah, tidak mengubah maupun menghapus.
 Dua koleksi lain juga di luar aliran itu, yaitu `classroom` dan `koordinator`.
 Keduanya diisi lewat tab Upload dan Download, tidak pernah ikut dirangkum ke
 `publik/terkini`, dan aturan keamanannya menutup pembacaan untuk siapa pun yang
-bukan admin. Isinya kunci masuk kelas daring dan kontak pribadi pengurus.
+bukan admin. Isinya kunci masuk Google Classroom dan kontak pribadi pengurus.
 
 Halaman publik sengaja hanya membaca **satu dokumen**. Kalau ia membaca koleksi
 satu per satu, tiap pengunjung menimbulkan puluhan pembacaan Firestore dan
@@ -1231,7 +1285,7 @@ Jadi beranda membaca dua dokumen (`publik/terkini` untuk pengumuman dan
 `publik/situs` untuk pengaturan), halaman lain membaca satu.
 
 Dokumen `publik/situs` menyimpan **selisihnya saja**, bukan salinan lengkap
-seluruh naskah situs. Naskah bawaan tetap tinggal di berkas HTML, sehingga
+seluruh naskah situs. Naskah bawaan tetap tinggal di file HTML, sehingga
 halaman tetap utuh saat Firestore tidak terjangkau.
 
 ### Membuat halaman baru
@@ -1239,7 +1293,7 @@ halaman tetap utuh saat Firestore tidak terjangkau.
 Navigasi atas **tidak boleh ditulis ulang** di halaman baru. Daftar menunya
 hanya ada di [`shared/nav.js`](shared/nav.js), dan setiap halaman memanggilnya.
 
-Dulu markup navigasi disalin di tiap berkas, dan akibatnya selalu sama: menu
+Dulu markup navigasi disalin di tiap file, dan akibatnya selalu sama: menu
 baru hanya masuk ke sebagian halaman, sehingga pengunjung melihat menu yang
 berbeda-beda. Itu bukan kelalaian, melainkan hal yang pasti terjadi kalau satu
 informasi disimpan di sembilan tempat.
@@ -1271,12 +1325,12 @@ dalam `<head>`, sebelum penutup `</head>`:
 <script src="/shared/situs.js"></script>
 ```
 
-Harus di `<head>` dan tanpa `defer`, supaya layar pemeliharaan sempat dipasang
+Harus di `<head>` dan tanpa `defer`, supaya layar maintenance sempat dipasang
 sebelum isi halaman tergambar.
 
 ### Membuat naskah yang bisa diubah dari `/adminkafbe`
 
-Tidak ada daftar yang perlu diperbarui di berkas mana pun. Cukup tandai
+Tidak ada daftar yang perlu diperbarui di file mana pun. Cukup tandai
 elemennya di HTML:
 
 ```html
@@ -1296,7 +1350,7 @@ Untuk kartu yang punya status, tandai kartunya:
 ```
 
 Lencana bawaannya menentukan status awal: `badge-live` berarti Aktif,
-`badge-soon` berarti Dalam Pengembangan, `badge-maint` berarti Pemeliharaan.
+`badge-soon` berarti Dalam Pengembangan, `badge-maint` berarti Maintenance.
 
 Bungkus tiap kelompok dengan `data-bagian="Nama Bagian"` supaya panel admin
 mengelompokkannya. Kalau ingin seluruh halaman ikut mati saat fiturnya
@@ -1338,12 +1392,12 @@ Nilai dari admin hanya menimpa, tidak pernah menggantikan.
 ### Keamanan
 
 Seluruh JavaScript situs ini bisa dibaca siapa pun, dan siapa pun bisa
-memanggil Firestore langsung lewat Console peramban tanpa melewati halaman
+memanggil Firestore langsung lewat Console browser tanpa melewati halaman
 operasional. Karena itu pemeriksaan di dalam kode halaman **bukan pengaman**,
 melainkan hanya kenyamanan pemakai.
 
 Pengaman sesungguhnya cuma satu: [`firestore.rules`](firestore.rules), yang
-dijalankan di server Google. Jangan pernah menaruh kata sandi atau kunci
+dijalankan di server Google. Jangan pernah menaruh password atau kunci
 rahasia di dalam kode situs.
 
 Koleksi `admins` sengaja tidak bisa ditulis dari web sama sekali, bahkan oleh
@@ -1356,6 +1410,6 @@ Sudah tidak dipakai sebagai sumber jadwal. Sinkronisasi otomatisnya dimatikan
 di [`.github/workflows/sync-jadwal.yml`](.github/workflows/sync-jadwal.yml),
 beserta keterangan cara menghidupkannya kembali bila suatu saat dibutuhkan.
 
-Berkas `data/jadwal.json` kini hanya salinan cadangan terakhir. Halaman jadwal
+File `data/jadwal.json` kini hanya salinan cadangan terakhir. Halaman jadwal
 memakainya bila Firestore tidak terjangkau, dan saat itu terjadi ia memasang
 peringatan agar mahasiswa tahu yang dilihatnya mungkin sudah tertinggal.

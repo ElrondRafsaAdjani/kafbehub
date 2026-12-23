@@ -82,19 +82,7 @@
       </div>
     </div>
     <div class="hero-owl-stage">
-      <!-- Digambar oleh shared/grafik-pembuka.js. Tetap tersembunyi jika
-           berkas itu gagal dimuat. -->
-      <div class="grafik-pembuka" id="grafikPembuka" hidden>
-        <svg class="gp-kanvas" id="gpKanvas" viewBox="0 0 560 340" role="img" aria-labelledby="gpNarasi"></svg>
-        <div class="gp-kendali">
-          <label for="gpGeser" data-en="Shift demand">Geser permintaan</label>
-          <input type="range" id="gpGeser" min="-4" max="4" step="1" value="0" />
-        </div>
-        <div class="gp-narasi">
-          <svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
-          <p id="gpNarasi" aria-live="polite"></p>
-        </div>
-      </div>
+      <svg class="hero-owl" viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
     </div>
   </div>
 </section>
@@ -128,11 +116,11 @@
       <a href="game-santai/flappy-owl.html" class="btn btn-gold" data-en="Play" data-teks="beranda.kartu.santai.tombol" data-label="Game Santai: tombol">Mainkan</a>
     </div>
     <div class="feature-card" data-fitur="belajar-main" data-fitur-label="Belajar Sambil Bermain">
-      <span class="badge badge-soon" data-en="In Development">Dalam Pengembangan</span>
+      <span class="badge badge-live" data-en="Active">Aktif</span>
       <div class="feature-icon"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-belajar"/></svg></div>
       <h3 data-en="Learn by Playing" data-teks="beranda.kartu.belajar.judul" data-label="Belajar Sambil Bermain: judul">Belajar Sambil Bermain</h3>
       <p data-en="Learning through games, so exploring the material feels lighter." data-teks="beranda.kartu.belajar.teks" data-label="Belajar Sambil Bermain: keterangan">Belajar melalui game untuk memudahkan pemahaman dan membuat eksplorasi materi lebih menyenangkan.</p>
-      <a href="#belajar-main" class="btn btn-ghost" data-en="See the Plan" data-teks="beranda.kartu.belajar.tombol" data-label="Belajar Sambil Bermain: tombol">Lihat Rencana</a>
+      <a href="#belajar-main" class="btn btn-gold" data-en="Choose a Game" data-teks="beranda.kartu.belajar.tombol" data-label="Belajar Sambil Bermain: tombol">Pilih Game</a>
     </div>
   </div>
 </section>
@@ -143,7 +131,7 @@
     <span class="kicker" data-en="Course Visuals" data-teks="beranda.visual.label" data-label="Label bagian">Visualisasi Materi</span>
     <h2 data-en="Choose a course" data-teks="beranda.visual.judul" data-label="Judul bagian">Pilih mata kuliah</h2>
     <p data-en="Visuals are grouped by course." data-teks="beranda.visual.teks" data-label="Keterangan bagian">Visualisasi materi dikelompokkan per mata kuliah.</p>
-  <p class="catatan-layar" data-en="Visuals are more comfortable on a tablet, laptop, or desktop. They still open on a phone.">Visualisasi materi lebih nyaman dibuka melalui tablet, laptop, atau komputer. Halaman ini tetap dapat dibuka melalui ponsel.</p>
+  <p class="catatan-layar" data-en="Visuals are more comfortable on a tablet, laptop, or desktop. They still open on a phone.">Visualisasi materi lebih nyaman dibuka melalui tablet, laptop, atau komputer. Halaman ini tetap dapat dibuka melalui smartphone.</p>
   </div>
   <div class="card-grid" data-urutan="beranda-visualisasi">
     <div class="feature-card" data-fitur="materi-pemi" data-fitur-label="Pengantar Mikroekonomi">
@@ -194,10 +182,16 @@
 <section id="belajar-main" class="wrap" data-bagian="Belajar Sambil Bermain">
   <div class="section-head">
     <span class="kicker" data-en="Learn by Playing" data-teks="beranda.belajar.label" data-label="Label bagian">Belajar Sambil Bermain</span>
-    <h2 data-en="Planned learning games" data-teks="beranda.belajar.judul" data-label="Judul bagian">Rencana game pembelajaran</h2>
-    <p data-en="The first learning games are still being prepared. For now, every topic already has a step-by-step visual you can open." data-teks="beranda.belajar.teks" data-label="Keterangan bagian">Game pembelajaran pertama masih disiapkan. Sementara itu, materinya sudah bisa dipelajari lewat visualisasi langkah demi langkah.</p>
+    <h2 data-en="Learn through stories and cases" data-teks="beranda.belajar.judul" data-label="Judul bagian">Belajar lewat cerita dan kasus</h2>
+    <p data-en="Play first, then find out which concept you just used." data-teks="beranda.belajar.teks" data-label="Keterangan bagian">Main dulu, lalu ketahui konsep apa yang barusan Anda pakai.</p>
   </div>
-  <a href="#visualisasi" class="btn btn-ghost" data-en="Choose a course">Pilih mata kuliah</a>
+  <div class="feature-card kartu-game" data-fitur="di-balik-angka" data-fitur-label="Game Di Balik Angka">
+    <span class="badge badge-live" data-en="Active">Aktif</span>
+    <div class="kg-gambar kg-lukisan"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-audit"/></svg></div>
+    <h3 data-en="Behind the Numbers" data-teks="beranda.angka.judul" data-label="Di Balik Angka: judul">Di Balik Angka</h3>
+    <p data-en="Become an auditor. Examine company documents, find the numbers that do not add up, and see what your report does to the company." data-teks="beranda.angka.teks" data-label="Di Balik Angka: keterangan">Jadilah auditor. Periksa dokumen perusahaan, temukan angka yang janggal, lalu lihat akibat dari laporan Anda. Tersedia tutorial dan tiga stage.</p>
+    <a href="belajar-sambil-main/di-balik-angka.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.angka.tombol" data-label="Di Balik Angka: tombol">Mainkan Sekarang</a>
+  </div>
 </section>
 
 <!-- ============ MAIN SANTAI (preview, game ada di file sendiri) ============ -->
@@ -211,14 +205,14 @@
     <span class="badge badge-live" data-en="Active">Aktif</span>
     <div class="kg-gambar"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg></div>
     <h3>Flappy Owl</h3>
-    <p data-en="Click, tap, or press Space to fly. The leaderboard is shared by every visitor." data-teks="beranda.santai.cara" data-label="Cara bermain">Klik, ketuk, atau tekan Spasi untuk terbang. Papan peringkat berlaku untuk seluruh pengunjung.</p>
+    <p data-en="Click, tap, or press Space to fly. The leaderboard is shared by every visitor." data-teks="beranda.santai.cara" data-label="Cara bermain">Klik, tap, atau tekan Spasi untuk terbang. Leaderboard berlaku untuk seluruh pengunjung.</p>
     <a href="game-santai/flappy-owl.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.santai.tombol" data-label="Tombol main">Mainkan Sekarang</a>
   </div>
   <div class="feature-card kartu-game" data-fitur="agenda-tersembunyi" data-fitur-label="Game Agenda Tersembunyi">
     <span class="badge badge-live" data-en="Active">Aktif</span>
     <div class="kg-gambar kg-lukisan"><svg aria-hidden="true"><use href="/shared/ikon.svg#gb-agenda"/></svg></div>
     <h3 data-en="Hidden Agenda" data-teks="beranda.agenda.judul" data-label="Agenda Tersembunyi: judul">Agenda Tersembunyi</h3>
-    <p data-en="A multiplayer mystery game for class ice breaking. Five factions, secret agendas, and group decisions. No account needed, just enter your name." data-teks="beranda.agenda.teks" data-label="Agenda Tersembunyi: keterangan">Game misteri multipemain untuk ice breaking kelas. Lima kubu, agenda rahasia, dan keputusan bersama. Tidak perlu akun, cukup isi nama.</p>
+    <p data-en="A multiplayer mystery game for class ice breaking. Five factions, secret agendas, and group decisions. No account needed, just enter your name." data-teks="beranda.agenda.teks" data-label="Agenda Tersembunyi: keterangan">Game misteri multiplayer untuk ice breaking kelas. Lima kubu, agenda rahasia, dan keputusan bersama. Tidak perlu akun, cukup isi nama.</p>
     <a href="game-santai/agenda-tersembunyi.html" class="btn btn-gold" data-en="Play Now" data-teks="beranda.agenda.tombol" data-label="Agenda Tersembunyi: tombol">Mainkan Sekarang</a>
   </div>
 </section>
@@ -229,7 +223,6 @@
 </footer>
 
 <script src="main.js"></script>
-<script src="/shared/grafik-pembuka.js"></script>
 <script>
 /*
   Pengumuman dari halaman /operasional. Sengaja dimuat setelah halaman tampil

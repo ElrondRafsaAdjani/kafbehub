@@ -245,7 +245,7 @@ signInAnonymously(auth).catch((err) => {
   if(kode === 'auth/operation-not-allowed' || kode === 'auth/admin-restricted-operation'){
     pesan('Login tamu belum diaktifkan oleh pengelola situs. Hubungi pengurus KAFBE agar Anonymous Auth dinyalakan di Firebase.');
   } else {
-    pesan('Gagal terhubung ke server permainan. Periksa koneksi internet, lalu muat ulang halaman.');
+    pesan('Gagal terhubung ke server permainan. Periksa koneksi internet, lalu refresh halaman.');
   }
 });
 
@@ -289,7 +289,7 @@ function bukaDaftar(){
       gambarDaftar();
     }, (err) => {
       console.error(err);
-      pesan('Daftar ruang tidak bisa dibaca. Muat ulang halaman sebentar lagi.');
+      pesan('Daftar ruang tidak bisa dibaca. Refresh halaman sebentar lagi.');
     });
   }
   clearInterval(timerDaftar);
@@ -1182,7 +1182,7 @@ function kartuKubu(sk, id, p, balik){
           ${lambang('saksi', '#6b5638', 96, 'Berkas rahasia')}
           <strong>${esc(sk.judul)}</strong>
           <span>Berkas kubu untukmu</span>
-          <small>Ketuk untuk membuka</small>
+          <small>Tap untuk membuka</small>
         </div>
       </div>
       <div class="ag-flip-sisi ag-flip-muka">${depan}</div>
@@ -1202,7 +1202,7 @@ function kartuSaksi(balik){
   </article>`;
   return balik
     ? `<div class="ag-flip" data-flip tabindex="0" role="button" aria-label="Balik kartu"><div class="ag-flip-dalam">
-        <div class="ag-flip-sisi ag-flip-belakang"><div class="ag-map"><span class="ag-stempel">RAHASIA</span>${lambang('saksi', '#6b5638', 96, 'Berkas rahasia')}<strong>Saksi</strong><small>Ketuk untuk membuka</small></div></div>
+        <div class="ag-flip-sisi ag-flip-belakang"><div class="ag-map"><span class="ag-stempel">RAHASIA</span>${lambang('saksi', '#6b5638', 96, 'Berkas rahasia')}<strong>Saksi</strong><small>Tap untuk membuka</small></div></div>
         <div class="ag-flip-sisi ag-flip-muka">${isi}</div></div></div>`
     : `<div class="ag-kartu-tunggal">${isi}</div>`;
 }
@@ -1273,7 +1273,7 @@ function gambarPanggung(p, sk){
         <p>${p.alasanBebas === 'bot'
           ? `${esc(d.nama)} dijalankan oleh bot, jadi giliran ini dipakai untuk diskusi bebas antar kubu.`
           : `${esc(d.nama)} sudah tereliminasi, jadi giliran ini dipakai untuk diskusi bebas antar kubu.`}</p>
-        <p class="ag-kecil">Manfaatkan obrolan kubu untuk menyusun rencana voting berikutnya.</p>
+        <p class="ag-kecil">Manfaatkan chat kubu untuk menyusun rencana voting berikutnya.</p>
       </div>`;
       return;
     }
@@ -1285,9 +1285,9 @@ function gambarPanggung(p, sk){
       <h2>${esc(d.nama)}</h2>
       <p class="ag-juru">Juru bicara: <strong>${esc(juru)}</strong></p>
       <p>${giliranku
-        ? 'Ini giliran kubumu. Sampaikan apa pun yang bisa memengaruhi kubu lain lewat kanal suara kelas. Kalian boleh jujur, boleh juga menggertak.'
-        : 'Kubu lain menyimak lewat kanal suara kelas. Perhatikan mana yang fakta dan mana yang hanya klaim.'}</p>
-      ${p.juru && p.juru.uid === G.uid ? '<p class="ag-kecil">Kamu ditunjuk sebagai juru bicara. Anggota kubumu boleh membantu lewat obrolan kubu.</p>' : ''}
+        ? 'Ini giliran kubumu. Sampaikan apa pun yang bisa memengaruhi kubu lain lewat voice channel kelas. Kalian boleh jujur, boleh juga menggertak.'
+        : 'Kubu lain menyimak lewat voice channel kelas. Perhatikan mana yang fakta dan mana yang hanya klaim.'}</p>
+      ${p.juru && p.juru.uid === G.uid ? '<p class="ag-kecil">Kamu ditunjuk sebagai juru bicara. Anggota kubumu boleh membantu lewat chat kubu.</p>' : ''}
     </div>`;
     return;
   }
@@ -1582,8 +1582,8 @@ function gambarObrolan(){
   const sk = SKENARIO[p.skenario];
   const saluranSaksi = !kubuSayaHidup();
   $('obrolanKet').textContent = saluranSaksi
-    ? 'Obrolan para Saksi. Kubu yang masih bermain tidak bisa membaca pesan ini.'
-    : `Obrolan rahasia ${sk.kubu[kubuSaya()].nama}. Kubu lain tidak bisa membaca pesan ini.`;
+    ? 'Chat para Saksi. Kubu yang masih bermain tidak bisa membaca pesan ini.'
+    : `Chat rahasia ${sk.kubu[kubuSaya()].nama}. Kubu lain tidak bisa membaca pesan ini.`;
   const bawah = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
   el.innerHTML = G.obrolan.slice(-80).map(m => `<li><b>${esc(m.nama)}</b> ${esc(m.teks)}</li>`).join('')
     || '<li class="ag-kecil">Belum ada pesan.</li>';
@@ -1639,7 +1639,7 @@ document.addEventListener('keydown', (e) => {
 function bukaDialogPindah(){
   const daftar = G.pemain.filter(p => p.uid !== G.uid);
   $('dialogIsi').innerHTML = `<h3>Pindahkan host</h3>
-    <p>Host baru akan menjalankan permainan dari perangkatnya. Pastikan orangnya masih terhubung.</p>
+    <p>Host baru akan menjalankan permainan dari device miliknya. Pastikan orangnya masih terhubung.</p>
     ${daftar.length ? `<ul>${daftar.map(p => `<li><span>${esc(p.nama)}</span><button type="button" class="ag-tombol ag-tombol-kecil" data-pindah="${esc(p.uid)}">Pilih</button></li>`).join('')}</ul>`
       : '<p>Belum ada pemain lain di ruang ini.</p>'}`;
   $('dialog').showModal();

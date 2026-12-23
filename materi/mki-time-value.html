@@ -86,22 +86,22 @@
     <p data-materi="1-dua-arah-perpindahan.1" data-label="Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan…">Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan hal yang sama. Uang yang ada sekarang bisa dibungakan, sedangkan uang yang baru datang tahun depan tidak sempat. Selisih itulah yang dihitung.</p>
 
     <div class="saklar">
-      <button type="button" data-arah="maju" class="aktif">Compounding, maju ke depan</button>
-      <button type="button" data-arah="mundur">Discounting, mundur ke belakang</button>
+      <button type="button" data-arah="maju">Compounding, maju ke depan</button>
+      <button type="button" data-arah="mundur" class="aktif">Discounting, mundur ke belakang</button>
     </div>
 
     <div class="saklar" id="contohCepat">
-      <button type="button" data-contoh="tabungan">Nabung buat laptop</button>
+      <button type="button" data-contoh="laptop" class="aktif">Menabung untuk laptop</button>
       <button type="button" data-contoh="deposito">Deposito hasil kerja magang</button>
-      <button type="button" data-contoh="warisan">Uang yang baru cair 5 tahun lagi</button>
+      <button type="button" data-contoh="cair">Uang yang baru cair nanti</button>
     </div>
 
     <div class="kendali">
       <label>Jumlah uang
-        <input type="number" id="inUang" value="1000000" step="100000" min="0" />
+        <input type="number" id="inUang" value="10000000" step="100000" min="0" />
       </label>
-      <label>Bunga per tahun <span id="lblBunga" class="nilai-besar">10%</span>
-        <input type="range" id="inBunga" min="1" max="30" step="1" value="10" />
+      <label>Bunga per tahun <span id="lblBunga" class="nilai-besar">6%</span>
+        <input type="range" id="inBunga" min="1" max="30" step="1" value="6" />
       </label>
       <label>Jangka waktu <span id="lblTahun" class="nilai-besar">5 tahun</span>
         <input type="range" id="inTahun" min="1" max="8" step="1" value="5" />
@@ -122,75 +122,47 @@
       <div><b>Discounting</b>Dari nilai nanti menuju nilai sekarang. Uangnya dibagi (1 + r) tiap tahun, jadi menyusut.</div>
     </div>
 
-    <h3 data-materi="contoh-menabung-untuk-laptop.judul" data-label="Contoh: menabung untuk laptop">Contoh: menabung untuk laptop</h3>
-
-    <div class="soal">
-      Laptop yang diincar harganya <b>Rp10.000.000</b> hari ini. Tabungan memberi bunga
-      <b>6% setahun</b>. Laptopnya baru akan dibeli <b>lima tahun lagi</b>.
-    </div>
+    <!--
+      Mulai dari sini sampai "Apa yang sebenarnya ditunjukkan" semuanya diisi
+      skrip dari contoh dan angka yang sedang dipilih di atas. Kalimatnya ada di
+      objek CERITA di bawah, dan tetap bisa diubah lewat halaman /pengajar.
+    -->
+    <h3 id="cthJudul"></h3>
+    <div class="soal" id="cthSoal"></div>
 
     <p style="margin-top:12px;" data-materi="contoh-menabung-untuk-laptop.1" data-label="Dari satu keadaan ini muncul dua pertanyaan yang arah p…">Dari satu keadaan ini muncul dua pertanyaan yang arah pandangnya
       berlawanan. Keduanya dijawab rumus yang sama, hanya dibalik.</p>
 
-    <div class="tanya">
-      <span class="cap">Pertanyaan pertama, arah mundur</span>
-      <b>Berapa yang harus disisihkan hari ini supaya lima tahun lagi terkumpul Rp10.000.000?</b>
+    <div id="cthTanya">
+      <div data-tanya="mundur">
+        <div class="tanya"><span class="cap"></span><b></b></div>
+        <div class="rumus"></div>
+      </div>
+      <div data-tanya="maju">
+        <div class="tanya"><span class="cap"></span><b></b></div>
+        <div class="rumus"></div>
+      </div>
     </div>
 
-    <div class="rumus">PV =
-      <span class="pecahan"><span class="atas">Rp10.000.000</span><span class="bawah">(1 + 0,06)<sup>5</sup></span></span>
-      =
-      <span class="pecahan"><span class="atas">Rp10.000.000</span><span class="bawah">1,3382256</span></span>
-      = Rp7.472.582
-    </div>
-
-    <div class="tanya">
-      <span class="cap">Pertanyaan kedua, arah maju</span>
-      <b>Jika Rp10.000.000 itu tidak digunakan membeli laptop sekarang melainkan ditabung, jadi berapa lima tahun lagi?</b>
-    </div>
-
-    <div class="rumus">FV = Rp10.000.000 × (1 + 0,06)<sup>5</sup> = Rp10.000.000 × 1,3382256 = Rp13.382.256</div>
-
-    <h3 data-materi="saldo-tabungan-tahun-demi.judul" data-label="Saldo tabungan tahun demi tahun">Saldo tabungan tahun demi tahun</h3>
-    <p data-materi="saldo-tabungan-tahun-demi.1" data-label="Dua kolom di bawah tumbuh dengan bunga yang sama, 6% se…">Dua kolom di bawah tumbuh dengan bunga yang sama, 6% setahun. Yang membedakan hanya
-      jumlah yang diletakkan di awal.</p>
+    <h3 data-materi="saldo-tabungan-tahun-demi.judul" data-label="Nilainya tahun demi tahun">Nilainya tahun demi tahun</h3>
+    <p id="cthTabelAntar"></p>
 
     <div class="tabel-gulir">
       <table class="ringkas">
-        <thead>
-          <tr>
-            <th>Tahun</th>
-            <th>Menyisihkan Rp7.472.582</th>
-            <th>Menabung Rp10.000.000</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Ke-0</td><td class="angka">Rp7.472.582</td><td class="angka">Rp10.000.000</td></tr>
-          <tr><td>Ke-1</td><td class="angka">Rp7.920.937</td><td class="angka">Rp10.600.000</td></tr>
-          <tr><td>Ke-2</td><td class="angka">Rp8.396.193</td><td class="angka">Rp11.236.000</td></tr>
-          <tr><td>Ke-3</td><td class="angka">Rp8.899.964</td><td class="angka">Rp11.910.160</td></tr>
-          <tr><td>Ke-4</td><td class="angka">Rp9.433.962</td><td class="angka">Rp12.624.770</td></tr>
-          <tr class="tekan"><td>Ke-5</td><td class="angka">Rp10.000.000</td><td class="angka">Rp13.382.256</td></tr>
-        </tbody>
+        <thead><tr><th>Tahun</th><th id="cthKolomMundur"></th><th id="cthKolomMaju"></th></tr></thead>
+        <tbody id="cthBaris"></tbody>
       </table>
     </div>
 
-    <p style="margin-top:10px;" data-materi="saldo-tabungan-tahun-demi.2" data-label="Tiap baris didapat dari baris di atasnya dikalikan 1,06…">Tiap baris didapat dari baris di atasnya dikalikan 1,06. Contohnya
-      Rp7.472.582 × 1,06 = Rp7.920.937, lalu Rp7.920.937 × 1,06 = Rp8.396.193, dan seterusnya
-      sampai tahun kelima.</p>
+    <p style="margin-top:10px;" id="cthTabelCara"></p>
 
     <h3 data-materi="apa-yang-sebenarnya-ditunjukkan.judul" data-label="Apa yang sebenarnya ditunjukkan angka-angka itu">Apa yang sebenarnya ditunjukkan angka-angka itu</h3>
-    <div class="dua">
-      <div><b>Tidak perlu Rp10.000.000 hari ini</b>
-        Menyisihkan Rp7.472.582 sekarang sudah cukup untuk membeli laptop Rp10.000.000 lima tahun
-        lagi. Sisanya sebesar Rp2.527.418 dikerjakan bunga, bukan oleh penabungnya.</div>
-      <div><b>Membeli sekarang tidak berharga Rp10.000.000</b>
-        Uang Rp10.000.000 yang digunakan hari ini berarti melepas Rp13.382.256 di tahun kelima.
-        Selisih Rp3.382.256 itulah harga dari memiliki laptop lima tahun lebih awal.</div>
+    <div class="dua" id="cthSimpul">
+      <div><b></b><span></span></div>
+      <div><b></b><span></span></div>
     </div>
 
-    <p style="margin-top:14px;" data-materi="apa-yang-sebenarnya-ditunjukkan.1" data-label="Perhitungan ini menganggap harga laptopnya tetap Rp10.0…">Perhitungan ini menganggap harga laptopnya tetap Rp10.000.000
-      selama lima tahun. Jika harganya ikut naik, jumlah yang perlu disisihkan hari ini ikut naik.</p>
+    <p style="margin-top:14px;" id="cthAnggapan"></p>
 
     <h3 data-materi="rumusnya-saling-kebalikan.judul" data-label="Rumusnya saling kebalikan">Rumusnya saling kebalikan</h3>
     <div class="rumus">FV = PV × (1 + r)<sup>n</sup></div>
@@ -274,6 +246,9 @@
      keduanya bukan dua rumus terpisah.
   =================================================================== */
   let arah = 'maju';
+  let sisi = 'pemberi';
+  // Uang yang diserahkan dan yang kembali, dibaca bagan di bagian kedua.
+  let aliran = { awal: 0, akhir: 0, r: 0, n: 0 };
   const inUang = document.getElementById('inUang');
   const inBunga = document.getElementById('inBunga');
   const inTahun = document.getElementById('inTahun');
@@ -285,16 +260,76 @@
   }));
   [inUang, inBunga, inTahun].forEach(el => el.addEventListener('input', gambarWaktu));
 
-  // Contoh yang dekat dengan keseharian mahasiswa, supaya angkanya terasa nyata
-  // sebelum dioprek sendiri.
+  // Contoh yang dekat dengan keseharian mahasiswa. Arahnya mengikuti pertanyaan
+  // utama tiap contoh: harga laptop sudah diketahui untuk nanti, sedangkan uang
+  // deposito sudah ada di tangan hari ini.
   const CONTOH = {
-    tabungan:  { uang:1000000, bunga:6,  tahun:4, arah:'maju' },
-    deposito:  { uang:5000000, bunga:6,  tahun:3, arah:'maju' },
-    warisan:   { uang:20000000, bunga:8, tahun:5, arah:'mundur' },
+    laptop:   { uang:10000000, bunga:6, tahun:5, arah:'mundur' },
+    deposito: { uang:5000000,  bunga:6, tahun:3, arah:'maju' },
+    cair:     { uang:20000000, bunga:8, tahun:5, arah:'mundur' },
+  };
+  let contoh = 'laptop';
+  arah = CONTOH[contoh].arah;
+
+  /*
+    Kalimat tiap contoh. Kata dalam kurung kurawal diganti angka yang sedang
+    berlaku, sehingga kalimatnya tetap benar saat penggesernya diubah:
+
+      {uang}      jumlah uang yang diisi
+      {pv}        nilainya jika ditarik ke hari ini
+      {fv}        nilainya jika dibungakan sampai akhir
+      {sisa}      selisih uang dan pv
+      {tambahan}  selisih fv dan uang
+      {bunga}     misalnya 6%
+      {tahun}     misalnya 5 tahun
+      {n}         misalnya 5
+  */
+  const CERITA = {
+    'laptop.judul': 'Contoh: menabung untuk laptop',
+    'laptop.soal': 'Laptop yang diincar harganya <b>{uang}</b>. Tabungan memberi bunga <b>{bunga} setahun</b>. Laptopnya baru akan dibeli <b>{tahun} lagi</b>.',
+    'laptop.tanyaMundur': 'Berapa yang harus disisihkan hari ini supaya {tahun} lagi terkumpul {uang}?',
+    'laptop.tanyaMaju': 'Jika {uang} itu tidak digunakan membeli laptop sekarang melainkan ditabung, jadi berapa {tahun} lagi?',
+    'laptop.kolomMundur': 'Menyisihkan {pv}',
+    'laptop.kolomMaju': 'Menabung {uang}',
+    'laptop.simpul1Judul': 'Tidak perlu {uang} hari ini',
+    'laptop.simpul1': 'Menyisihkan {pv} sekarang sudah cukup untuk membeli laptop {uang} itu {tahun} lagi. Sisanya sebesar {sisa} dikerjakan bunga, bukan oleh penabungnya.',
+    'laptop.simpul2Judul': 'Membeli sekarang biayanya lebih dari {uang}',
+    'laptop.simpul2': 'Uang {uang} yang digunakan hari ini berarti melepas {fv} pada tahun ke {n}. Selisih {tambahan} itulah harga dari memiliki laptop {tahun} lebih awal.',
+    'laptop.anggapan': 'Perhitungan ini menganggap harga laptopnya tetap {uang} selama {tahun}. Jika harganya ikut naik, jumlah yang perlu disisihkan hari ini ikut naik.',
+
+    'deposito.judul': 'Contoh: deposito hasil kerja magang',
+    'deposito.soal': 'Upah magang yang terkumpul <b>{uang}</b> disimpan sebagai deposito. Bunganya <b>{bunga} setahun</b>, dan uangnya baru akan diambil <b>{tahun} lagi</b>.',
+    'deposito.tanyaMaju': 'Jika {uang} itu didepositokan hari ini, jadi berapa {tahun} lagi?',
+    'deposito.tanyaMundur': 'Jika targetnya cukup {uang} dalam {tahun}, berapa yang harus didepositokan hari ini?',
+    'deposito.kolomMundur': 'Mendepositokan {pv}',
+    'deposito.kolomMaju': 'Mendepositokan {uang}',
+    'deposito.simpul1Judul': 'Uangnya tumbuh tanpa ditambah',
+    'deposito.simpul1': 'Upah {uang} menjadi {fv} tanpa setoran baru. Kenaikan {tambahan} seluruhnya berasal dari bunga.',
+    'deposito.simpul2Judul': 'Target {uang} butuh modal lebih kecil',
+    'deposito.simpul2': 'Mendepositokan {pv} hari ini sudah cukup untuk memegang {uang} pada tahun ke {n}. Sisa upah sebesar {sisa} boleh langsung digunakan.',
+    'deposito.anggapan': 'Perhitungan ini menganggap bunganya tetap {bunga} dan tidak pernah diambil di tengah jalan. Pajak bunga deposito belum dihitung, jadi hasil sebenarnya sedikit lebih kecil.',
+
+    'cair.judul': 'Contoh: uang yang baru cair nanti',
+    'cair.soal': 'Ada hak atas uang <b>{uang}</b>, tetapi baru cair <b>{tahun} lagi</b>. Seandainya sudah di tangan, uang itu bisa ditabung dengan bunga <b>{bunga} setahun</b>.',
+    'cair.tanyaMundur': 'Berapa nilai {uang} yang baru cair {tahun} lagi itu jika diukur dengan uang hari ini?',
+    'cair.tanyaMaju': 'Seandainya {uang} itu cair hari ini lalu langsung ditabung, jadi berapa {tahun} lagi?',
+    'cair.kolomMundur': 'Cair nanti, setara {pv} hari ini',
+    'cair.kolomMaju': 'Cair hari ini {uang}',
+    'cair.simpul1Judul': 'Menunggu ada harganya',
+    'cair.simpul1': 'Uang {uang} yang baru cair {tahun} lagi setara dengan {pv} hari ini. Selisih {sisa} adalah nilai yang hilang karena harus menunggu.',
+    'cair.simpul2Judul': 'Tawaran cair lebih awal bisa dinilai',
+    'cair.simpul2': 'Jika ada yang menawarkan uang tunai hari ini sebagai gantinya, tawaran di atas {pv} lebih menguntungkan daripada menunggu. Di bawah angka itu, lebih baik menunggu.',
+    'cair.anggapan': 'Perhitungan ini menganggap uangnya pasti cair sesuai janji. Jika ada kemungkinan gagal cair, bunga yang dipakai perlu dinaikkan, sehingga nilainya hari ini menjadi lebih kecil.',
   };
 
+  // Didaftarkan supaya kalimatnya bisa diubah pengajar, sama seperti naskah lain.
+  if(window.KafbeMateri){
+    KafbeMateri.daftarPeta('contoh', CERITA, 'Teks contoh, kata dalam { } diisi angka', () => gambarWaktu());
+  }
+
   document.querySelectorAll('[data-contoh]').forEach(b => b.addEventListener('click', () => {
-    const c = CONTOH[b.dataset.contoh];
+    contoh = b.dataset.contoh;
+    const c = CONTOH[contoh];
     inUang.value = c.uang; inBunga.value = c.bunga; inTahun.value = c.tahun;
     arah = c.arah;
     document.querySelectorAll('[data-arah]').forEach(x =>
@@ -303,8 +338,71 @@
     gambarWaktu();
   }));
 
+  const desimal = (v, maks) => v.toLocaleString('id-ID', { maximumFractionDigits: maks });
+  const pecahan = (atas, bawah) =>
+    `<span class="pecahan"><span class="atas">${atas}</span><span class="bawah">${bawah}</span></span>`;
+
+  /*
+    Seluruh uraian contoh di bawah grafik. Angkanya dihitung ulang dari isian
+    yang sama dengan grafik, jadi keduanya tidak mungkin berbeda.
+  */
+  function gambarContoh(uang, r, n){
+    const faktor = Math.pow(1 + r, n);
+    const pv = uang / faktor, fv = uang * faktor;
+    const isi = {
+      uang: rp(uang), pv: rp(pv), fv: rp(fv),
+      // Dihitung dari angka yang sudah dibulatkan, supaya selisih yang terbaca
+      // selalu cocok dengan dua angka di kalimat yang sama.
+      sisa: rp(Math.round(uang) - Math.round(pv)), tambahan: rp(Math.round(fv) - Math.round(uang)),
+      bunga: desimal(r * 100, 2) + '%', tahun: n + ' tahun', n: String(n),
+    };
+    const kalimat = (k) => String(CERITA[contoh + '.' + k] || '')
+      .replace(/\{(\w+)\}/g, (utuh, nama) => (nama in isi ? isi[nama] : utuh));
+    const pasang = (id, k) => { document.getElementById(id).innerHTML = kalimat(k); };
+
+    pasang('cthJudul', 'judul');
+    pasang('cthSoal', 'soal');
+    pasang('cthKolomMundur', 'kolomMundur');
+    pasang('cthKolomMaju', 'kolomMaju');
+    pasang('cthAnggapan', 'anggapan');
+
+    const dasar = `(1 + ${desimal(r, 4)})<sup>${n}</sup>`;
+    const hasilFaktor = desimal(faktor, 7);
+    const wadah = document.getElementById('cthTanya');
+    const utama = CONTOH[contoh].arah;
+    [utama, utama === 'maju' ? 'mundur' : 'maju'].forEach((a, i) => {
+      const blok = wadah.querySelector(`[data-tanya="${a}"]`);
+      blok.querySelector('.cap').textContent = `Pertanyaan ${i ? 'kedua' : 'pertama'}, arah ${a}`;
+      blok.querySelector('.tanya b').innerHTML = kalimat(a === 'maju' ? 'tanyaMaju' : 'tanyaMundur');
+      blok.querySelector('.rumus').innerHTML = a === 'maju'
+        ? `FV = ${isi.uang} × ${dasar} = ${isi.uang} × ${hasilFaktor} = ${isi.fv}`
+        : `PV = ${pecahan(isi.uang, dasar)} = ${pecahan(isi.uang, hasilFaktor)} = ${isi.pv}`;
+      wadah.appendChild(blok);
+    });
+
+    let baris = '';
+    for(let t = 0; t <= n; t++){
+      const tumbuh = Math.pow(1 + r, t);
+      baris += `<tr${t === n ? ' class="tekan"' : ''}><td>Ke ${t}</td><td class="angka">${rp(pv * tumbuh)}</td><td class="angka">${rp(uang * tumbuh)}</td></tr>`;
+    }
+    document.getElementById('cthBaris').innerHTML = baris;
+
+    const kali = desimal(1 + r, 4);
+    document.getElementById('cthTabelAntar').textContent =
+      `Dua kolom di bawah tumbuh dengan bunga yang sama, ${isi.bunga} setahun. Yang membedakan hanya jumlah di tahun ke 0.`;
+    document.getElementById('cthTabelCara').textContent =
+      `Tiap baris didapat dari baris di atasnya dikalikan ${kali}. Contohnya ${isi.pv} × ${kali} = ${rp(pv * (1 + r))}`
+      + (n > 1 ? `, dan seterusnya sampai tahun ke ${n}.` : '.')
+      + ' Angkanya dibulatkan ke rupiah terdekat.';
+
+    document.querySelectorAll('#cthSimpul > div').forEach((el, i) => {
+      el.querySelector('b').innerHTML = kalimat(`simpul${i + 1}Judul`);
+      el.querySelector('span').innerHTML = kalimat(`simpul${i + 1}`);
+    });
+  }
+
   function gambarWaktu(){
-    const pokok = +inUang.value || 0;
+    const pokok = Math.max(0, +inUang.value || 0);
     const r = +inBunga.value / 100;
     const n = +inTahun.value;
 
@@ -322,7 +420,7 @@
     const lebar = W - tepi.kiri - tepi.kanan;
     const dasar = H - tepi.bawah;
     const tinggiMaks = dasar - tepi.atas;
-    const puncak = Math.max(...nilai);
+    const puncak = Math.max(...nilai) || 1;
     const x = (t) => tepi.kiri + (n === 0 ? 0 : (t / n) * lebar);
     const tinggi = (v) => Math.max(6, (v / puncak) * tinggiMaks);
 
@@ -374,19 +472,21 @@
     document.getElementById('svgWaktu').innerHTML = s;
 
     const hasil = nilai[iHasil];
-    document.getElementById('waktuRumus').textContent = arah === 'maju'
-      ? `${rp(pokok)} × (1 + ${inBunga.value}%)^${n}`
-      : `${rp(pokok)} ÷ (1 + ${inBunga.value}%)^${n}`;
+    document.getElementById('waktuRumus').innerHTML =
+      `${rp(pokok)} ${arah === 'maju' ? '×' : '÷'} (1 + ${desimal(r * 100, 2)}%)<sup>${n}</sup>`;
     document.getElementById('waktuHasil').textContent = rp(hasil);
     document.getElementById('waktuArti').textContent = arah === 'maju'
-      ? `Uang ${rp(pokok)} hari ini setara ${rp(hasil)} pada tahun ke-${n}.`
-      : `Uang ${rp(pokok)} pada tahun ke-${n} setara ${rp(hasil)} hari ini.`;
+      ? `Uang ${rp(pokok)} hari ini setara ${rp(hasil)} pada tahun ke ${n}.`
+      : `Uang ${rp(pokok)} pada tahun ke ${n} setara ${rp(hasil)} hari ini.`;
+
+    aliran = { awal: nilai[0], akhir: nilai[n], r, n };
+    gambarContoh(pokok, r, n);
+    gambarSisi();
   }
 
   /* ===================================================================
      2. Discount rate dan interest rate
   =================================================================== */
-  let sisi = 'pemberi';
 
   document.querySelectorAll('[data-sisi]').forEach(b => b.addEventListener('click', () => {
     sisi = b.dataset.sisi;
@@ -433,20 +533,20 @@
     const celahKanan = kananX - lebarKotak / 2 - 18;
 
     s += `<text x="${W / 2}" y="${yModal - 16}" text-anchor="middle" font-size="12.5"
-           font-weight="800" fill="var(--owl-dark)">modal diserahkan hari ini</text>`;
+           font-weight="800" fill="var(--owl-dark)">${rp(aliran.awal)} diserahkan hari ini</text>`;
     s += `<line x1="${celahKiri}" y1="${yModal}" x2="${celahKanan}" y2="${yModal}"
            stroke="var(--owl-dark)" stroke-width="3" marker-end="url(#pMaju)"/>`;
 
     s += `<line x1="${celahKanan}" y1="${yBalik}" x2="${celahKiri}" y2="${yBalik}"
            stroke="var(--gold-deep)" stroke-width="3" marker-end="url(#pBalik)"/>`;
     s += `<text x="${W / 2}" y="${yBalik + 26}" text-anchor="middle" font-size="12.5"
-           font-weight="800" fill="var(--gold-deep)">dikembalikan lebih besar, bertahun-tahun kemudian</text>`;
+           font-weight="800" fill="var(--gold-deep)">dikembalikan ${rp(aliran.akhir)} pada tahun ke ${aliran.n}</text>`;
 
     const yR = yBalik + 46;
     s += `<rect x="${W / 2 - 132}" y="${yR}" width="264" height="56" rx="14"
            fill="var(--bg-deep)" stroke="var(--line)"/>`;
     s += `<text x="${W / 2}" y="${yR + 24}" text-anchor="middle" font-size="12.5" font-weight="800"
-           fill="var(--owl-dark2)">angkanya satu dan sama: r</text>`;
+           fill="var(--owl-dark2)">angkanya satu dan sama: r = ${desimal(aliran.r * 100, 2)}%</text>`;
     s += `<text x="${W / 2}" y="${yR + 43}" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">${
       sisi === 'pemberi' ? 'disebut imbal hasil yang diminta' : 'disebut bunga atau biaya modal'
     }</text>`;
@@ -455,7 +555,6 @@
   }
 
   gambarWaktu();
-  gambarSisi();
 })();
 </script>
 

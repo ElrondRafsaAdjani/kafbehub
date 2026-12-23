@@ -152,7 +152,7 @@ window.KafbeStorage = (function(){
         indexTersedia = false;
         console.info(
           'KafbeStorage: composite index belum ada, sementara menggunakan cara lama '
-          + '(membaca semua skor). Buat index melalui tautan pada pesan error di '
+          + '(membaca semua skor). Buat index melalui link pada pesan error di '
           + 'bawah ini supaya pembacaan turun jadi ' + limitN + ' dokumen saja.',
           e && e.message
         );

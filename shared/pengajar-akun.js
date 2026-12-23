@@ -60,18 +60,18 @@ export function pesanAuth(kode){
     case 'auth/user-not-found':
     case 'auth/wrong-password':
     case 'auth/invalid-credential':
-      return 'Email atau kata sandi salah.';
+      return 'Email atau password salah.';
     case 'auth/too-many-requests':
       return 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.';
     case 'auth/network-request-failed':
       return 'Gagal menghubungi server. Periksa koneksi internet Anda.';
     case 'auth/configuration-not-found':
-      return 'Metode masuk email dan kata sandi belum diaktifkan di Firebase Console.';
+      return 'Metode masuk email dan password belum diaktifkan di Firebase Console.';
     case 'auth/email-already-in-use':
-      return 'Email ini sudah punya akun. Masuk saja menggunakan kata sandi yang dulu digunakan, '
+      return 'Email ini sudah punya akun. Masuk saja menggunakan password yang dulu digunakan, '
            + 'atau hubungi pengurus operasional jika lupa.';
     case 'auth/weak-password':
-      return 'Kata sandinya terlalu mudah ditebak. Gunakan paling sedikit delapan karakter.';
+      return 'Password terlalu mudah ditebak. Gunakan paling sedikit delapan karakter.';
     case 'auth/operation-not-allowed':
       return 'Pendaftaran akun baru sedang dimatikan di Firebase Console.';
     default:

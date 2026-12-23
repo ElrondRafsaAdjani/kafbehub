@@ -59,6 +59,7 @@ const DAFTAR_HALAMAN = [
   { nama: 'Manajemen Operasi',              berkas: '/materi/mo.html' },
   { nama: 'Manajemen Keuangan & Investasi', berkas: '/materi/mki.html' },
   { nama: 'Flappy Owl',                     berkas: '/game-santai/flappy-owl.html' },
+  { nama: 'Di Balik Angka',                 berkas: '/belajar-sambil-main/di-balik-angka.html' },
 ];
 
 // Bagian yang bisa dicentang pada catatan versi. Halaman publik diambil dari
@@ -68,7 +69,7 @@ const BAGIAN_TAMBAHAN = ['Operasional', 'Admin Situs', 'Aturan Firestore', 'Lain
 const STATUS_FITUR = [
   { nilai: 'aktif',        label: 'Aktif' },
   { nilai: 'pengembangan', label: 'Dalam Pengembangan' },
-  { nilai: 'maintenance',  label: 'Pemeliharaan' },
+  { nilai: 'maintenance',  label: 'Maintenance' },
 ];
 
 /* ============================================================
@@ -143,10 +144,10 @@ function pesanAuth(kode){
     case 'auth/user-disabled':          return 'Akun ini dinonaktifkan. Hubungi pemegang akses Firebase Console.';
     case 'auth/user-not-found':
     case 'auth/wrong-password':
-    case 'auth/invalid-credential':     return 'Email atau kata sandi salah.';
+    case 'auth/invalid-credential':     return 'Email atau password salah.';
     case 'auth/too-many-requests':      return 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.';
     case 'auth/network-request-failed': return 'Gagal menghubungi server. Periksa koneksi internet Anda.';
-    case 'auth/configuration-not-found':return 'Metode masuk email dan kata sandi belum diaktifkan di Firebase Console.';
+    case 'auth/configuration-not-found':return 'Metode masuk email dan password belum diaktifkan di Firebase Console.';
     default:                            return 'Tidak bisa masuk (' + kode + ').';
   }
 }
@@ -158,7 +159,7 @@ $('formMasuk').addEventListener('submit', async (e) => {
   tombol.disabled = true;
   tombol.textContent = 'Memeriksa…';
   try{
-    diag('Mengirim email dan kata sandi ke Firebase…');
+    diag('Mengirim email dan password ke Firebase…');
     await signInWithEmailAndPassword(auth, $('email').value.trim(), $('sandi').value);
     diag('Kredensial diterima Firebase.');
     $('sandi').value = '';
@@ -243,8 +244,8 @@ onAuthStateChanged(auth, async (user) => {
   try{
     await pasangDasbor(db);
   }catch(err){
-    console.error('Dasbor gagal dipasang', err);
-    pesan($('dasborPesan'), 'Dasbor gagal dimuat: ' + esc(err.message || 'tidak diketahui'), 'salah');
+    console.error('Dashboard gagal dipasang', err);
+    pesan($('dasborPesan'), 'Dashboard gagal dimuat: ' + esc(err.message || 'tidak diketahui'), 'salah');
   }
 });
 
@@ -539,20 +540,20 @@ function gambarGembok(){
   if(sedangDipelihara()){
     el.className = 'ak-gembok ak-gembok-terbuka';
     el.innerHTML =
-      '<div><strong>Situs sedang dalam pemeliharaan.</strong>'
+      '<div><strong>Situs sedang dalam maintenance.</strong>'
       + 'Naskah dan status fitur bisa diubah sekarang. Pengunjung melihat layar pemberitahuan '
       + 'sampai situs dinyalakan kembali.</div>'
       + '<button type="button" class="btn btn-primary op-kecil" id="gembokNyalakan">Nyalakan situs</button>';
     lampu.className = 'ak-lampu ak-lampu-tutup';
-    lampu.textContent = 'Pemeliharaan';
+    lampu.textContent = 'Maintenance';
     $('gembokNyalakan').addEventListener('click', () => ubahStatus('aktif'));
   }else{
     el.className = 'ak-gembok ak-gembok-terkunci';
     el.innerHTML =
       '<div><strong>Situs sedang aktif, jadi isinya terkunci.</strong>'
-      + 'Naskah dan status fitur hanya bisa diubah saat situs berstatus pemeliharaan, '
+      + 'Naskah dan status fitur hanya bisa diubah saat situs berstatus maintenance, '
       + 'supaya pengunjung tidak menemui halaman yang berubah-ubah di tengah pengerjaan.</div>'
-      + '<button type="button" class="btn btn-ghost op-kecil" id="gembokTutup">Masuk pemeliharaan</button>';
+      + '<button type="button" class="btn btn-ghost op-kecil" id="gembokTutup">Masuk maintenance</button>';
     lampu.className = 'ak-lampu ak-lampu-aktif';
     lampu.textContent = 'Aktif';
     $('gembokTutup').addEventListener('click', () => ubahStatus('maintenance'));
@@ -604,7 +605,7 @@ SAKLAR_ELEMEN.forEach(s => {
     if(!sedangDipelihara()){
       $(s.id).checked = elemenNyala(s.kunci);
       pesan($('pesanTampilan'),
-        'Situs masih aktif. Masuk ke pemeliharaan dulu melalui tab <strong>Status Situs</strong>.', 'salah');
+        'Situs masih aktif. Masuk ke maintenance dulu melalui tab <strong>Status Situs</strong>.', 'salah');
       return;
     }
 
@@ -643,7 +644,7 @@ function nilaiUrutan(kunci){
 const LENCANA = {
   aktif:        { kelas: 'badge-live',  teks: 'Aktif' },
   pengembangan: { kelas: 'badge-soon',  teks: 'Dalam Pengembangan' },
-  maintenance:  { kelas: 'badge-maint', teks: 'Pemeliharaan' },
+  maintenance:  { kelas: 'badge-maint', teks: 'Maintenance' },
 };
 
 /*
@@ -838,7 +839,7 @@ function pasangAlatKartu(sec){
     const alat = document.createElement('div');
     alat.className = 'ak-alat ak-alat-kartu';
     alat.innerHTML =
-      (bisaGeser ? '<span class="ak-genggam" title="Seret untuk memindahkan urutan">&#10495;</span>' : '')
+      (bisaGeser ? '<span class="ak-genggam" title="Drag untuk memindahkan urutan">&#10495;</span>' : '')
       + '<button type="button" class="ak-tombol-ubah">Ubah</button>';
     kartu.appendChild(alat);
 
@@ -947,7 +948,7 @@ function medanTeks(kunci){
 function bukaPenyunting(konteks){
   if(!sedangDipelihara()){
     pesan($('pesanTampilan'),
-      'Situs masih aktif. Masuk ke pemeliharaan dulu melalui tab <strong>Status Situs</strong>.', 'salah');
+      'Situs masih aktif. Masuk ke maintenance dulu melalui tab <strong>Status Situs</strong>.', 'salah');
     return;
   }
 
@@ -1121,7 +1122,7 @@ async function tulisDokumen(isi){
 
 function jelaskanGagal(err){
   if(err && err.code === 'permission-denied'){
-    return 'Ditolak server. Dua sebab yang mungkin: situs belum berstatus pemeliharaan, '
+    return 'Ditolak server. Dua sebab yang mungkin: situs belum berstatus maintenance, '
       + 'atau akun ini belum terdaftar di koleksi <code>adminutama</code>. '
       + 'Ubah statusnya lebih dulu melalui tab <strong>Status Situs</strong>, lalu coba lagi.';
   }
@@ -1133,7 +1134,7 @@ $('tombolSimpanTampilan').addEventListener('click', async () => {
   bersihkanPesan(el);
 
   if(!sedangDipelihara()){
-    pesan(el, 'Situs masih aktif. Masuk ke pemeliharaan dulu melalui tab <strong>Status Situs</strong>.', 'salah');
+    pesan(el, 'Situs masih aktif. Masuk ke maintenance dulu melalui tab <strong>Status Situs</strong>.', 'salah');
     return;
   }
 
@@ -1189,7 +1190,7 @@ async function ubahStatus(baru){
     return;
   }
   if(baru === 'maintenance'
-     && !confirm('Tutup situs untuk pemeliharaan? Semua pengunjung akan melihat layar pemberitahuan sampai dinyalakan kembali.')){
+     && !confirm('Tutup situs untuk maintenance? Semua pengunjung akan melihat layar pemberitahuan sampai dinyalakan kembali.')){
     return;
   }
 
@@ -1203,7 +1204,7 @@ async function ubahStatus(baru){
     const lanjut = confirm(
       'Masih ada perubahan yang belum disimpan: ' + rincianPerubahan() + '.\n\n'
       + 'Jika situs dinyalakan sekarang, perubahan itu tidak ikut tayang, dan '
-      + 'tidak bisa disimpan lagi sampai situs ditutup untuk pemeliharaan sekali lagi.\n\n'
+      + 'tidak bisa disimpan lagi sampai situs ditutup untuk maintenance sekali lagi.\n\n'
       + 'Tekan Batal untuk kembali dan menyimpannya dulu.');
     if(!lanjut) return;
   }
@@ -1220,10 +1221,10 @@ async function ubahStatus(baru){
     gambarCermin();
     gambarFormStatus();
     status(baru === 'maintenance'
-      ? 'Situs ditutup untuk pemeliharaan.'
+      ? 'Situs ditutup untuk maintenance.'
       : 'Situs kembali aktif.', 'benar');
     pesan(el, baru === 'maintenance'
-      ? 'Pengunjung sekarang melihat layar pemeliharaan. Naskah dan status fitur sudah bisa diubah.'
+      ? 'Pengunjung sekarang melihat layar maintenance. Naskah dan status fitur sudah bisa diubah.'
       : 'Situs sudah bisa dibuka pengunjung. Naskah dan status fitur terkunci lagi.', 'benar');
   }catch(err){
     console.error(err);
@@ -1244,7 +1245,7 @@ $('formPesanTutup').addEventListener('submit', async (e) => {
   bersihkanPesan(el);
 
   if(!sedangDipelihara()){
-    pesan(el, 'Naskah ini hanya bisa disimpan saat situs berstatus pemeliharaan.', 'salah');
+    pesan(el, 'Naskah ini hanya bisa disimpan saat situs berstatus maintenance.', 'salah');
     return;
   }
 
@@ -1264,7 +1265,7 @@ $('formPesanTutup').addEventListener('submit', async (e) => {
     });
     simpanan.pesanMaintenance = isi;
     status('Tersimpan.', 'benar');
-    pesan(el, 'Naskah layar pemeliharaan tersimpan.', 'benar');
+    pesan(el, 'Naskah layar maintenance tersimpan.', 'benar');
   }catch(err){
     console.error(err);
     pesan(el, jelaskanGagal(err), 'salah');
