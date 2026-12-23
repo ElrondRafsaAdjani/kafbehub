@@ -14,11 +14,15 @@ import roti from './roti.js';
 import elektro from './elektro.js';
 import farma from './farma.js';
 
+/*
+  hint: banyaknya clue yang boleh diminta dalam satu kali main. Mulai level
+  Medium pemain bekerja sendiri.
+*/
 export const TINGKAT = {
-  tutorial: { nama: 'Tutorial', jabatan: 'Latihan', lencana: 'Tutorial', beritahuJumlah: true },
-  intern: { nama: 'Easy', jabatan: 'Audit Intern', lencana: 'Easy (Intern)', beritahuJumlah: true },
-  junior: { nama: 'Medium', jabatan: 'Junior Auditor', lencana: 'Medium (Junior)', beritahuJumlah: false },
-  senior: { nama: 'Hard', jabatan: 'Senior Auditor', lencana: 'Hard (Senior)', beritahuJumlah: false },
+  tutorial: { nama: 'Tutorial', jabatan: 'Latihan', lencana: 'Tutorial', beritahuJumlah: true, hint: 2 },
+  intern: { nama: 'Easy', jabatan: 'Audit Intern', lencana: 'Easy (Intern)', beritahuJumlah: true, hint: 2 },
+  junior: { nama: 'Medium', jabatan: 'Junior Auditor', lencana: 'Medium (Junior)', beritahuJumlah: false, hint: 0 },
+  senior: { nama: 'Hard', jabatan: 'Senior Auditor', lencana: 'Hard (Senior)', beritahuJumlah: false, hint: 0 },
 };
 
 export const STAGE = [

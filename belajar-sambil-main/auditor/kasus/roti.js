@@ -71,7 +71,7 @@ export default {
   suasana: 'hujan',
 
   dokumen: [
-    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat',
+    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
       kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Audit Intern' },
       blok: [
         meta(['klien', 'Klien', 'PT Roti Awan Pagi'], ['jenis', 'Penugasan', 'Audit laporan keuangan tahun 2025'], ['guna', 'Dipakai untuk', 'Pengajuan kredit Rp5 miliar ke Bank Cakrawala']),
@@ -138,17 +138,20 @@ export default {
   ],
 
   anomali: [
-    { id: 'tanah', judul: 'Nilai tanah naik 3.000% tanpa dasar',
+    { id: 'tanah', clue: 'Harta perusahaan jarang melonjak begitu saja. Kalau tidak ada yang membeli apa pun, dari mana angkanya?',
+      judul: 'Nilai tanah naik 3.000% tanpa dasar',
       terima: ['neraca.tanah', 'neraca.surplus', 'calk.tanah', 'calk.kebijakan', 'aset.tanah'],
       penjelasan: 'Tanah melonjak dari Rp500 juta menjadi Rp15,5 miliar dalam setahun. CALK menyatakan tidak ada pembelian maupun penilaian kembali, dan daftar aset tetap masih mencatat Rp500 juta. Kenaikan itu membuat perusahaan terlihat jauh lebih kaya di mata bank.',
       istilah: 'Prosedur analitis, yaitu mencari perubahan yang tidak wajar antar tahun. Aturan nilainya ada di PSAK 216 tentang Aset Tetap.',
       arah: 'Bandingkan aset tidak lancar tahun 2025 dengan 2024, lalu cari penjelasannya di CALK.' },
-    { id: 'setoran', judul: 'Setoran Rp300 juta tidak pernah masuk bank',
+    { id: 'setoran', clue: 'Bank tidak pernah lupa mencatat uang yang benar-benar masuk. Catatan klien belum tentu sejujur itu.',
+      judul: 'Setoran Rp300 juta tidak pernah masuk bank',
       terima: ['bukubank.setor5', 'bukubank.akhir', 'bank.akhir', 'neraca.kas', 'calk.kas'],
       penjelasan: 'Buku besar mencatat setoran Rp300.000.000 pada 31 Desember dengan bukti berupa memo, bukan slip setoran. Rekening koran tidak memuatnya, sehingga saldo buku Rp1.465.000.000 berbeda dengan saldo bank Rp1.165.000.000.',
       istilah: 'Rekonsiliasi bank, yaitu mencocokkan saldo buku dengan saldo bank.',
       arah: 'Saldo akhir buku besar bank dan rekening koran seharusnya sama.' },
-    { id: 'ganda', judul: 'Satu faktur dibayar dua kali',
+    { id: 'ganda', clue: 'Pemasok senang kalau dibayar tepat waktu. Lebih senang lagi kalau dibayar lebih dari sekali.',
+      judul: 'Satu faktur dibayar dua kali',
       terima: ['bukubank.terigu1', 'bukubank.terigu2', 'bank.terigu1', 'bank.terigu2'],
       penjelasan: 'Faktur TM-1187 dari PT Terigu Makmur sebesar Rp142.800.000 dibayar pada 5 Desember dan dibayar lagi pada 19 Desember. Buku dan bank sama-sama mencatatnya, jadi mencocokkan saldo saja tidak cukup untuk menemukannya.',
       istilah: 'Pembayaran ganda. Penyebabnya biasanya faktur yang tidak diberi cap lunas.',
@@ -164,10 +167,6 @@ export default {
     'neraca.utangBank': 'Kenaikan Rp400 juta cocok dengan fasilitas baru di CALK nomor 6.',
     'bukubank.sewa': 'Sewa Desember dibayar di bulan Desember dan muncul juga di rekening koran.',
   },
-  petunjuk: [
-    'Mulailah dari Neraca. Cari pos yang berubah paling ekstrem dari 2024 ke 2025, lalu baca CALK nomor 5.',
-    'Buka Buku Besar Bank dan Rekening Koran berdampingan. Saldo akhirnya seharusnya sama.',
-  ],
 
   adegan: {
     pembuka: [
@@ -176,16 +175,21 @@ export default {
         langkah: [
           { k: 'lebar', siapa: 'bimo', teks: 'Masih di sini? Bagus. Saya butuh bantuan untuk klien baru kita, PT Roti Awan Pagi.', wajah: 'senyum' },
           { k: 'dekat:anda', siapa: 'anda', teks: 'Toko roti yang antreannya selalu panjang itu, Kak?', gerak: 'diam', wajah: 'senyum' },
-          { k: 'dekat:bimo', siapa: 'bimo', teks: 'Itu dia. Mereka mau buka lima outlet sekaligus dan mengajukan kredit lima miliar.', gerak: 'jelaskan' },
-          { k: 'lebar', siapa: 'bimo', teks: 'Bank hanya percaya kalau laporannya sudah diaudit. Besok pagi kita bertemu direkturnya.', gerak: 'tunjuk', bunyi: 'petir' },
+          { k: 'dekat:bimo', siapa: 'bimo', teks: 'Itu dia. Mereka mau membuka lima outlet baru, dan modalnya dari kredit bank lima miliar.', gerak: 'jelaskan' },
+          { k: 'dekat:anda', siapa: 'anda', teks: 'Dan banknya minta laporan keuangan yang sudah diaudit dulu.', gerak: 'pikir' },
+          { k: 'lebar', siapa: 'bimo', teks: 'Tepat. Besok pagi kita temui direkturnya di outlet pusat. Pulanglah, sebelum hujannya makin deras.', gerak: 'tunjuk', wajah: 'senyum', bunyi: 'petir' },
         ] },
       { latar: 'toko', opsi: { jenis: 'roti', papan: 'ROTI AWAN PAGI', waktu: 'siang' }, lokasi: 'Outlet pusat PT Roti Awan Pagi, keesokan paginya',
         tokoh: { lestari: { di: 'kasir' }, bimo: { di: 'pelanggan' }, anda: { di: 'kiri' } },
         langkah: [
-          { k: 'lebar', siapa: 'lestari', teks: 'Selamat datang! Tahun ini luar biasa. Penjualan naik, aset kami naik berkali lipat.', gerak: 'angkat', wajah: 'senyum' },
-          { k: 'dekat:bimo', siapa: 'bimo', teks: 'Berkali lipat, Bu? Boleh kami lihat dokumennya?', gerak: 'pikir', wajah: 'heran' },
-          { k: 'dekat:lestari', siapa: 'lestari', teks: 'Tentu. Semuanya dikerjakan staf keuangan saya. Tolong cepat ya, bank menunggu.', gerak: 'jelaskan', wajah: 'cemas' },
-          { k: 'dekat:bimo', siapa: 'bimo', teks: 'Ini bagianmu. Saya sudah melihat sekilas dan ada tiga hal yang janggal. Temukan semuanya.', gerak: 'tunjuk' },
+          { k: 'lebar', siapa: 'lestari', teks: 'Selamat datang di Roti Awan Pagi! Maaf ramai, dari subuh antreannya belum putus.', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:bimo', siapa: 'bimo', teks: 'Justru pertanda bagus, Bu. Penjualan tahun ini memang naik, ya?', wajah: 'senyum' },
+          { k: 'dekat:lestari', siapa: 'lestari', teks: 'Naik empat puluh persen, sejak dua outlet baru buka bulan Maret. Uang masuk terus, saya sendiri sampai kaget!', gerak: 'angkat', wajah: 'senyum' },
+          { k: 'dekat:anda', siapa: 'anda', teks: 'Wah, selamat, Bu. Jadi kredit bank ini untuk lima outlet berikutnya?', wajah: 'senyum' },
+          { k: 'dekat:lestari', siapa: 'lestari', teks: 'Iya, mumpung sedang ramai. Laporannya disusun staf keuangan saya. Katanya, dengan laporan seperti itu bank pasti setuju.', gerak: 'jelaskan' },
+          { k: 'dekat:bimo', siapa: 'bimo', teks: 'Pasti setuju? Kalau begitu, boleh kami lihat dokumennya, Bu?', gerak: 'pikir', wajah: 'heran' },
+          { k: 'dekat:lestari', siapa: 'lestari', teks: 'Silakan, semuanya ada di ruang belakang. Terus terang, saya lebih paham adonan daripada angka.', wajah: 'cemas' },
+          { k: 'lebar', siapa: 'bimo', teks: 'Ini bagianmu. Saya sudah membaca sekilas, dan ada tiga hal yang tidak masuk akal. Temukan semuanya.', gerak: 'tunjuk' },
         ] },
     ],
     sukses: [

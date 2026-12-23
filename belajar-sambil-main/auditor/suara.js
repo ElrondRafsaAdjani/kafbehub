@@ -5,9 +5,46 @@
   Peramban melarang suara sebelum pengunjung menekan sesuatu. Karena itu
   mesinnya baru dinyalakan pada klik pertama.
 */
-let ctx = null, utama = null, jalurSuasana = null, derau = null;
-let nyala = { efek: true, suasana: true };
+let ctx = null, bus = null, derau = null;
 let latarKini = null, namaLatar = '';
+
+/*
+  Tiga saluran dengan volume sendiri, masing-masing 0 sampai 100:
+
+    ambiance  suara latar di meja audit, misalnya hujan
+    sfx       klik, kertas, highlight, dan suara aksi lain
+    scene     semua suara selama scene animasi, termasuk hujannya
+
+  Scene dipisah supaya pemain yang membisukan meja audit tetap mendengar
+  ceritanya. Saluran yang dipakai mengikuti modus.
+*/
+let volume = { ambiance: 70, sfx: 70, scene: 70 }, modus = 'meja';
+const PUNCAK = { ambiance: 0.85, sfx: 0.94, scene: 0.94 };
+const kuat = (k) => PUNCAK[k] * Math.pow(volume[k] / 100, 1.5);
+
+/*
+  Game hanya boleh berbunyi saat tabnya tampil dan jendelanya sedang dipakai.
+  Begitu pemain pindah ke tab atau aplikasi lain, suaranya dipudarkan dan suara
+  baru tidak dibuat sama sekali. Tanpa syarat kedua itu, suara yang terlewat
+  menumpuk lalu keluar bersamaan saat pemain kembali.
+*/
+const dibuka = () => !document.hidden && document.hasFocus();
+let jamHenti = 0;
+function ikutiJendela(){
+  if(!ctx) return;
+  clearTimeout(jamHenti);
+  if(dibuka()){
+    ctx.resume();
+    bus.keran.gain.setTargetAtTime(1, ctx.currentTime, 0.12);
+  } else {
+    bus.keran.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
+    // Mesinnya baru dihentikan setelah sisa suara yang panjang habis dalam
+    // senyap, supaya potongannya tidak terdengar lagi nanti.
+    jamHenti = setTimeout(() => { if(!dibuka()) ctx.suspend(); }, 5000);
+  }
+}
+document.addEventListener('visibilitychange', ikutiJendela);
+for(const k of ['focus', 'blur', 'pageshow', 'pagehide']) window.addEventListener(k, ikutiJendela);
 
 export function siapkan(){
   if(ctx){ if(ctx.state === 'suspended') ctx.resume(); return true; }
@@ -15,18 +52,24 @@ export function siapkan(){
   if(!A) return false;
   try{ ctx = new A(); }catch(e){ return false; }
   const batas = ctx.createDynamicsCompressor();
-  batas.connect(ctx.destination);
-  utama = ctx.createGain(); utama.gain.value = 0.55; utama.connect(batas);
-  jalurSuasana = ctx.createGain(); jalurSuasana.gain.value = nyala.suasana ? 0.5 : 0; jalurSuasana.connect(batas);
+  bus = {};
+  // Keran terakhir sebelum speaker. Ditutup saat game sedang tidak dibuka.
+  bus.keran = ctx.createGain(); bus.keran.gain.value = dibuka() ? 1 : 0;
+  batas.connect(bus.keran).connect(ctx.destination);
+  for(const k of Object.keys(volume)){ bus[k] = ctx.createGain(); bus[k].gain.value = kuat(k); bus[k].connect(batas); }
+  bus.latarScene = ctx.createGain(); bus.latarScene.gain.value = 0.9; bus.latarScene.connect(bus.scene);
   derau = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const d = derau.getChannelData(0);
   for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   return true;
 }
-export function atur(jenis, hidup){
-  nyala[jenis] = hidup;
-  if(jenis === 'suasana' && ctx) jalurSuasana.gain.setTargetAtTime(hidup ? 0.5 : 0, ctx.currentTime, 0.15);
+export function atur(saluran, nilai){
+  volume[saluran] = Math.max(0, Math.min(100, Number(nilai) || 0));
+  if(ctx) bus[saluran].gain.setTargetAtTime(kuat(saluran), ctx.currentTime, 0.05);
 }
+export function aturModus(m){ modus = m; }
+const saluranAksi = () => modus === 'scene' ? 'scene' : 'sfx';
+const terdengar = () => ctx && dibuka() && volume[saluranAksi()] > 0;
 
 /* ---------- Bahan dasar ---------- */
 function nada(f, mulai, lama, { jenis = 'sine', keras = 0.3, ke = 0, masuk = 0.005 } = {}){
@@ -34,7 +77,7 @@ function nada(f, mulai, lama, { jenis = 'sine', keras = 0.3, ke = 0, masuk = 0.0
   o.type = jenis; o.frequency.setValueAtTime(f, t);
   if(ke) o.frequency.exponentialRampToValueAtTime(ke, t + lama);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(keras, t + masuk); g.gain.exponentialRampToValueAtTime(0.0001, t + lama);
-  o.connect(g).connect(utama); o.start(t); o.stop(t + lama + 0.03);
+  o.connect(g).connect(bus[saluranAksi()]); o.start(t); o.stop(t + lama + 0.03);
 }
 function desis(mulai, lama, { f = 2000, ke = 0, q = 1, keras = 0.3, jenis = 'bandpass', masuk = 0.005 } = {}){
   // Penyaring sempit membuang sebagian besar tenaga desis, jadi dikuatkan dulu.
@@ -43,7 +86,7 @@ function desis(mulai, lama, { f = 2000, ke = 0, q = 1, keras = 0.3, jenis = 'ban
   s.buffer = derau; p.type = jenis; p.Q.value = q; p.frequency.setValueAtTime(f, t);
   if(ke) p.frequency.exponentialRampToValueAtTime(ke, t + lama);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(keras, t + masuk); g.gain.exponentialRampToValueAtTime(0.0001, t + lama);
-  s.connect(p).connect(g).connect(utama); s.start(t, Math.random()); s.stop(t + lama + 0.03);
+  s.connect(p).connect(g).connect(bus[saluranAksi()]); s.start(t, Math.random()); s.stop(t + lama + 0.03);
 }
 
 const BUNYI = {
@@ -67,10 +110,10 @@ const BUNYI = {
   petir: () => { desis(0, 0.25, { f: 1800, keras: 0.25, q: 0.4, jenis: 'lowpass' }); desis(0.12, 2.6, { f: 260, ke: 60, keras: 0.65, q: 0.5, jenis: 'lowpass', masuk: 0.08 }); },
   sirine: () => { for(let i = 0; i < 4; i++){ nada(620, i * 0.8, 0.42, { keras: 0.09, ke: 930, masuk: 0.04 }); nada(930, i * 0.8 + 0.4, 0.42, { keras: 0.09, ke: 620, masuk: 0.04 }); } },
 };
-export function bunyi(nama){ if(ctx && nyala.efek && BUNYI[nama]) BUNYI[nama](); }
+export function bunyi(nama){ if(terdengar() && BUNYI[nama]) BUNYI[nama](); }
 
 // Gumaman pendek saat tokoh berbicara. Tinggi nadanya berbeda tiap tokoh.
-export function gumam(f){ if(ctx && nyala.efek) nada(f * (0.92 + Math.random() * 0.2), 0, 0.07, { jenis: 'triangle', keras: 0.15, ke: f * 0.86 }); }
+export function gumam(f){ if(terdengar()) nada(f * (0.92 + Math.random() * 0.2), 0, 0.07, { jenis: 'triangle', keras: 0.15, ke: f * 0.86 }); }
 
 /* ---------- Suara latar ---------- */
 function lapisan(keluaran, { f, q = 0.6, jenis = 'lowpass', keras, goyang = 0, lajuGoyang = 0.2 }){
@@ -90,12 +133,11 @@ const SUASANA = {
   ruang: k => lapisan(k, { f: 260, keras: 0.1 }),
 };
 export function suasana(nama){
-  if(!ctx || nama === namaLatar) return;
-  namaLatar = nama || '';
+  const kunci = nama ? modus + ':' + nama : '';
+  if(!ctx || kunci === namaLatar) return;
+  namaLatar = kunci;
   if(latarKini){ const l = latarKini; l.g.gain.setTargetAtTime(0, ctx.currentTime, 0.35); setTimeout(() => { l.s.forEach(x => x.stop()); l.g.disconnect(); }, 1800); latarKini = null; }
   if(!nama || !SUASANA[nama]) return;
-  const g = ctx.createGain(); g.gain.value = 0; g.connect(jalurSuasana); g.gain.setTargetAtTime(1, ctx.currentTime, 0.5);
+  const g = ctx.createGain(); g.gain.value = 0; g.connect(modus === 'scene' ? bus.latarScene : bus.ambiance); g.gain.setTargetAtTime(1, ctx.currentTime, 0.5);
   latarKini = { g, s: SUASANA[nama](g) };
 }
-// Suara latar berhenti saat tab ditinggalkan.
-document.addEventListener('visibilitychange', () => { if(ctx) document.hidden ? ctx.suspend() : ctx.resume(); });

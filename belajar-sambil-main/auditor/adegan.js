@@ -24,7 +24,7 @@ export class PemutarAdegan {
     const tekan = () => this.maju();
     el.kotak.addEventListener('click', tekan);
     el.kanvas.addEventListener('click', tekan);
-    this.tombol = (e) => { if(this.jalan && [' ', 'Enter', 'ArrowRight'].includes(e.key) && e.target !== el.lewati){ e.preventDefault(); if(!e.repeat) this.maju(); } };
+    this.tombol = (e) => { if(this.jalan && [' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest('button, input')){ e.preventDefault(); if(!e.repeat) this.maju(); } };
     addEventListener('keydown', this.tombol);
     el.lewati.addEventListener('click', () => { this.dilewati = true; this.maju(true); });
   }

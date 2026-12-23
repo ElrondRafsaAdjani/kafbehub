@@ -61,10 +61,7 @@
         <label><input type="radio" name="mode" value="kompleks" /><span><b>Mode kompleks</b> <i id="saranKompleks" hidden>Disarankan</i><small>Dengan scene animasi 3D, untuk laptop dan komputer.</small></span></label>
         <label><input type="radio" name="mode" value="simple" /><span><b>Mode simple</b> <i id="saranSimple" hidden>Disarankan</i><small>Tanpa animasi, untuk smartphone atau device yang lambat.</small></span></label>
       </div>
-      <div class="dba-suara">
-        <label><input type="checkbox" id="suaraEfek" checked /> Efek suara</label>
-        <label><input type="checkbox" id="suaraLatar" checked /> Suara latar</label>
-      </div>
+      <div class="dba-suara" id="suaraMenu" role="group" aria-label="Volume suara"></div>
     </section>
 
     <section aria-labelledby="judulStage">
@@ -82,7 +79,8 @@
       <details><summary>Cara menghitung skor</summary>
         <p>Skor adalah jumlah anomali yang ditemukan, dibagi seluruh anomali ditambah yang salah ditandai. Menandai semua baris tidak akan meluluskan Anda.</p>
         <p>Satu bukti yang tepat sudah cukup untuk satu anomali. Bukti tambahan yang benar tidak mengubah skor, sedangkan bukti yang keliru menguranginya.</p>
-        <p>Skor 60 mendapat satu bintang, 80 dua bintang, dan 100 tiga bintang. Setiap petunjuk yang dibuka mengurangi 5 poin.</p>
+        <p>Skor 60 mendapat satu bintang, 80 dua bintang, dan 100 tiga bintang.</p>
+        <p>Hint tersedia di Tutorial dan level Easy, paling banyak 2 dalam satu stage. Isinya clue, bukan jawaban. Setiap hint mengurangi 5 poin, kecuali di Tutorial.</p>
       </details>
     </section>
     <p class="dba-fiktif">Seluruh perusahaan, tokoh, dan kasus di game ini fiktif. Dokumennya disederhanakan untuk belajar. <button type="button" class="dba-tautan" id="hapusProgres">Hapus progres di device ini</button></p>
@@ -95,7 +93,7 @@
   <section id="layarAdegan" class="dba-adegan" hidden aria-label="Scene cerita">
     <canvas id="kanvas" role="img" aria-label="Scene"></canvas>
     <p class="dba-lokasi" id="adeganLokasi" hidden></p>
-    <button type="button" class="dba-lewati" id="adeganLewati">Lewati scene</button>
+    <div class="dba-atas-scene"><div class="dba-suara dba-suara-scene" id="suaraScene" role="group" aria-label="Volume scene"></div><button type="button" class="dba-lewati" id="adeganLewati">Lewati scene</button></div>
     <div class="dba-dialog" id="adeganKotak" hidden>
       <p class="dba-siapa"><b id="adeganNama"></b> <span id="adeganJabatan"></span></p>
       <p class="dba-ucapan" id="adeganTeks" aria-live="polite"></p>
@@ -111,7 +109,7 @@
       <button type="button" class="dba-ikon-tombol" id="tombolKeluar" aria-label="Simpan dan keluar ke menu"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kiri"/></svg></button>
       <div class="dba-identitas"><b id="mejaKlien"></b><span id="mejaJabatan"></span></div>
       <span class="dba-hitung" id="mejaHitung" aria-live="polite"></span>
-      <button type="button" class="dba-ikon-tombol" id="tombolSuara" aria-label="Matikan suara"></button>
+      <div class="dba-wadah-suara"><button type="button" class="dba-ikon-tombol" id="tombolSuara" aria-label="Atur volume" aria-expanded="false" aria-controls="panelSuara"></button><div class="dba-suara dba-panel-suara" id="panelSuara" role="group" aria-label="Volume suara" hidden></div></div>
       <button type="button" class="dba-tombol emas" id="tombolSubmit" disabled>Submit report</button>
     </header>
 
@@ -125,7 +123,8 @@
       <div class="dba-warna" id="alatWarna" role="group" aria-label="Warna highlight" hidden></div>
       <button type="button" class="dba-alat-tombol" id="alatBanding" aria-pressed="false" title="Bandingkan dua dokumen (B)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-banding"/></svg><span>Bandingkan</span></button>
       <button type="button" class="dba-alat-tombol" id="alatKalkulator" aria-pressed="false" title="Kalkulator (K)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kalkulator"/></svg><span>Kalkulator</span></button>
-      <button type="button" class="dba-alat-tombol" id="alatPetunjuk" title="Minta petunjuk"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-petunjuk"/></svg><span id="alatPetunjukTeks">Petunjuk</span></button>
+      <button type="button" class="dba-alat-tombol" id="alatHint" title="Minta clue"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-petunjuk"/></svg><span id="alatHintTeks">Hint</span></button>
+      <button type="button" class="dba-alat-tombol" id="alatTutorial" title="Jelaskan ulang semua alat"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-belajar"/></svg><span>Tutorial</span></button>
       <div class="dba-cari"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-cari"/></svg><input type="search" id="inputCari" placeholder="Cari di semua dokumen" aria-label="Cari di semua dokumen" autocomplete="off" /><div class="dba-hasil-cari" id="hasilCari" hidden></div></div>
       <div class="dba-segmen dba-huruf" role="group" aria-label="Ukuran huruf dokumen"><button type="button" id="hurufKecil" aria-label="Perkecil huruf">A−</button><button type="button" id="hurufBesar" aria-label="Perbesar huruf">A+</button></div>
     </div>
@@ -145,6 +144,17 @@
     <div class="dba-menu-aksi" id="menuAksi" role="dialog" aria-label="Aksi untuk baris ini" hidden></div>
     <div class="dba-pemandu" id="pemandu" hidden><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg><div><p id="pemanduTeks" aria-live="polite"></p><button type="button" class="dba-tombol kecil emas" id="pemanduMengerti" hidden>Mengerti</button></div></div>
   </section>
+
+  <div class="dba-tur" id="tur" role="dialog" aria-modal="true" aria-labelledby="turJudul" aria-describedby="turTeks" hidden>
+    <div class="dba-tur-lubang" id="turLubang"></div>
+    <div class="dba-tur-kartu" id="turKartu">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg>
+      <p class="dba-tur-nomor" id="turNomor"></p>
+      <h2 id="turJudul"></h2>
+      <p id="turTeks"></p>
+      <div class="dba-aksi"><button type="button" class="dba-tautan" id="turLewati">Lewati</button><button type="button" class="dba-tombol kecil" id="turKembali">Kembali</button><button type="button" class="dba-tombol kecil emas" id="turLanjut">Lanjut</button></div>
+    </div>
+  </div>
 
   <section id="layarHasil" class="dba-hasil" hidden aria-label="Hasil audit"></section>
 

@@ -9,7 +9,7 @@
   CARA MENJALANKAN SENDIRI:  node scripts/periksa-kasus.mjs
 */
 import { existsSync, readFileSync } from 'node:fs';
-import { STAGE, STAGE_SIAP } from '../belajar-sambil-main/auditor/kasus/daftar.js';
+import { STAGE, STAGE_SIAP, TINGKAT } from '../belajar-sambil-main/auditor/kasus/daftar.js';
 import { daftarKomponen, nilai } from '../belajar-sambil-main/auditor/mesin.js';
 
 const masalah = [];
@@ -57,6 +57,9 @@ for(const { kasus } of STAGE_SIAP){
     if(b && k === null) continue;
     sama(sel(a, i), b ? sel(b, k) : k, `${a} tidak cocok dengan ${b || 'nilai yang seharusnya'}`);
   }
+
+  // Level yang punya hint membutuhkan satu clue untuk setiap anomali.
+  if(TINGKAT[kasus.tingkat].hint) kasus.anomali.filter(x => !x.clue).forEach(x => lapor(`anomali ${x.id} belum punya clue`));
 
   // Skor: semua benar harus 100, menandai semuanya tidak boleh lulus.
   const semuaBenar = nilai(kasus, kasus.anomali.map(a => [a.terima[0]]));

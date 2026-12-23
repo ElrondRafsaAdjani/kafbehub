@@ -93,7 +93,7 @@ export default {
   suasana: 'hujan',
 
   dokumen: [
-    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat',
+    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
       kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Senior Auditor, diperbantukan ke tim Transaction Advisory' },
       blok: [
         meta(['pembeli', 'Bekerja untuk', 'Grup Bahari Utama, calon pembeli'], ['target', 'Perusahaan target', 'PT Lumbung Farma Sentosa'], ['harga', 'Harga penawaran', 'Rp390 miliar, sekitar 7 kali EBITDA dinormalisasi'], ['waktu', 'Waktu pemeriksaan', 'Februari 2026']),
@@ -272,7 +272,7 @@ export default {
       istilah: 'Management override of controls. Karena itu jurnal manual akhir tahun selalu diperiksa.',
       arah: 'Perhatikan siapa yang membuat jurnal, pukul berapa, dan apa lampirannya.' },
   ],
-  netral: ['neraca.piutang', 'labarugi.jual', 'labarugi.bersih', 'labarugi.usaha', 'labarugi.sebelum', 'aruskas.operasi', 'aruskas.piutang', 'penjualan.jumlah', 'retur.jumlah', 'umur.bruto', 'umur.neto', 'neraca.utangPajak', 'neraca.lancar', 'neraca.tetap', 'aruskas.susut', 'qoe.ebitda', 'qoe.susut', 'qoe.usaha', 'mitra.c111', 'calk.umum', 'tugas.harga', 'jurnal.j8790'],
+  netral: ['neraca.piutang', 'labarugi.jual', 'labarugi.bersih', 'labarugi.usaha', 'labarugi.sebelum', 'aruskas.operasi', 'aruskas.piutang', 'penjualan.jumlah', 'retur.jumlah', 'umur.bruto', 'umur.neto', 'neraca.utangPajak', 'neraca.lancar', 'neraca.tetap', 'aruskas.susut', 'qoe.ebitda', 'qoe.susut', 'qoe.usaha', 'mitra.c111', 'calk.umum', 'jurnal.j8790'],
   wajar: {
     'calk.relasi': 'Sewa gudang milik istri Direktur Utama sudah diungkapkan dan dinilai wajar oleh penilai independen.',
     'bank.sewa': 'Rp300 juta sebulan cocok dengan sewa Rp3,6 miliar setahun di CALK.',
@@ -295,11 +295,6 @@ export default {
     'retur.r4': 'Retur kecil karena salah kirim sesuai kebijakan perusahaan.',
     'neraca.bank': 'Tambahan utang bank dijelaskan di CALK dan cocok dengan konfirmasi bank.',
   },
-  petunjuk: [
-    'Di Rekening Koran ada dua pasang transaksi yang nilainya persis sama dan jaraknya hanya beberapa hari. Cari tahu siapa mereka di Data Induk Mitra.',
-    'Notulen Direksi menyebut target laba. Tanyakan pada diri sendiri: apa saja yang bisa dilakukan untuk mencapainya sebelum 31 Desember?',
-    'Harga perusahaan dihitung dari EBITDA Dinormalisasi. Setiap baris yang ditambahkan kembali perlu diuji.',
-  ],
 
   adegan: {
     pembuka: [

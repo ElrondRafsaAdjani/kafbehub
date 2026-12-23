@@ -35,7 +35,7 @@ export default {
   suasana: 'kantor',
 
   dokumen: [
-    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat',
+    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
       kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Latihan untuk Audit Intern baru' },
       blok: [
         meta(['klien', 'Klien', 'Kedai Kopi Senja'], ['periode', 'Periode', 'Desember 2025'], ['lingkup', 'Lingkup', 'Pencatatan kas satu bulan']),
@@ -57,12 +57,14 @@ export default {
   ],
 
   anomali: [
-    { id: 'tukar', judul: 'Angka pembelian biji kopi tertukar',
+    { id: 'tukar', clue: 'Dua digit yang bertukar tempat bisa membuat belanjaan terlihat jauh lebih mahal. Bukti dari luar jarang ikut salah ketik.',
+      judul: 'Angka pembelian biji kopi tertukar',
       terima: ['kas.kopi', 'bank.kopi', 'nota.nota1'],
       penjelasan: 'Buku kas mencatat Rp8.400.000, padahal bank dan nota sama-sama menunjukkan Rp4.800.000. Angka 8 dan 4 tertukar saat dicatat, sehingga kas terlihat lebih kecil Rp3.600.000.',
       istilah: 'Kesalahan transposisi. Cara menemukannya adalah vouching, yaitu mencocokkan catatan dengan bukti aslinya.',
       arah: 'Bandingkan pembelian biji kopi di buku kas dengan rekening koran.' },
-    { id: 'servis', judul: 'Pengeluaran servis tanpa bukti',
+    { id: 'servis', clue: 'Uang yang benar-benar keluar selalu meninggalkan jejak di bank. Ada satu pengeluaran yang tidak punya jejak.',
+      judul: 'Pengeluaran servis tanpa bukti',
       terima: ['kas.servis'],
       penjelasan: 'Servis mesin Rp2.500.000 tercatat di buku kas, tetapi uangnya tidak pernah keluar dari bank dan notanya tidak ada.',
       istilah: 'Pengeluaran fiktif, atau setidaknya pengeluaran yang belum didukung bukti.',
@@ -70,12 +72,11 @@ export default {
   ],
   netral: ['kas.akhir', 'bank.akhir', 'nota.jumlah'],
   wajar: {},
-  petunjuk: [],
 
   // Langkah tuntunan. "tunggu" adalah syarat untuk maju. Kalau pemain menandai
   // baris yang tepat dengan cara yang belum tepat, yang tampil adalah "keliru".
   tuntunan: [
-    { teks: 'Halo, saya Si Hantu Biru. Ini meja kerja Anda. Semua dokumen klien ada di daftar ini. Buka Buku Kas dulu.', sorot: { dokumen: 'kas' }, tunggu: { jenis: 'buka', id: 'kas' } },
+    { teks: 'Sekarang kita praktik. Semua dokumen klien ada di daftar ini. Buka Buku Kas dulu.', sorot: { dokumen: 'kas' }, tunggu: { jenis: 'buka', id: 'kas' } },
     { teks: 'Setiap baris bisa diklik. Coba klik baris Beli biji kopi.', sorot: { komponen: 'kas.kopi' }, tunggu: { jenis: 'klik', id: 'kas.kopi' } },
     { teks: 'Menu ini berisi semua yang bisa dilakukan pada satu baris. Pilih salah satu warna highlight supaya baris ini mudah ditemukan lagi.', sorot: { pilih: '#menuSorot' }, tunggu: { jenis: 'sorot', id: 'kas.kopi' } },
     { teks: 'Bagus. Sekarang cocokkan dengan bukti dari luar. Buka Rekening Koran, lalu cari pembayaran biji kopi.', sorot: { dokumen: 'bank' }, tunggu: { jenis: 'buka', id: 'bank' } },

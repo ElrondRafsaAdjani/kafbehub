@@ -5,6 +5,9 @@
 
     { id, nama, kelompok, rupa, kop, blok: [...] }
 
+  Dokumen dengan hanyaBaca: true, misalnya surat tugas, tidak bisa diklik
+  karena bukan bagian dari yang diaudit.
+
   Isi dokumen dipecah menjadi blok. Tiap baris, butir, dan pasangan keterangan
   di dalamnya adalah satu KOMPONEN yang bisa diklik pemain. Nama komponen
   selalu berbentuk "dokumen.baris", misalnya "neraca.tanah". Nama itulah yang

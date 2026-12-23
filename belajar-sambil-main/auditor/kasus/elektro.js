@@ -83,7 +83,7 @@ export default {
   suasana: 'kantor',
 
   dokumen: [
-    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat',
+    { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
       kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Junior Auditor' },
       blok: [
         meta(['klien', 'Klien', 'PT Kilat Elektro Raya'], ['jenis', 'Penugasan', 'Audit laporan keuangan tahun 2025 untuk IPO'], ['batas', 'Tenggat', 'Laporan ditandatangani Jumat ini']),
@@ -259,11 +259,6 @@ export default {
     'notulen.pajak': 'Pajaknya sudah disetor dan tidak ada kewajiban yang tersisa.',
     'bank.pajak': 'Nilainya sama dengan utang pajak di neraca.',
   },
-  petunjuk: [
-    'Kebijakan pendapatan di CALK nomor 2 menyebut kapan penjualan boleh diakui. Uji dengan Daftar Surat Jalan.',
-    'Dokumen yang dibuat pihak luar lebih kuat daripada catatan klien. Baca Konfirmasi Piutang dan Hasil Hitung Gudang.',
-    'Tidak semua masalah berupa angka. Bandingkan keputusan di Notulen Direksi dengan CALK.',
-  ],
 
   adegan: {
     pembuka: [
@@ -272,15 +267,16 @@ export default {
         langkah: [
           { k: 'lebar', siapa: 'darmawan', teks: 'Bulan depan kami melantai di bursa. Penjualan naik tiga puluh tiga persen!', gerak: 'angkat', wajah: 'senyum' },
           { k: 'dekat:siska', siapa: 'siska', teks: 'Investor sudah menunggu. Kami berharap auditnya selesai Jumat ini.', wajah: 'cemas' },
-          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Kami bekerja cepat, Pak, tetapi tidak akan melewatkan apa pun.', wajah: 'diam' },
-          { k: 'dekat:darmawan', siapa: 'darmawan', teks: 'Tentu, tentu. Tidak ada yang kami sembunyikan.', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Kami usahakan, Bu. Asalkan semua dokumennya bisa kami buka, termasuk notulen rapat direksi.', wajah: 'diam' },
+          { k: 'dekat:darmawan', siapa: 'darmawan', teks: 'Notulen rapat? Oh, tentu. Nanti saya minta sekretaris menyiapkannya.', gerak: 'jelaskan', wajah: 'kaget' },
         ] },
-      { latar: 'gudang', opsi: {}, lokasi: 'Gudang utama, 31 Desember 2025',
+      { latar: 'gudang', opsi: {}, lokasi: 'Gudang utama, sore harinya',
         tokoh: { ratna: { di: 'kiri' }, anda: { di: 'kanan' } },
         langkah: [
-          { k: 'lebar', siapa: 'ratna', teks: 'Hitungan gudangnya sudah kamu catat? Jangan percaya angka di sistem sebelum kamu lihat sendiri barangnya.', gerak: 'tunjuk' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Sudah, Bu. Ada beberapa yang ganjil, tetapi saya cek dulu penjelasannya.', gerak: 'pikir', wajah: 'heran' },
-          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Tepat. Kali ini saya tidak akan bilang ada berapa masalahnya. Kamu Junior Auditor sekarang.', gerak: 'lipat', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Ini gudang yang kita hitung bersama pada malam tahun baru. Catatan hitungannya masih kamu simpan?', gerak: 'tunjuk' },
+          { k: 'dekat:anda', siapa: 'anda', teks: 'Masih, Bu. Ada beberapa jumlah yang berbeda dengan sistem mereka, tetapi sebagian ada penjelasannya.', gerak: 'pikir', wajah: 'heran' },
+          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Bagus. Yang berbeda belum tentu salah, dan yang rapi belum tentu benar.', gerak: 'lipat' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Satu lagi. Mulai sekarang saya tidak akan bilang ada berapa masalahnya. Kamu Junior Auditor sekarang.', gerak: 'lipat', wajah: 'senyum' },
         ] },
     ],
     sukses: [
