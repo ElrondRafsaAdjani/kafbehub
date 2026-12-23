@@ -41,7 +41,7 @@ export default {
         meta(['klien', 'Klien', 'Kedai Kopi Senja'], ['periode', 'Periode', 'Desember 2025'], ['lingkup', 'Lingkup', 'Pencatatan kas satu bulan']),
         butir('Yang perlu dilakukan',
           ['a', 'Cocokkan setiap baris di buku kas dengan rekening koran dan nota.'],
-          ['b', 'Tandai baris yang tidak cocok sebagai anomali. Ada 2 kesalahan yang perlu ditemukan.']),
+          ['b', 'Tandai baris yang tidak cocok sebagai anomali. Ada 2 anomali yang perlu ditemukan.']),
       ] },
     { id: 'kas', nama: 'Buku Kas', kelompok: 'Pembukuan klien', rupa: 'buku',
       kop: { atas: 'Kedai Kopi Senja', judul: 'Buku Kas', sub: 'Desember 2025, dalam rupiah' },
@@ -72,15 +72,22 @@ export default {
   wajar: {},
   petunjuk: [],
 
-  // Langkah tuntunan. "tunggu" dicocokkan dengan kejadian yang dikirim meja.
+  // Langkah tuntunan. "tunggu" adalah syarat untuk maju. Kalau pemain menandai
+  // baris yang tepat dengan cara yang belum tepat, yang tampil adalah "keliru".
   tuntunan: [
     { teks: 'Halo, saya Si Hantu Biru. Ini meja kerja Anda. Semua dokumen klien ada di daftar ini. Buka Buku Kas dulu.', sorot: { dokumen: 'kas' }, tunggu: { jenis: 'buka', id: 'kas' } },
     { teks: 'Setiap baris bisa diklik. Coba klik baris Beli biji kopi.', sorot: { komponen: 'kas.kopi' }, tunggu: { jenis: 'klik', id: 'kas.kopi' } },
     { teks: 'Menu ini berisi semua yang bisa dilakukan pada satu baris. Pilih salah satu warna highlight supaya baris ini mudah ditemukan lagi.', sorot: { pilih: '#menuSorot' }, tunggu: { jenis: 'sorot', id: 'kas.kopi' } },
     { teks: 'Bagus. Sekarang cocokkan dengan bukti dari luar. Buka Rekening Koran, lalu cari pembayaran biji kopi.', sorot: { dokumen: 'bank' }, tunggu: { jenis: 'buka', id: 'bank' } },
     { teks: 'Bank hanya mengeluarkan Rp4.800.000, sedangkan buku kas menulis Rp8.400.000. Angkanya tertukar. Klik barisnya, lalu pilih Tandai sebagai anomali.', sorot: { komponen: 'bank.kopi' }, tunggu: { jenis: 'tandai', anomali: 'tukar' } },
-    { teks: 'Itu temuan pertama Anda. Masih ada satu lagi. Cari pengeluaran di Buku Kas yang tidak pernah muncul di Rekening Koran, lalu tandai.', tunggu: { jenis: 'tandai', anomali: 'servis' } },
-    { teks: 'Kedua kesalahan sudah ditemukan. Tekan Submit report untuk menyerahkan laporan.', sorot: { pilih: '#tombolSubmit' }, tunggu: { jenis: 'submit' } },
+    { teks: 'Anomali 1 tercatat. Satu anomali boleh punya lebih dari satu bukti, dan baris biji kopi di Buku Kas menunjukkan masalah yang sama. Buka Buku Kas lagi.', sorot: { dokumen: 'kas' }, tunggu: { jenis: 'buka', id: 'kas' },
+      lain: { bila: 'kas.kopi', teks: 'Anomali 1 tercatat. Satu anomali boleh punya lebih dari satu bukti, dan transfer biji kopi di Rekening Koran menunjukkan masalah yang sama. Buka Rekening Koran lagi.', sorot: { dokumen: 'bank' }, tunggu: { jenis: 'buka', id: 'bank' } } },
+    { teks: 'Klik Beli biji kopi, lalu pilih Tambahkan ke Anomali 1. Kedua baris itu akan dihitung sebagai satu anomali, bukan dua.', sorot: { komponen: 'kas.kopi', pilih: '#menuGabung' }, tunggu: { jenis: 'gabung', anomali: 'tukar' },
+      lain: { bila: 'kas.kopi', teks: 'Klik Transfer ke Pemasok Biji Kopi, lalu pilih Tambahkan ke Anomali 1. Kedua baris itu akan dihitung sebagai satu anomali, bukan dua.', sorot: { komponen: 'bank.kopi', pilih: '#menuGabung' } },
+      keliru: 'Baris itu tercatat sebagai anomali terpisah, padahal masalahnya sama. Klik barisnya lagi, lalu pindahkan supaya keduanya berada di satu anomali.' },
+    { teks: 'Sekarang satu anomali punya dua bukti. Masih ada satu anomali lagi. Cari pengeluaran di Buku Kas yang tidak pernah muncul di Rekening Koran, lalu tandai sebagai anomali baru.', tunggu: { jenis: 'tandai', anomali: 'servis' },
+      keliru: 'Servis mesin adalah masalah yang berbeda dari biji kopi. Klik barisnya lagi, lalu pilih Jadikan anomali baru.' },
+    { teks: 'Kedua anomali sudah ditemukan. Tekan Submit report untuk menyerahkan laporan.', sorot: { pilih: '#tombolSubmit' }, tunggu: { jenis: 'submit' } },
   ],
 
   adegan: {

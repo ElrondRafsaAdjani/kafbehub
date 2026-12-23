@@ -2,6 +2,9 @@
   Daftar seluruh stage. Stage tanpa "kasus" tampil sebagai Segera hadir dan
   dilewati saat menentukan stage berikutnya.
 
+  Gambar tiap stage ada di folder ../gambar dengan nama stage-0.webp sampai
+  stage-10.webp, berukuran 640 x 360.
+
   MENAMBAH STAGE BARU: tulis kasusnya di folder ini dengan bentuk yang sama
   seperti roti.js, isi "kasus" di bawah, lalu jalankan
   node scripts/periksa-kasus.mjs untuk memastikan angkanya seimbang.
@@ -12,10 +15,10 @@ import elektro from './elektro.js';
 import farma from './farma.js';
 
 export const TINGKAT = {
-  tutorial: { nama: 'Tutorial', jabatan: 'Latihan', beritahuJumlah: true },
-  intern: { nama: 'Mudah', jabatan: 'Audit Intern', beritahuJumlah: true },
-  junior: { nama: 'Menengah', jabatan: 'Junior Auditor', beritahuJumlah: false },
-  senior: { nama: 'Sulit', jabatan: 'Senior Auditor', beritahuJumlah: false },
+  tutorial: { nama: 'Tutorial', jabatan: 'Latihan', lencana: 'Tutorial', beritahuJumlah: true },
+  intern: { nama: 'Easy', jabatan: 'Audit Intern', lencana: 'Easy (Intern)', beritahuJumlah: true },
+  junior: { nama: 'Medium', jabatan: 'Junior Auditor', lencana: 'Medium (Junior)', beritahuJumlah: false },
+  senior: { nama: 'Hard', jabatan: 'Senior Auditor', lencana: 'Hard (Senior)', beritahuJumlah: false },
 };
 
 export const STAGE = [

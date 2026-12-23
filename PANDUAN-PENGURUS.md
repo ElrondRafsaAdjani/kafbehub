@@ -996,29 +996,45 @@ dibaca pemain.
 
 ---
 
-## Bagian 2E - Game Di Balik Angka
+## Bagian 2E - Game Menjadi Auditor
 
 Game cerita tentang audit dan due diligence. Halamannya ada di
-`/belajar-sambil-main/di-balik-angka`, dan kartunya tampil di bagian Belajar
+`/belajar-sambil-main/menjadi-auditor`, dan kartunya tampil di bagian Belajar
 Sambil Bermain pada beranda. Tidak ada yang perlu dipasang: skor dan progres
 disimpan di device masing-masing pemain, dan tidak ada data yang dikirim ke
 Firestore.
 
-| Stage | Role pemain | Kasus | Jumlah kesalahan diberitahukan |
+| Stage | Level | Kasus | Jumlah anomali diberitahukan |
 |---|---|---|---|
-| Tutorial | Latihan | Kedai Kopi Senja | Ya |
-| 1 | Audit Intern | PT Roti Awan Pagi, pengajuan kredit bank | Ya |
-| 4 | Junior Auditor | PT Kilat Elektro Raya, menjelang IPO | Tidak |
-| 8 | Senior Auditor | PT Lumbung Farma Sentosa, akuisisi | Tidak |
+| Tutorial | Tutorial | Kedai Kopi Senja | Ya |
+| 1 | Easy (Intern) | PT Roti Awan Pagi, pengajuan kredit bank | Ya |
+| 4 | Medium (Junior) | PT Kilat Elektro Raya, menjelang IPO | Tidak |
+| 8 | Hard (Senior) | PT Lumbung Farma Sentosa, akuisisi | Tidak |
 
 Stage lain tampil sebagai segera hadir. Skor minimal 60 membuka stage
-berikutnya yang sudah tersedia.
+berikutnya yang sudah tersedia. Skor 60 mendapat satu bintang, 80 dua bintang,
+dan 100 tiga bintang.
+
+### Anomali dan bukti
+
+Satu anomali boleh didukung satu bukti atau lebih. Bukti adalah satu baris di
+dokumen. Pemain sendiri yang menggabungkan beberapa bukti menjadi satu anomali,
+lewat menu yang muncul saat sebuah baris diklik atau tombol **Tambah bukti**.
+
+- Satu bukti yang tepat sudah cukup. Bukti tambahan yang benar tidak mengubah
+  skor.
+- Masalah yang sama tetapi dicatat sebagai dua anomali tetap dihitung satu.
+  Halaman hasil menjelaskannya kepada pemain.
+- Bukti yang keliru mengurangi skor.
 
 ### Mengubah atau menambah kasus
 
-Setiap kasus adalah satu file di `belajar-sambil-main/angka/kasus/`. Isinya
+Setiap kasus adalah satu file di `belajar-sambil-main/auditor/kasus/`. Isinya
 dokumen, kunci jawaban, petunjuk, dan naskah scene. Daftar stage ada di
 `daftar.js` pada folder yang sama.
+
+Gambar tiap stage ada di `belajar-sambil-main/auditor/gambar/`, dengan nama
+`stage-0.webp` sampai `stage-10.webp` dan ukuran 640 x 360 piksel.
 
 Setelah mengubah kasus, jalankan pemeriksanya:
 

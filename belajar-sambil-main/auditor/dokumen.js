@@ -13,7 +13,7 @@ export function el(tag, atribut = {}, ...anak){
     else if(k === 'data') Object.assign(e.dataset, v);
     else e.setAttribute(k, v === true ? '' : v);
   }
-  e.append(...anak.flat().filter(a => a !== null && a !== undefined && a !== false));
+  e.append(...anak.flat(Infinity).filter(a => a !== null && a !== undefined && a !== false));
   return e;
 }
 export function ikon(nama){
@@ -57,16 +57,17 @@ export function gambarDokumen(d){
 
 // Memasang highlight, tanda cek, catatan, dan tanda anomali pada komponen.
 export function pasangTanda(akar, kerja){
+  const nomor = new Map(kerja.temuan.flatMap((t, i) => t.bukti.map(k => [k, i + 1])));
   for(const k of akar.querySelectorAll('[data-kunci]')){
-    const kunci = k.dataset.kunci, sorot = kerja.sorot[kunci], anomali = kerja.tandai.has(kunci), cek = kerja.cek.has(kunci), catatan = !!kerja.catatan[kunci];
+    const kunci = k.dataset.kunci, sorot = kerja.sorot[kunci], anomali = nomor.get(kunci), cek = kerja.cek.has(kunci), catatan = !!kerja.catatan[kunci];
     for(const w of ['kuning', 'hijau', 'merah']) k.classList.toggle('sorot-' + w, sorot === w);
-    k.classList.toggle('ada-anomali', anomali);
+    k.classList.toggle('ada-anomali', !!anomali);
     const wadah = k.tagName === 'TR' ? k.cells[0] : k;
-    const teks = [anomali && 'Anomali', cek && 'Sudah dicek', catatan && 'Catatan'].filter(Boolean);
+    const teks = [anomali && 'Anomali ' + anomali, cek && 'Sudah dicek', catatan && 'Catatan'].filter(Boolean);
     let l = wadah.querySelector(':scope > .dba-lencana');
     if(!teks.length){ if(l) l.remove(); continue; }
     if(!l){ l = el('span', { kelas: 'dba-lencana' }); wadah.append(l); }
-    l.replaceChildren(...teks.map(t => el('i', { kelas: t === 'Anomali' ? 'merah' : t === 'Catatan' ? 'biru' : 'hijau' }, t)));
+    l.replaceChildren(...teks.map(t => el('i', { kelas: t.startsWith('Anomali') ? 'merah' : t === 'Catatan' ? 'biru' : 'hijau' }, t)));
   }
 }
 

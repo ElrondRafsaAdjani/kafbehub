@@ -1,5 +1,5 @@
 /*
-  Pemeriksa kasus game Di Balik Angka.
+  Pemeriksa kasus game Menjadi Auditor.
 
   Angka yang tidak seimbang akan terbaca pemain sebagai anomali, padahal tidak
   ada di kunci jawaban. Berkas ini memeriksa bahwa neraca seimbang, laba dan
@@ -8,9 +8,9 @@
 
   CARA MENJALANKAN SENDIRI:  node scripts/periksa-kasus.mjs
 */
-import { readFileSync } from 'node:fs';
-import { STAGE_SIAP } from '../belajar-sambil-main/angka/kasus/daftar.js';
-import { daftarKomponen, nilai } from '../belajar-sambil-main/angka/mesin.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { STAGE, STAGE_SIAP } from '../belajar-sambil-main/auditor/kasus/daftar.js';
+import { daftarKomponen, nilai } from '../belajar-sambil-main/auditor/mesin.js';
 
 const masalah = [];
 const angka = (s) => {
@@ -19,6 +19,8 @@ const angka = (s) => {
   const n = Number(t.replace(/[().]/g, '').replace(',', '.'));
   return t.startsWith('(') ? -n : n;
 };
+
+for(const { nomor } of STAGE) if(!existsSync(`belajar-sambil-main/auditor/gambar/stage-${nomor}.webp`)) masalah.push(`stage ${nomor}: gambarnya belum ada`);
 
 for(const { kasus } of STAGE_SIAP){
   const lapor = (p) => masalah.push(`${kasus.id}: ${p}`);
@@ -57,14 +59,19 @@ for(const { kasus } of STAGE_SIAP){
   }
 
   // Skor: semua benar harus 100, menandai semuanya tidak boleh lulus.
-  const semuaBenar = nilai(kasus, kasus.anomali.map(a => a.terima[0]));
+  const semuaBenar = nilai(kasus, kasus.anomali.map(a => [a.terima[0]]));
   if(semuaBenar.skor !== 100) lapor('jawaban lengkap tidak bernilai 100');
-  const semua = nilai(kasus, [...komponen.keys()]);
-  if(semua.lulus) lapor('menandai semua baris masih bisa lulus');
+  // Ditumpuk menjadi satu temuan, dipisah per baris, dan dikelompokkan per
+  // dokumen: ketiganya tidak boleh menjadi jalan pintas.
+  const kunci = [...komponen.keys()], perDokumen = kasus.dokumen.map(d => kunci.filter(k => k.startsWith(d.id + '.')));
+  const semua = nilai(kasus, [kunci]);
+  for(const [cara, t] of [['satu temuan', [kunci]], ['satu per satu', kunci.map(k => [k])], ['per dokumen', perDokumen]]) if(nilai(kasus, t).lulus) lapor(`menandai semua baris (${cara}) masih bisa lulus`);
+  const lengkap = nilai(kasus, kasus.anomali.map(a => a.terima));
+  if(lengkap.skor !== 100) lapor('memakai seluruh bukti yang diterima tidak bernilai 100');
 
   // Tokoh dan latar di adegan diperiksa dari daftar yang ada di kode.
-  const tokoh = readFileSync('belajar-sambil-main/angka/tokoh.js', 'utf8');
-  const latar = readFileSync('belajar-sambil-main/angka/latar.js', 'utf8');
+  const tokoh = readFileSync('belajar-sambil-main/auditor/tokoh.js', 'utf8');
+  const latar = readFileSync('belajar-sambil-main/auditor/latar.js', 'utf8');
   for(const babak of Object.values(kasus.adegan).flat()){
     if(!new RegExp(`^  ${babak.latar}\\(`, 'm').test(latar)) lapor('latar tidak dikenal: ' + babak.latar);
     for(const id of new Set([...Object.keys(babak.tokoh), ...babak.langkah.map(l => l.siapa)])){

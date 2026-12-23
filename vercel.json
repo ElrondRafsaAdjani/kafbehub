@@ -4,6 +4,14 @@
   "cleanUrls": true,
   "trailingSlash": false,
 
+  "redirects": [
+    {
+      "source": "/belajar-sambil-main/di-balik-angka",
+      "destination": "/belajar-sambil-main/menjadi-auditor",
+      "permanent": false
+    }
+  ],
+
   "headers": [
     {
       "source": "/(.*)",
