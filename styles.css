@@ -432,6 +432,9 @@ nav.links a.nav-tidak-aktif{color:var(--mati-teks); font-weight:500;}
 }
 .kartu-game .kg-gambar{background:var(--owl-light2); min-height:190px; display:flex; align-items:center; justify-content:center; grid-row:1 / span 3;}
 .kartu-game .kg-gambar svg{width:116px;}
+.kartu-game .kg-lukisan{background:var(--bg-deep); color:var(--owl-dark2);}
+.kartu-game .kg-lukisan svg{width:176px; height:99px;}
+.kartu-game + .kartu-game{margin-top:16px;}
 .kartu-game > :not(.kg-gambar){margin-inline:24px;}
 .kartu-game > h3{align-self:end; padding-top:20px; font-size:1.2rem;}
 .kartu-game > p{margin-block:6px 8px;}
