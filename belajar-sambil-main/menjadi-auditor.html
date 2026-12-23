@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://www.googleapis.com https://*.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Di Balik Angka - KAFBE Hub</title>
+<title>Menjadi Auditor - KAFBE Hub</title>
 <meta name="description" content="Game cerita tentang audit dan due diligence. Periksa dokumen perusahaan, temukan angka yang janggal, lalu lihat akibat dari laporan Anda." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="angka/angka.css">
+<link rel="stylesheet" href="auditor/auditor.css">
 <!-- Penerap pengaturan situs: maintenance, status fitur, dan naskah dari admin.
      Dipasang di head supaya status maintenance sudah berlaku sebelum isi
      halaman tergambar. -->
@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body data-fitur-halaman="belajar-main di-balik-angka">
+<body data-fitur-halaman="belajar-main menjadi-auditor">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="kafbe-owl" viewBox="0 0 300 300">
@@ -43,38 +43,50 @@
 <script src="/shared/bahasa.js"></script>
 <script src="/shared/nav.js"></script>
 
-<main class="wrap halaman-isi dba-menu" id="menuUtama">
-  <a class="back-link" href="../index.html#belajar-main">← Kembali ke Hub</a>
-  <div class="section-head" data-bagian="Kepala Halaman">
-    <span class="kicker" data-teks="angka.label" data-label="Label halaman">Belajar Sambil Bermain</span>
-    <h1 data-teks="angka.judul" data-label="Judul game">Di Balik Angka</h1>
-    <p data-teks="angka.teks" data-label="Keterangan game">Anda bekerja di kantor audit. Periksa dokumen klien, tandai angka yang janggal, lalu lihat apa yang terjadi pada perusahaan itu karena laporan Anda.</p>
+<main class="dba-menu" id="menuUtama">
+  <div class="dba-sampul">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#belajar-main">← Kembali ke Hub</a>
+      <div class="dba-judul" data-bagian="Kepala Halaman">
+        <h1 data-teks="auditor.judul" data-label="Judul game">Menjadi Auditor</h1>
+        <p data-teks="auditor.teks" data-label="Keterangan game">Periksa dokumen klien, temukan angka yang janggal, lalu lihat apa yang terjadi pada perusahaan itu karena laporan Anda.</p>
+      </div>
+      <div id="aksiUtama"></div>
+    </div>
   </div>
 
-  <section class="dba-panel" aria-labelledby="judulMode">
-    <h2 id="judulMode">Cara bermain di device ini</h2>
-    <div class="dba-mode" role="radiogroup" aria-labelledby="judulMode" id="pilihMode">
-      <label><input type="radio" name="mode" value="kompleks" /><span><b>Mode kompleks</b> <i id="saranKompleks" hidden>Disarankan</i><small>Ada scene animasi 3D sebelum dan sesudah audit. Cocok untuk laptop dan komputer.</small></span></label>
-      <label><input type="radio" name="mode" value="simple" /><span><b>Mode simple</b> <i id="saranSimple" hidden>Disarankan</i><small>Tanpa animasi, langsung ke ringkasan kasus. Cocok untuk smartphone atau device yang lambat.</small></span></label>
-    </div>
-    <div class="dba-suara">
-      <label><input type="checkbox" id="suaraEfek" checked /> Efek suara</label>
-      <label><input type="checkbox" id="suaraLatar" checked /> Suara latar</label>
-    </div>
-  </section>
+  <div class="wrap dba-isi-menu">
+    <section class="dba-pengaturan" aria-label="Pengaturan permainan">
+      <div class="dba-mode" role="radiogroup" aria-label="Mode permainan" id="pilihMode">
+        <label><input type="radio" name="mode" value="kompleks" /><span><b>Mode kompleks</b> <i id="saranKompleks" hidden>Disarankan</i><small>Dengan scene animasi 3D, untuk laptop dan komputer.</small></span></label>
+        <label><input type="radio" name="mode" value="simple" /><span><b>Mode simple</b> <i id="saranSimple" hidden>Disarankan</i><small>Tanpa animasi, untuk smartphone atau device yang lambat.</small></span></label>
+      </div>
+      <div class="dba-suara">
+        <label><input type="checkbox" id="suaraEfek" checked /> Efek suara</label>
+        <label><input type="checkbox" id="suaraLatar" checked /> Suara latar</label>
+      </div>
+    </section>
 
-  <section aria-labelledby="judulStage">
-    <h2 id="judulStage">Pilih stage</h2>
-    <div id="daftarStage"></div>
-  </section>
+    <section aria-labelledby="judulStage">
+      <div class="dba-kepala-stage"><h2 id="judulStage">Pilih stage</h2><p id="rekapStage"></p></div>
+      <ul class="dba-kisi" id="daftarStage"></ul>
+    </section>
 
-  <details class="dba-cara">
-    <summary>Cara menghitung skor</summary>
-    <p>Skor dihitung dari jumlah anomali yang ditemukan, dibagi seluruh anomali ditambah salah tandai. Menandai semua baris tidak akan meluluskan Anda.</p>
-    <p>Satu masalah bisa muncul di beberapa dokumen. Menandai salah satunya sudah cukup, dan menandai lebih dari satu tidak mengurangi skor.</p>
-    <p>Skor minimal 60 dibutuhkan untuk membuka stage berikutnya. Setiap petunjuk yang dibuka mengurangi 5 poin.</p>
-  </details>
-  <p class="dba-fiktif">Seluruh perusahaan, tokoh, dan kasus di game ini fiktif. Dokumennya disederhanakan untuk belajar. <button type="button" class="dba-tautan" id="hapusProgres">Hapus progres di device ini</button></p>
+    <section class="dba-cara" aria-labelledby="judulCara">
+      <h2 id="judulCara">Cara bermain</h2>
+      <ol>
+        <li><h3>Baca dokumennya</h3><p>Bandingkan laporan keuangan dengan bukti lain, misalnya rekening koran, nota, atau notulen rapat.</p></li>
+        <li><h3>Tandai anomali dan kumpulkan buktinya</h3><p>Satu anomali boleh didukung satu bukti atau lebih. Kalau dua baris menunjukkan masalah yang sama, gabungkan menjadi satu anomali.</p></li>
+        <li><h3>Submit report</h3><p>Akhir ceritanya bergantung pada laporan Anda. Skor 60 membuka stage berikutnya.</p></li>
+      </ol>
+      <details><summary>Cara menghitung skor</summary>
+        <p>Skor adalah jumlah anomali yang ditemukan, dibagi seluruh anomali ditambah yang salah ditandai. Menandai semua baris tidak akan meluluskan Anda.</p>
+        <p>Satu bukti yang tepat sudah cukup untuk satu anomali. Bukti tambahan yang benar tidak mengubah skor, sedangkan bukti yang keliru menguranginya.</p>
+        <p>Skor 60 mendapat satu bintang, 80 dua bintang, dan 100 tiga bintang. Setiap petunjuk yang dibuka mengurangi 5 poin.</p>
+      </details>
+    </section>
+    <p class="dba-fiktif">Seluruh perusahaan, tokoh, dan kasus di game ini fiktif. Dokumennya disederhanakan untuk belajar. <button type="button" class="dba-tautan" id="hapusProgres">Hapus progres di device ini</button></p>
+  </div>
 </main>
 
 <!-- ============ PERMAINAN ============ -->
@@ -118,18 +130,20 @@
       <div class="dba-segmen dba-huruf" role="group" aria-label="Ukuran huruf dokumen"><button type="button" id="hurufKecil" aria-label="Perkecil huruf">A−</button><button type="button" id="hurufBesar" aria-label="Perbesar huruf">A+</button></div>
     </div>
 
+    <div class="dba-spanduk" id="spandukBukti" hidden><span id="spandukTeks" aria-live="polite"></span><button type="button" class="dba-tombol kecil" id="spandukSelesai">Selesai</button></div>
+
     <div class="dba-ruang" id="ruang">
       <nav class="dba-daftar" id="daftarDokumen" aria-label="Daftar dokumen"></nav>
       <div class="dba-lembar" id="lembar"></div>
-      <aside class="dba-samping" id="samping" aria-label="Temuan dan catatan"></aside>
+      <aside class="dba-samping" id="samping" aria-label="Anomali dan catatan"></aside>
     </div>
 
     <div class="dba-bawah">
       <button type="button" id="bawahDokumen"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-dokumen"/></svg><span>Dokumen</span></button>
-      <button type="button" id="bawahTemuan"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-bendera"/></svg><span id="bawahTemuanTeks">Temuan</span></button>
+      <button type="button" id="bawahTemuan"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-bendera"/></svg><span id="bawahTemuanTeks">Anomali</span></button>
     </div>
     <div class="dba-menu-aksi" id="menuAksi" role="dialog" aria-label="Aksi untuk baris ini" hidden></div>
-    <div class="dba-pemandu" id="pemandu" hidden><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg><div><p id="pemanduTeks" aria-live="polite"></p></div></div>
+    <div class="dba-pemandu" id="pemandu" hidden><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg><div><p id="pemanduTeks" aria-live="polite"></p><button type="button" class="dba-tombol kecil emas" id="pemanduMengerti" hidden>Mengerti</button></div></div>
   </section>
 
   <section id="layarHasil" class="dba-hasil" hidden aria-label="Hasil audit"></section>
@@ -150,7 +164,7 @@
 
 <script src="../main.js"></script>
 <script src="../storage.js"></script>
-<script type="module" src="angka/main.js"></script>
+<script type="module" src="auditor/main.js"></script>
 
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/shared/kunjungan.js"></script>

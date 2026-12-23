@@ -1,5 +1,5 @@
 /*
-  Di Balik Angka: alur permainan.
+  Menjadi Auditor: alur permainan.
 
   URUTAN SATU STAGE
 
@@ -15,7 +15,7 @@
   Tidak ada data yang dikirim ke server.
 */
 import { STAGE, STAGE_SIAP, TINGKAT } from './kasus/daftar.js';
-import { daftarKomponen, anomaliDari, nilai, BATAS_LULUS, HARGA_PETUNJUK } from './mesin.js';
+import { daftarKomponen, anomaliDari, nilai, bintang, BATAS_LULUS, HARGA_PETUNJUK } from './mesin.js';
 import { el, ikon, gambarDokumen, pasangTanda, namaKomponen, angkaKomponen } from './dokumen.js';
 import { hitung, tulis } from './kalkulator.js';
 import * as Suara from './suara.js';
@@ -33,7 +33,7 @@ const simpanAtur = () => simpan(KUNCI_ATUR, atur);
 
 let kasus = null, komponen = null, kerja = null, stage = null;
 let panel = [null, null], panelAktif = 0, banding = false, alat = 'pilih', tabSamping = 'temuan', kalkulator = '', riwayat = [];
-let pemutar = null, jamKerja = null, langkahTuntunan = -1;
+let pemutar = null, jamKerja = null, langkahTuntunan = -1, modeBukti = null;
 const gulir = {};
 
 /* ============================================================
@@ -55,26 +55,43 @@ const terbuka = async (s) => {
   return i <= 1 || (await KafbeStorage.getBest(idSkor(STAGE_SIAP[i - 1]))) >= BATAS_LULUS;
 };
 
-async function gambarMenu(){
-  const lanjut = baca(KUNCI_KERJA), wadah = $('daftarStage'), isi = [];
-  for(const [kode, t] of Object.entries(TINGKAT)){
-    const kartu = [];
-    for(const s of STAGE.filter(x => x.tingkat === kode && x.kasus)){
-      const K = s.kasus, buka = await terbuka(s), terbaik = await KafbeStorage.getBest(idSkor(s)), berjalan = lanjut && lanjut.id === K.id;
-      const sebelum = STAGE_SIAP[STAGE_SIAP.indexOf(s) - 1];
-      const tombol = !buka ? el('p', { kelas: 'dba-terkunci' }, ikon('ik-kunci'), `Capai skor ${BATAS_LULUS} di ${sebelum.nomor ? 'Stage ' + sebelum.nomor : 'Tutorial'} untuk membuka`)
-        : el('div', { kelas: 'dba-aksi' },
-            berjalan ? el('button', { type: 'button', kelas: 'dba-tombol emas', saat: { click: () => mulai(s, true) } }, 'Lanjutkan audit') : null,
-            el('button', { type: 'button', kelas: 'dba-tombol' + (berjalan ? '' : ' utama'), saat: { click: () => mulai(s, false) } }, berjalan ? 'Mulai dari awal' : terbaik ? 'Main lagi' : 'Mulai'));
-      kartu.push(el('article', { kelas: 'dba-stage' + (buka ? '' : ' kunci') },
-        el('p', { kelas: 'dba-nomor' }, s.nomor ? 'Stage ' + s.nomor : 'Tutorial', terbaik ? el('b', { kelas: terbaik >= BATAS_LULUS ? 'lulus' : '' }, 'Skor terbaik ' + terbaik) : null),
-        el('h4', {}, K.judul), el('p', { kelas: 'dba-klien' }, K.klien + (s.nomor ? '. ' + K.jenis : '')), el('p', {}, K.ringkas), tombol));
-    }
-    const nanti = STAGE.filter(x => x.tingkat === kode && !x.kasus).map(x => x.nomor);
-    if(nanti.length) kartu.push(el('p', { kelas: 'dba-nanti' }, `Stage ${nanti.length > 2 ? nanti.slice(0, -1).join(', ') + ',' : nanti.slice(0, -1).join('')} dan ${nanti.at(-1)} segera hadir.`));
-    isi.push(el('section', { kelas: 'dba-tingkat' }, el('h3', {}, t.jabatan, el('span', {}, kode === 'tutorial' ? 'Belajar memakai meja audit' : `${t.nama}. ${t.beritahuJumlah ? 'Jumlah kesalahan diberitahukan.' : 'Jumlah kesalahan tidak diberitahukan.'}`)), el('div', { kelas: 'dba-kisi' }, kartu)));
+const namaStage = (s) => s.nomor ? 'Stage ' + s.nomor : 'Tutorial';
+function gambarBintang(n){
+  return el('span', { kelas: 'dba-bintang', role: 'img', 'aria-label': `${n} dari 3 bintang` }, [1, 2, 3].map(i => { const b = ikon('ik-bintang'); if(i <= n) b.classList.add('penuh'); return b; }));
+}
+
+function kartuStage(s, { buka, terbaik, berjalan }){
+  const T = TINGKAT[s.tingkat], K = s.kasus, lulus = terbaik >= BATAS_LULUS;
+  const gambar = (...isi) => el('div', { kelas: 'dba-gambar' }, el('img', { src: `auditor/gambar/stage-${s.nomor}.webp`, alt: '', width: 640, height: 360, loading: 'lazy' }), el('span', { kelas: 'dba-level ' + s.tingkat }, T.lencana), isi);
+  if(!K) return el('li', { kelas: 'dba-stage nanti' }, gambar(), el('div', { kelas: 'dba-stage-isi' }, el('p', { kelas: 'dba-nomor' }, namaStage(s)), el('h3', {}, 'Segera hadir')));
+  if(!buka){
+    const sebelum = STAGE_SIAP[STAGE_SIAP.indexOf(s) - 1];
+    return el('li', { kelas: 'dba-stage kunci' }, gambar(el('span', { kelas: 'dba-gembok' }, ikon('ik-kunci'))),
+      el('div', { kelas: 'dba-stage-isi' }, el('p', { kelas: 'dba-nomor' }, namaStage(s)), el('h3', {}, K.judul), el('p', { kelas: 'dba-klien' }, K.klien), el('p', { kelas: 'dba-syarat' }, `Capai skor ${BATAS_LULUS} di ${namaStage(sebelum)} untuk membuka`)));
   }
-  wadah.replaceChildren(...isi);
+  const keadaan = berjalan ? 'Sedang dikerjakan' : !terbaik ? 'Belum dimainkan' : lulus ? 'Selesai' : 'Belum lulus';
+  const utama = berjalan ? 'Lanjutkan audit' : lulus ? 'Main lagi' : terbaik ? 'Coba lagi' : 'Mulai';
+  return el('li', { kelas: 'dba-stage buka' + (lulus ? ' lulus' : '') }, gambar(gambarBintang(bintang(terbaik))),
+    el('div', { kelas: 'dba-stage-isi' }, el('p', { kelas: 'dba-nomor' }, namaStage(s)), el('h3', {}, K.judul), el('p', { kelas: 'dba-klien' }, K.klien),
+      el('div', { kelas: 'dba-capaian' }, el('p', {}, el('span', {}, keadaan), el('b', {}, terbaik + '%')), el('div', { kelas: 'dba-batang' }, el('i', { style: `width:${terbaik}%` }))),
+      el('div', { kelas: 'dba-aksi' }, el('button', { type: 'button', kelas: 'dba-tombol' + (berjalan || !lulus ? ' emas' : ' gelap'), 'aria-label': `${utama}, ${namaStage(s)}, ${K.judul}`, saat: { click: () => mulai(s, berjalan) } }, ikon('ik-main'), utama),
+        berjalan ? el('button', { type: 'button', kelas: 'dba-tautan', saat: { click: () => mulai(s, false) } }, 'Mulai dari awal') : null)));
+}
+
+async function gambarMenu(){
+  const lanjut = baca(KUNCI_KERJA), data = new Map();
+  for(const s of STAGE_SIAP) data.set(s, { buka: await terbuka(s), terbaik: await KafbeStorage.getBest(idSkor(s)), berjalan: !!lanjut && lanjut.id === s.kasus.id });
+  $('daftarStage').replaceChildren(...STAGE.map(s => kartuStage(s, data.get(s) || {})));
+
+  const lulus = STAGE_SIAP.filter(s => data.get(s).terbaik >= BATAS_LULUS), jumlahBintang = STAGE_SIAP.reduce((a, s) => a + bintang(data.get(s).terbaik), 0);
+  $('rekapStage').textContent = `${lulus.length} dari ${STAGE_SIAP.length} stage selesai, ${jumlahBintang} dari ${STAGE_SIAP.length * 3} bintang`;
+
+  // Tombol besar di sampul selalu mengarah ke hal berikutnya yang perlu dikerjakan.
+  const jalan = STAGE_SIAP.find(s => data.get(s).berjalan), berikut = jalan || STAGE_SIAP.find(s => data.get(s).buka && data.get(s).terbaik < BATAS_LULUS && (s.nomor || !lulus.length)), kini = (berikut || STAGE_SIAP.at(-1)).tingkat;
+  const tingkat = Object.keys(TINGKAT), selesai = (t) => STAGE_SIAP.filter(s => s.tingkat === t).every(s => lulus.includes(s));
+  $('aksiUtama').replaceChildren(
+    berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas besar', saat: { click: () => mulai(berikut, !!jalan) } }, ikon('ik-main'), `${jalan ? 'Lanjutkan' : 'Mulai'} ${namaStage(berikut)}`) : el('p', { kelas: 'dba-tamat' }, 'Semua stage yang tersedia sudah selesai. Kejar tiga bintang di setiap stage.'),
+    el('ol', { kelas: 'dba-jenjang', 'aria-label': 'Jenjang karier Anda' }, tingkat.map(t => el('li', { kelas: selesai(t) ? 'selesai' : t === kini ? 'kini' : '', 'aria-current': t === kini ? 'step' : null }, el('span', {}, selesai(t) ? ikon('ik-cek') : null), TINGKAT[t].jabatan))));
 }
 
 /* ============================================================
@@ -148,9 +165,9 @@ function kartuRingkas({ atas, judul, isi, tombol, nada = '' }){
 async function pembuka(){
   if(await putarScene(kasus.adegan.pembuka)) return;
   const T = TINGKAT[kasus.tingkat];
-  await kartuRingkas({ atas: kasus.nomor ? `Stage ${kasus.nomor}, ${T.jabatan}` : 'Tutorial', judul: kasus.judul, tombol: 'Mulai audit',
-    isi: el('div', {}, el('dl', {}, el('dt', {}, 'Klien'), el('dd', {}, kasus.klien), el('dt', {}, 'Penugasan'), el('dd', {}, kasus.jenis)), el('p', {}, kasus.ringkas), el('p', {}, kasus.tujuan),
-      el('p', { kelas: 'dba-penting' }, T.beritahuJumlah ? `Ada ${kasus.anomali.length} kesalahan yang harus ditemukan.` : 'Jumlah kesalahan tidak diberitahukan. Hal yang janggal belum tentu salah.')) });
+  await kartuRingkas({ atas: kasus.nomor ? `Stage ${kasus.nomor}, ${T.lencana}` : 'Tutorial', judul: kasus.judul, tombol: 'Mulai audit',
+    isi: el('div', {}, el('dl', {}, el('dt', {}, 'Klien'), el('dd', {}, kasus.klien), el('dt', {}, 'Penugasan'), el('dd', {}, kasus.jenis)), el('p', {}, kasus.ringkas), el('p', {}, kasus.tujuan), el('p', {}, 'Satu anomali boleh didukung satu bukti atau lebih, dari dokumen mana pun.'),
+      el('p', { kelas: 'dba-penting' }, T.beritahuJumlah ? `Ada ${kasus.anomali.length} anomali yang harus ditemukan.` : 'Jumlah anomali tidak diberitahukan. Hal yang janggal belum tentu salah.')) });
   await tirai(true);
 }
 async function penutup(lulus){
@@ -168,29 +185,35 @@ async function penutup(lulus){
 async function mulai(s, lanjut){
   Suara.siapkan(); Suara.bunyi('buka');
   const tersimpan = baca(KUNCI_KERJA);
-  if(!lanjut && tersimpan && tersimpan.id !== s.kasus.id && tersimpan.tandai.length){
+  if(!lanjut && tersimpan && tersimpan.id !== s.kasus.id && (tersimpan.temuan || tersimpan.tandai || []).length){
     const lain = STAGE_SIAP.find(x => x.kasus.id === tersimpan.id);
     if(lain && !await tanya('Mulai stage lain?', `Audit ${lain.kasus.klien} yang belum diserahkan akan dihapus.`, 'Ya, mulai', 'Batal')) return;
   }
   stage = s; kasus = s.kasus; komponen = daftarKomponen(kasus);
   const k = lanjut && tersimpan && tersimpan.id === kasus.id ? tersimpan : {};
-  kerja = { tandai: new Set((k.tandai || []).filter(x => komponen.has(x))), cek: new Set(k.cek || []), sorot: k.sorot || {}, catatan: k.catatan || {}, dibaca: new Set(k.dibaca || []), petunjuk: k.petunjuk || 0, detik: k.detik || 0 };
+  kerja = { temuan: muatTemuan(k), cek: new Set(k.cek || []), sorot: k.sorot || {}, catatan: k.catatan || {}, dibaca: new Set(k.dibaca || []), petunjuk: k.petunjuk || 0, detik: k.detik || 0 };
   await tirai(true);
   bukaPermainan();
   if(!lanjut) await pembuka();
   bukaMeja();
 }
 
+// Simpanan versi pertama berupa daftar baris tanpa kelompok. Tiap barisnya
+// dibaca sebagai satu temuan.
+function muatTemuan(k){
+  const asal = Array.isArray(k.temuan) ? k.temuan : (k.tandai || []).map(x => [x]), sudah = new Set();
+  return asal.filter(Array.isArray).map(t => ({ bukti: t.filter(x => komponen.has(x) && !sudah.has(x) && sudah.add(x)) })).filter(t => t.bukti.length);
+}
 function simpanKerja(){
-  simpan(KUNCI_KERJA, { id: kasus.id, tandai: [...kerja.tandai], cek: [...kerja.cek], sorot: kerja.sorot, catatan: kerja.catatan, dibaca: [...kerja.dibaca], petunjuk: kerja.petunjuk, detik: kerja.detik });
+  simpan(KUNCI_KERJA, { id: kasus.id, temuan: kerja.temuan.map(t => t.bukti), cek: [...kerja.cek], sorot: kerja.sorot, catatan: kerja.catatan, dibaca: [...kerja.dibaca], petunjuk: kerja.petunjuk, detik: kerja.detik });
 }
 
 function bukaMeja(){
-  panel = [null, null]; panelAktif = 0; banding = false; alat = 'pilih'; tabSamping = 'temuan'; kalkulator = ''; riwayat = [];
+  panel = [null, null]; panelAktif = 0; banding = false; alat = 'pilih'; tabSamping = 'temuan'; kalkulator = ''; riwayat = []; aturModeBukti(null);
   for(const k in gulir) delete gulir[k];
   tampilkan('layarMeja'); tutupMenu(); tutupLaci();
   $('mejaKlien').textContent = kasus.klien;
-  $('mejaJabatan').textContent = (kasus.nomor ? `Stage ${kasus.nomor}, ` : '') + TINGKAT[kasus.tingkat].jabatan;
+  $('mejaJabatan').textContent = kasus.nomor ? `Stage ${kasus.nomor}, ${TINGKAT[kasus.tingkat].lencana}` : 'Tutorial';
   $('alatPetunjuk').hidden = !kasus.petunjuk.length;
   $('inputCari').value = ''; $('hasilCari').hidden = true;
   Suara.suasana(kasus.suasana);
@@ -207,9 +230,9 @@ function bukaMeja(){
 function gambarDaftar(){
   const kelompok = [...new Set(kasus.dokumen.map(d => d.kelompok))];
   $('daftarDokumen').replaceChildren(...kelompok.map(k => el('section', {}, el('h3', {}, k), kasus.dokumen.filter(d => d.kelompok === k).map(d => {
-    const banyak = [...kerja.tandai].filter(x => x.startsWith(d.id + '.')).length;
+    const banyak = kerja.temuan.flatMap(t => t.bukti).filter(x => x.startsWith(d.id + '.')).length;
     return el('button', { type: 'button', data: { dokumen: d.id }, 'aria-current': panel.includes(d.id) && (banding || panel[0] === d.id) ? 'true' : null, saat: { click: () => { buka(d.id); tutupLaci(); } } },
-      el('span', {}, d.nama), banyak ? el('i', { 'aria-label': `${banyak} ditandai` }, String(banyak)) : kerja.dibaca.has(d.id) ? null : el('em', {}, 'Baru'));
+      el('span', {}, d.nama), banyak ? el('i', { 'aria-label': `${banyak} bukti` }, String(banyak)) : kerja.dibaca.has(d.id) ? null : el('em', {}, 'Baru'));
   }))));
   pasangCincin();
 }
@@ -250,9 +273,9 @@ function aturBanding(hidup){
 // Memperbarui semua tanda di layar setelah pekerjaan berubah.
 function segarkan(){
   pasangTanda($('lembar'), kerja);
-  const T = TINGKAT[kasus.tingkat], n = kerja.tandai.size;
-  $('mejaHitung').textContent = T.beritahuJumlah ? `${n} ditandai, cari ${kasus.anomali.length} kesalahan` : `${n} ditandai`;
-  $('bawahTemuanTeks').textContent = `Temuan (${n})`;
+  const n = kerja.temuan.length;
+  $('mejaHitung').textContent = `${n} anomali dicatat` + (TINGKAT[kasus.tingkat].beritahuJumlah ? `, cari ${kasus.anomali.length}` : '');
+  $('bawahTemuanTeks').textContent = `Anomali (${n})`;
   $('tombolSubmit').disabled = n === 0;
   pasangCincin();
 }
@@ -262,6 +285,7 @@ function segarkan(){
 function tekanKomponen(k, x, y){
   const kunci = k.dataset.kunci, p = k.closest('.dba-panel-lembar');
   if(banding && p && +p.dataset.panel !== panelAktif){ panelAktif = +p.dataset.panel; tandaiPanel(); }
+  if(modeBukti) return tambahAtauLepas(kunci);
   if(alat === 'sorot') return sorot(kunci, kerja.sorot[kunci] === atur.warna ? null : atur.warna);
   if(alat === 'cek') return tandaCek(kunci);
   if(alat === 'hapus'){ if(!kerja.sorot[kunci] && !kerja.cek.has(kunci)) return; delete kerja.sorot[kunci]; kerja.cek.delete(kunci); Suara.bunyi('hapus'); return usai(); }
@@ -270,29 +294,65 @@ function tekanKomponen(k, x, y){
 function usai(){ segarkan(); simpanKerja(); gambarSamping(); gambarDaftar(); }
 function sorot(kunci, warna){ if(warna) kerja.sorot[kunci] = warna; else delete kerja.sorot[kunci]; Suara.bunyi(warna ? 'sorot' : 'hapus'); usai(); if(warna) kejadian({ jenis: 'sorot', id: kunci }); }
 function tandaCek(kunci){ const ada = kerja.cek.has(kunci); ada ? kerja.cek.delete(kunci) : kerja.cek.add(kunci); Suara.bunyi(ada ? 'hapus' : 'cek'); usai(); }
-function tandaiAnomali(kunci){
-  const ada = kerja.tandai.has(kunci);
-  ada ? kerja.tandai.delete(kunci) : kerja.tandai.add(kunci);
-  Suara.bunyi(ada ? 'hapus' : 'stempel'); usai();
-  if(!ada){ const a = anomaliDari(kasus, kunci); kejadian({ jenis: 'tandai', id: kunci, anomali: a && a.id }); }
+
+/*
+  Temuan dan buktinya.
+
+  Satu temuan adalah satu anomali menurut pemain, dan boleh didukung beberapa
+  baris. Yang mengelompokkan selalu pemain. Kalau game menggabungkannya sendiri,
+  pemain langsung tahu bahwa tebakannya benar.
+*/
+const temuanDari = (kunci) => kerja.temuan.find(t => t.bukti.includes(kunci)) || null;
+const nomorTemuan = (t) => kerja.temuan.indexOf(t) + 1;
+
+// tujuan: sebuah temuan, 'baru' untuk temuan baru, atau null untuk melepas.
+function tempatkan(kunci, tujuan){
+  const asal = temuanDari(kunci);
+  if(asal) asal.bukti = asal.bukti.filter(x => x !== kunci);
+  if(tujuan === 'baru') kerja.temuan.push({ bukti: [kunci] });
+  else if(tujuan) tujuan.bukti.push(kunci);
+  kerja.temuan = kerja.temuan.filter(t => t.bukti.length);
+  if(modeBukti && !kerja.temuan.includes(modeBukti)) aturModeBukti(null); else if(modeBukti) aturModeBukti(modeBukti);
+  Suara.bunyi(tujuan ? 'stempel' : 'hapus'); usai();
+  kejadian({ jenis: 'ubah', id: kunci });
+  if(tujuan === 'baru' && !kasus.tuntunan && !atur.tahuBukti) jelaskanBukti();
+}
+
+function aturModeBukti(t){
+  modeBukti = t;
+  $('spandukBukti').hidden = !t; $('layarMeja').classList.toggle('mode-bukti', !!t);
+  if(t) $('spandukTeks').textContent = `Menambah bukti untuk Anomali ${nomorTemuan(t)}. Klik baris di dokumen mana pun.`;
+}
+function tambahAtauLepas(kunci){ tempatkan(kunci, modeBukti.bukti.includes(kunci) ? null : modeBukti); }
+
+// Penjelasan sekali saja untuk pemain yang melewati tutorial.
+function jelaskanBukti(){
+  $('pemanduTeks').textContent = 'Anomali pertama tercatat. Kalau ada baris lain yang menunjukkan masalah yang sama, tambahkan sebagai bukti untuk Anomali 1, bukan sebagai anomali baru. Satu bukti saja sebenarnya sudah cukup.';
+  $('pemanduMengerti').hidden = false; $('pemandu').hidden = false; Suara.gumam(430);
 }
 
 let asalMenu = null;
 function bukaMenu(k, x, y){
-  const kunci = k.dataset.kunci, info = komponen.get(kunci), m = $('menuAksi'), ada = kerja.tandai.has(kunci);
+  const kunci = k.dataset.kunci, info = komponen.get(kunci), m = $('menuAksi'), asal = temuanDari(kunci), lain = kerja.temuan.filter(t => t !== asal);
   tutupMenu(); asalMenu = k; k.classList.add('terpilih'); Suara.bunyi('klik');
   const angka = angkaKomponen(info);
   const catatan = el('textarea', { id: 'isiCatatan', rows: '2', maxlength: '240', placeholder: 'Catatan untuk diri sendiri', 'aria-label': 'Catatan untuk baris ini' });
   catatan.value = kerja.catatan[kunci] || '';
   catatan.addEventListener('input', () => { const t = catatan.value.trim(); if(t) kerja.catatan[kunci] = t; else delete kerja.catatan[kunci]; pasangTanda($('lembar'), kerja); simpanKerja(); });
   catatan.addEventListener('change', () => { gambarSamping(); });
-  m.replaceChildren(
+  m.replaceChildren(...[
     el('div', { kelas: 'dba-menu-kepala' }, el('p', {}, el('small', {}, info.dokumen.nama), namaKomponen(info)), el('button', { type: 'button', kelas: 'dba-ikon-tombol', 'aria-label': 'Tutup', saat: { click: () => tutupMenu(true) } }, ikon('ik-tutup'))),
-    el('button', { type: 'button', kelas: 'dba-tombol bahaya', id: 'menuTandai', saat: { click: () => { tandaiAnomali(kunci); tutupMenu(true); } } }, ikon('ik-bendera'), ada ? 'Batalkan tanda anomali' : 'Tandai sebagai anomali'),
+    asal ? el('p', { kelas: 'dba-status-bukti' }, `Bukti untuk Anomali ${nomorTemuan(asal)}`) : null,
+    asal ? el('div', { kelas: 'dba-aksi' },
+        el('button', { type: 'button', kelas: 'dba-tombol kecil', id: 'menuTandai', saat: { click: () => { tempatkan(kunci, null); tutupMenu(true); } } }, 'Batalkan tanda'),
+        asal.bukti.length > 1 ? el('button', { type: 'button', kelas: 'dba-tombol kecil', saat: { click: () => { tempatkan(kunci, 'baru'); tutupMenu(true); } } }, 'Jadikan anomali baru') : null)
+      : el('button', { type: 'button', kelas: 'dba-tombol bahaya', id: 'menuTandai', saat: { click: () => { tempatkan(kunci, 'baru'); tutupMenu(true); } } }, ikon('ik-bendera'), lain.length ? 'Tandai sebagai anomali baru' : 'Tandai sebagai anomali'),
+    lain.length ? el('div', { kelas: 'dba-gabung', id: 'menuGabung' }, el('p', {}, asal ? 'Salah tempat? Pindahkan buktinya.' : 'Masalahnya sama dengan yang sudah dicatat? Jadikan bukti tambahan.'),
+        lain.map(t => el('button', { type: 'button', saat: { click: () => { tempatkan(kunci, t); tutupMenu(true); } } }, el('b', {}, `${asal ? 'Pindahkan' : 'Tambahkan'} ke Anomali ${nomorTemuan(t)}`), el('small', {}, namaKomponen(komponen.get(t.bukti[0])))))) : null,
     el('div', { kelas: 'dba-menu-baris', id: 'menuSorot' }, el('span', {}, 'Highlight'), Object.entries(WARNA).map(([w, n]) => el('button', { type: 'button', kelas: 'dba-cat ' + w, 'aria-label': n, 'aria-pressed': String(kerja.sorot[kunci] === w), saat: { click: () => { atur.warna = w; simpanAtur(); sorot(kunci, kerja.sorot[kunci] === w ? null : w); gambarAlat(); tutupMenu(true); } } })),
       el('button', { type: 'button', kelas: 'dba-kecil', saat: { click: () => { tandaCek(kunci); tutupMenu(true); } } }, ikon('ik-cek'), kerja.cek.has(kunci) ? 'Batal cek' : 'Sudah dicek')),
     angka.length ? el('div', { kelas: 'dba-menu-baris' }, el('span', {}, 'Ke kalkulator'), angka.map(a => el('button', { type: 'button', kelas: 'dba-kecil', saat: { click: () => { kirimAngka(a); tutupMenu(true); } } }, a))) : null,
-    catatan);
+    catatan].filter(Boolean));
   m.hidden = false;
   // Di layar kecil menunya menjadi lembar bawah, jadi tidak perlu dihitung.
   if(innerWidth > 820){
@@ -302,6 +362,7 @@ function bukaMenu(k, x, y){
   } else m.style.left = m.style.top = '';
   $('menuTandai').focus({ preventScroll: true });
   kejadian({ jenis: 'klik', id: kunci });
+  pasangCincin();
 }
 function tutupMenu(kembali){
   const m = $('menuAksi'); if(m.hidden) return;
@@ -323,7 +384,7 @@ function gambarAlat(){
   $('alatPetunjuk').disabled = kerja.petunjuk >= kasus.petunjuk.length;
   $('layarMeja').style.setProperty('--dba-huruf', (1 + atur.huruf * 0.08).toFixed(2));
 }
-function pilihAlat(a){ alat = a; tutupMenu(); Suara.bunyi('klik'); gambarAlat(); }
+function pilihAlat(a){ alat = a; tutupMenu(); if(modeBukti){ aturModeBukti(null); gambarSamping(); } Suara.bunyi('klik'); gambarAlat(); }
 
 async function mintaPetunjuk(){
   if(!await tanya('Telepon senior Anda?', `Anda akan mendapat satu petunjuk. Skor akhir dikurangi ${HARGA_PETUNJUK} poin.`, 'Telepon', 'Batal')) return;
@@ -341,19 +402,23 @@ function kirimAngka(a){
 function gambarSamping(){
   const tab = (id, nama) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(tabSamping === id), saat: { click: () => { tabSamping = id; gambarSamping(); gambarAlat(); } } }, nama);
   const isi = { temuan: isiTemuan, catatan: isiCatatan, kalkulator: isiKalkulator }[tabSamping]();
-  $('samping').replaceChildren(el('div', { kelas: 'dba-tab', role: 'tablist' }, tab('temuan', `Temuan (${kerja.tandai.size})`), tab('catatan', 'Catatan'), tab('kalkulator', 'Kalkulator')), el('div', { kelas: 'dba-isi-tab' }, isi));
+  $('samping').replaceChildren(el('div', { kelas: 'dba-tab', role: 'tablist' }, tab('temuan', `Anomali (${kerja.temuan.length})`), tab('catatan', 'Catatan'), tab('kalkulator', 'Kalkulator')), el('div', { kelas: 'dba-isi-tab' }, isi));
 }
 function barisDaftar(kunci, tambahan, hapus){
   const info = komponen.get(kunci);
   return el('li', {}, el('button', { type: 'button', kelas: 'dba-lompat', saat: { click: () => { tutupLaci(); lompatKe(kunci); } } }, el('small', {}, info.dokumen.nama), namaKomponen(info), tambahan ? el('q', {}, tambahan) : null),
-    hapus ? el('button', { type: 'button', kelas: 'dba-ikon-tombol', 'aria-label': 'Batalkan tanda ' + namaKomponen(info), saat: { click: hapus } }, ikon('ik-tutup')) : null);
+    hapus ? el('button', { type: 'button', kelas: 'dba-ikon-tombol', 'aria-label': 'Lepas bukti ' + namaKomponen(info), saat: { click: hapus } }, ikon('ik-tutup')) : null);
 }
 function isiTemuan(){
   const p = kasus.petunjuk.slice(0, kerja.petunjuk);
   return [
     p.length ? el('div', { kelas: 'dba-petunjuk' }, el('h3', {}, 'Petunjuk dari senior'), p.map(t => el('p', {}, t))) : null,
-    kerja.tandai.size ? el('ul', { kelas: 'dba-temuan' }, [...kerja.tandai].map(k => barisDaftar(k, kerja.catatan[k], () => tandaiAnomali(k))))
-      : el('p', { kelas: 'dba-kosong' }, 'Belum ada temuan. Klik satu baris di dokumen, lalu pilih Tandai sebagai anomali.'),
+    kerja.temuan.length ? kerja.temuan.map((t, i) => el('section', { kelas: 'dba-anomali' + (modeBukti === t ? ' aktif' : '') },
+        el('h3', {}, `Anomali ${i + 1}`, el('span', {}, `${t.bukti.length} bukti`)),
+        el('ul', {}, t.bukti.map(k => barisDaftar(k, kerja.catatan[k], () => tempatkan(k, null)))),
+        el('button', { type: 'button', kelas: 'dba-tambah-bukti', 'aria-pressed': String(modeBukti === t), saat: { click: () => { aturModeBukti(modeBukti === t ? null : t); Suara.bunyi('klik'); gambarSamping(); if(modeBukti) tutupLaci(); } } }, modeBukti === t ? 'Selesai menambah bukti' : 'Tambah bukti')))
+      : el('p', { kelas: 'dba-kosong' }, 'Belum ada anomali. Klik satu baris di dokumen, lalu pilih Tandai sebagai anomali.'),
+    el('p', { kelas: 'dba-info-bukti' }, 'Satu anomali boleh didukung satu bukti atau lebih, dari dokumen mana pun. Baris yang menunjukkan masalah yang sama cukup dicatat sebagai satu anomali.'),
   ];
 }
 function isiCatatan(){
@@ -403,27 +468,45 @@ function tutupLaci(){ delete $('ruang').dataset.laci; }
    5. Tuntunan tutorial
    ============================================================ */
 
+const anomaliTemuan = (t) => new Set(t.bukti.map(k => (anomaliDari(kasus, k) || {}).id).filter(Boolean));
+
+// Syarat langkah dibaca dari keadaan meja, jadi urutan kerja pemain bebas.
+function sudahBeres(w){
+  if(w.jenis === 'buka') return panel[panelAktif] === w.id;
+  if(w.jenis === 'tandai') return kerja.temuan.some(t => { const a = anomaliTemuan(t); return a.has(w.anomali) && a.size === 1; });
+  if(w.jenis === 'gabung') return kerja.temuan.some(t => t.bukti.filter(k => (anomaliDari(kasus, k) || {}).id === w.anomali).length > 1);
+  return false;
+}
+// Langkah bisa punya bentuk lain kalau pemain memulai dari baris yang berbeda.
+function langkahKini(){
+  const L = kasus && kasus.tuntunan && kasus.tuntunan[langkahTuntunan];
+  return L && L.lain && temuanDari(L.lain.bila) ? { ...L, ...L.lain } : L;
+}
 function majuTuntunan(){
+  if(langkahTuntunan >= 0 && kasus.tuntunan[langkahTuntunan].tunggu.jenis === 'gabung' && !atur.tahuBukti){ atur.tahuBukti = true; simpanAtur(); }
   langkahTuntunan++;
-  const L = kasus.tuntunan[langkahTuntunan];
+  const L = langkahKini();
   if(!L){ $('pemandu').hidden = true; pasangCincin(); return; }
-  const w = L.tunggu;
-  const sudah = (w.jenis === 'tandai' && [...kerja.tandai].some(k => (anomaliDari(kasus, k) || {}).id === w.anomali)) || (w.jenis === 'buka' && panel[panelAktif] === w.id);
-  if(sudah) return majuTuntunan();
-  $('pemanduTeks').textContent = L.teks; $('pemandu').hidden = false; Suara.gumam(430);
+  if(sudahBeres(L.tunggu)) return majuTuntunan();
+  const terpisah = L.tunggu.jenis === 'gabung' && kerja.temuan.filter(t => anomaliTemuan(t).has(L.tunggu.anomali)).length > 1;
+  $('pemanduTeks').textContent = terpisah ? L.keliru : L.teks; $('pemanduMengerti').hidden = true; $('pemandu').hidden = false; Suara.gumam(430);
   pasangCincin();
 }
 function kejadian(k){
   if(!kasus.tuntunan || langkahTuntunan < 0) return;
-  const L = kasus.tuntunan[langkahTuntunan]; if(!L) return;
+  const L = langkahKini(); if(!L) return;
   const w = L.tunggu;
-  if(w.jenis === k.jenis && (!w.id || w.id === k.id) && (!w.anomali || w.anomali === k.anomali)) return majuTuntunan();
+  if((w.jenis === k.jenis && (!w.id || w.id === k.id)) || sudahBeres(w)) return majuTuntunan();
+  if(k.jenis !== 'ubah') return;
   // Pemain yang mendahului tuntunan tidak ditahan di langkah lama.
-  if(k.jenis === 'tandai' && k.anomali){ const i = kasus.tuntunan.findIndex((x, n) => n > langkahTuntunan && x.tunggu.anomali === k.anomali); if(i > 0){ langkahTuntunan = i; majuTuntunan(); } }
+  if(!['tandai', 'gabung'].includes(w.jenis)){
+    const i = kasus.tuntunan.findIndex((x, n) => n > langkahTuntunan && x.tunggu.jenis === 'tandai');
+    if(i > 0 && sudahBeres(kasus.tuntunan[i].tunggu)){ langkahTuntunan = i; majuTuntunan(); }
+  } else if(L.keliru && temuanDari(k.id) && (anomaliDari(kasus, k.id) || {}).id === w.anomali){ $('pemanduTeks').textContent = L.keliru; Suara.gumam(430); }
 }
 function pasangCincin(){
   for(const c of document.querySelectorAll('.dba-cincin')) c.classList.remove('dba-cincin');
-  const L = kasus && kasus.tuntunan && kasus.tuntunan[langkahTuntunan]; if(!L || !L.sorot || $('layarMeja').hidden) return;
+  const L = langkahKini(); if(!L || !L.sorot || $('layarMeja').hidden) return;
   const S = L.sorot, tambah = (e) => e && e.classList.add('dba-cincin');
   if(S.pilih) tambah(document.querySelector(S.pilih));
   if(S.komponen){ const k = $('lembar').querySelector(`[data-kunci="${S.komponen}"]`); if(k) tambah(k); else tunjukDokumen(S.komponen.split('.')[0]); }
@@ -437,11 +520,13 @@ function pasangCincin(){
 
 async function submit(){
   tutupMenu();
-  const belum = kasus.dokumen.length - kerja.dibaca.size;
-  if(!await tanya('Serahkan laporan?', `Anda menandai ${kerja.tandai.size} baris sebagai anomali.` + (belum ? ` Masih ada ${belum} dokumen yang belum dibuka.` : ' Semua dokumen sudah dibuka.') + ' Setelah diserahkan, laporan tidak bisa diubah.', 'Submit report', 'Periksa lagi')) return;
+  const belum = kasus.dokumen.length - kerja.dibaca.size, n = kerja.temuan.length, total = kasus.anomali.length;
+  const banding = !TINGKAT[kasus.tingkat].beritahuJumlah || n === total ? '' : n < total ? ` Di kasus ini ada ${total} anomali, jadi masih ada yang belum dicatat.` : ` Di kasus ini hanya ada ${total} anomali. Periksa lagi, mungkin ada bukti yang seharusnya digabung.`;
+  if(!await tanya('Serahkan laporan?', `Anda melaporkan ${n} anomali dengan ${kerja.temuan.flatMap(t => t.bukti).length} bukti.${banding}` + (belum ? ` Masih ada ${belum} dokumen yang belum dibuka.` : ''), 'Submit report', 'Periksa lagi')) return;
   kejadian({ jenis: 'submit' });
   clearInterval(jamKerja);
-  const H = nilai(kasus, kerja.tandai, kerja.petunjuk), lama = await KafbeStorage.getBest(idSkor(stage));
+  aturModeBukti(null);
+  const H = nilai(kasus, kerja.temuan.map(t => t.bukti), kerja.petunjuk), lama = await KafbeStorage.getBest(idSkor(stage));
   if(H.skor > lama) await KafbeStorage.setBest(idSkor(stage), H.skor);
   simpan(KUNCI_KERJA, null);
   $('pemandu').hidden = true; langkahTuntunan = -1;
@@ -456,15 +541,20 @@ async function submit(){
 
 function gambarHasil(H, lama){
   const berikut = STAGE_SIAP[STAGE_SIAP.indexOf(stage) + 1], menit = Math.floor(kerja.detik / 60), detik = kerja.detik % 60;
-  const lokasi = (kunci) => kunci.map(k => { const i = komponen.get(k); return `${i.dokumen.nama}: ${namaKomponen(i)}`; });
+  const sebut = (k) => `${komponen.get(k).dokumen.nama}: ${namaKomponen(komponen.get(k))}`;
+  const deret = (n) => n.map(x => 'Anomali ' + x).join(' dan ');
   const kartu = (t, terbuka) => {
-    const A = t.anomali, ketemu = t.lewat.length > 0;
-    return el('li', { kelas: ketemu ? 'benar' : 'terlewat' }, el('span', { kelas: 'dba-cap' }, ketemu ? 'Ditemukan' : 'Terlewat'),
-      ketemu || terbuka ? [el('h4', {}, A.judul), el('p', {}, A.penjelasan), el('p', { kelas: 'dba-istilah' }, A.istilah), el('p', { kelas: 'dba-lokasi-bukti' }, 'Bisa dilihat di ' + [...new Set(A.terima.map(k => komponen.get(k).dokumen.nama))].join(', ') + '.')]
+    const A = t.anomali, ketemu = t.bukti.length > 0, campur = H.tercampur.filter(x => t.nomor.includes(x.nomor)).map(x => x.nomor);
+    return el('li', { kelas: ketemu ? 'benar' : 'terlewat' }, el('span', { kelas: 'dba-cap' }, ketemu ? `Ditemukan, ${deret(t.nomor)} di laporan Anda` : 'Terlewat'),
+      ketemu || terbuka ? [el('h4', {}, A.judul), el('p', {}, A.penjelasan), el('p', { kelas: 'dba-istilah' }, A.istilah),
+          ketemu ? el('div', { kelas: 'dba-bukti-anda' }, el('b', {}, 'Bukti Anda'), el('ul', {}, t.bukti.map(k => el('li', {}, sebut(k))))) : null,
+          t.nomor.length > 1 ? el('p', { kelas: 'dba-saran' }, `Anda mencatatnya terpisah sebagai ${deret(t.nomor)}. Masalahnya sama, jadi dihitung satu anomali. Lain kali gabungkan sebagai bukti.`) : null,
+          campur.length ? el('p', { kelas: 'dba-saran' }, `${deret(campur)} di laporan Anda memuat lebih dari satu masalah. Sebaiknya dipisah menjadi anomali sendiri.`) : null,
+          el('p', { kelas: 'dba-lokasi-bukti' }, 'Bisa dilihat di ' + [...new Set(A.terima.map(k => komponen.get(k).dokumen.nama))].join(', ') + '.')]
         : [el('h4', {}, 'Satu anomali belum ditemukan'), el('p', {}, A.arah)]);
   };
   const daftar = el('ul', { kelas: 'dba-jawaban' });
-  const isiDaftar = (terbuka) => daftar.replaceChildren(...H.temuan.map(t => kartu(t, terbuka)));
+  const isiDaftar = (terbuka) => daftar.replaceChildren(...H.anomali.map(t => kartu(t, terbuka)));
   isiDaftar(H.lulus);
   // Kalau belum lulus, jawabannya tidak langsung dibuka supaya masih ada
   // alasan untuk mencoba lagi. Yang ditampilkan hanya arah pencariannya.
@@ -475,7 +565,7 @@ function gambarHasil(H, lama){
     el('header', { kelas: H.lulus ? 'lulus' : 'gagal' },
       el('p', { kelas: 'dba-atas-judul' }, `${kasus.nomor ? 'Stage ' + kasus.nomor : 'Tutorial'}, ${kasus.klien}`),
       el('h2', {}, kasus.akhir[H.lulus ? 'sukses' : 'gagal'].judul),
-      el('div', { kelas: 'dba-skor' }, el('div', { kelas: 'dba-lingkar', style: `--n:${H.skor}`, role: 'img', 'aria-label': `Skor ${H.skor} persen` }, el('b', {}, H.skor + '%')),
+      el('div', { kelas: 'dba-skor' }, el('div', { kelas: 'dba-lingkar', style: `--n:${H.skor}`, role: 'img', 'aria-label': `Skor ${H.skor} persen` }, el('b', {}, H.skor + '%')), gambarBintang(bintang(H.skor)),
         el('div', { kelas: 'dba-angka' }, angka(H.benar, `benar dari ${H.jumlah}`, 'benar'), angka(H.salah.length, 'salah tandai', 'salah'), angka(H.terlewat, 'terlewat'), angka(`${menit}:${String(detik).padStart(2, '0')}`, 'waktu audit'))),
       el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : 'Anda menyelesaikan semua stage yang tersedia. Stage baru akan ditambahkan.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.petunjuk ? ` Petunjuk mengurangi ${kerja.petunjuk * HARGA_PETUNJUK} poin.` : ''),
       el('div', { kelas: 'dba-aksi' },
@@ -483,7 +573,9 @@ function gambarHasil(H, lama){
         el('button', { type: 'button', kelas: 'dba-tombol' + (H.lulus ? '' : ' emas'), saat: { click: () => mulai(stage, false) } }, 'Ulangi audit'),
         el('button', { type: 'button', kelas: 'dba-tombol', saat: { click: keMenu } }, 'Kembali ke menu'))),
     el('section', {}, el('h3', {}, 'Anomali di kasus ini'), daftar, bukaJawaban),
-    H.salah.length ? el('section', {}, el('h3', {}, 'Yang sebenarnya wajar'), el('ul', { kelas: 'dba-jawaban' }, H.salah.map(k => el('li', { kelas: 'salah' }, el('span', { kelas: 'dba-cap' }, 'Salah tandai'), el('h4', {}, lokasi([k])[0]), el('p', {}, kasus.wajar[k] || 'Baris ini sudah sesuai dengan dokumen lain dan bukan bagian dari anomali.'))))) : null));
+    H.salah.length ? el('section', {}, el('h3', {}, 'Yang sebenarnya wajar'), el('ul', { kelas: 'dba-jawaban' }, H.salah.map(x => el('li', { kelas: 'salah' }, el('span', { kelas: 'dba-cap' }, x.terselip ? `Bukti keliru di Anomali ${x.nomor}` : `Anomali ${x.nomor}, salah tandai`),
+      x.bukti.map(k => [el('h4', {}, sebut(k)), el('p', {}, kasus.wajar[k] || 'Baris ini sudah sesuai dengan dokumen lain dan bukan bagian dari anomali.')]).flat())))) : null,
+    H.kurang.length ? el('section', {}, el('h3', {}, 'Terkait, tetapi belum cukup'), el('ul', { kelas: 'dba-jawaban' }, H.kurang.map(x => el('li', { kelas: 'terlewat' }, el('span', { kelas: 'dba-cap' }, `Anomali ${x.nomor}, tidak mengurangi skor`), x.bukti.map(k => el('h4', {}, sebut(k))), el('p', {}, 'Baris ini ikut terdampak, tetapi tidak menunjukkan masalahnya secara langsung. Cari baris yang menjadi sumbernya.'))))) : null));
 }
 
 /* ============================================================
@@ -516,6 +608,8 @@ function sambungkan(){
   $('pindahSimple').addEventListener('click', () => { atur.mode = 'simple'; simpanAtur(); pasangPilihanMode(); $('adeganLewati').click(); });
   $('tombolKeluar').addEventListener('click', () => { simpanKerja(); tutupMenu(); keMenu(); });
   $('tombolSubmit').addEventListener('click', submit);
+  $('spandukSelesai').addEventListener('click', () => { aturModeBukti(null); gambarSamping(); });
+  $('pemanduMengerti').addEventListener('click', () => { atur.tahuBukti = true; simpanAtur(); $('pemandu').hidden = true; });
   $('alatUtama').addEventListener('click', (e) => { const b = e.target.closest('[data-alat]'); if(b) pilihAlat(b.dataset.alat); });
   $('alatBanding').addEventListener('click', () => aturBanding(!banding));
   $('alatKalkulator').addEventListener('click', () => { const buka = tabSamping !== 'kalkulator' || $('ruang').dataset.laci !== 'samping' && innerWidth <= 1100; tabSamping = buka ? 'kalkulator' : 'temuan'; gambarSamping(); gambarAlat(); buka ? bukaLaci('samping') : tutupLaci(); Suara.bunyi('klik'); });
@@ -535,7 +629,7 @@ function sambungkan(){
   });
   document.addEventListener('keydown', (e) => {
     if($('game').hidden || $('layarMeja').hidden || $('tanya').open) return;
-    if(e.key === 'Escape'){ tutupMenu(true); $('hasilCari').hidden = true; tutupLaci(); return; }
+    if(e.key === 'Escape'){ tutupMenu(true); if(modeBukti){ aturModeBukti(null); gambarSamping(); } $('hasilCari').hidden = true; tutupLaci(); return; }
     if(e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
     const aksi = { 1: () => pilihAlat('pilih'), 2: () => pilihAlat('sorot'), 3: () => pilihAlat('cek'), 4: () => pilihAlat('hapus'), b: () => innerWidth > 820 && aturBanding(!banding), k: () => $('alatKalkulator').click(), '/': () => $('inputCari').focus() }[e.key.toLowerCase()];
     if(aksi){ e.preventDefault(); aksi(); }

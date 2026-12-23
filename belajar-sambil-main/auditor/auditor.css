@@ -1,5 +1,5 @@
 /* ============================================================
-   Di Balik Angka
+   Menjadi Auditor
    Menu memakai gaya situs biasa. Begitu stage dimulai, permainan menempati
    seluruh layar: meja kerja gelap dengan dokumen putih di atasnya.
    Titik henti: 1100 piksel untuk panel samping, 820 piksel untuk smartphone.
@@ -51,42 +51,97 @@
 
 /* ============================================================
    1. MENU
+   Layar utama game: sampul di atas, lalu deretan stage bergambar.
    ============================================================ */
-.dba-panel{margin-top:28px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);}
-.dba-menu h2{font-size:1.3rem;}
-.dba-mode{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; margin-top:16px; max-width:920px;}
-.dba-mode label{display:flex; gap:12px; padding:16px 18px; border:1.5px solid var(--line-kuat); border-radius:var(--radius-md); cursor:pointer;}
-.dba-mode label:has(input:checked){border-color:var(--biru); background:var(--biru-latar);}
+.dba-menu{display:block; background:var(--meja-tua); color:var(--meja-teks);}
+.dba-menu h1, .dba-menu h2, .dba-menu h3{color:var(--surface);}
+.dba-menu h2{font-size:1.45rem;}
+.dba-sampul{position:relative; isolation:isolate; padding:28px 0 clamp(32px, 4vw, 56px); background:var(--meja-tua);}
+.dba-sampul::before{content:''; position:absolute; inset:0; z-index:-2; background:url(gambar/sampul.webp) 100% 42% / cover no-repeat;}
+.dba-sampul::after{content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, var(--meja-tua) 8%, rgba(25,38,64,0.9) 38%, rgba(25,38,64,0.12) 72%), linear-gradient(0deg, var(--meja-tua), transparent 34%);}
+.dba-menu .back-link{color:var(--meja-teks);}
+.dba-judul{max-width:560px; margin-top:clamp(28px, 5vw, 76px);}
+.dba-judul h1{font-size:clamp(2.3rem, 5vw, 4rem); line-height:1.05; letter-spacing:-0.03em;}
+.dba-judul p{margin:16px 0 26px; font-size:1.08rem; line-height:1.6; color:var(--meja-teks);}
+.dba-tamat{max-width:480px; margin:0; font-weight:600; line-height:1.6;}
+.dba-jenjang{display:flex; flex-wrap:wrap; gap:8px 0; margin:34px 0 0; padding:0; list-style:none; font-size:0.92rem; font-weight:600;}
+.dba-jenjang li{position:relative; display:flex; align-items:center; gap:9px; padding-right:44px; color:var(--meja-samar);}
+.dba-jenjang li:not(:last-child)::after{content:''; position:absolute; right:12px; top:50%; width:20px; height:2px; background:var(--meja-garis);}
+.dba-jenjang span{display:grid; place-items:center; width:24px; height:24px; font-size:0.86rem; border:2px solid var(--meja-garis); border-radius:50%; background:var(--meja-tua);}
+.dba-jenjang .kini{color:var(--surface);} .dba-jenjang .kini span{border-color:var(--gold); background:radial-gradient(var(--gold) 34%, var(--meja-tua) 40%);}
+.dba-jenjang .selesai{color:var(--meja-teks);} .dba-jenjang .selesai span{border-color:var(--gold); background:var(--gold); color:var(--owl-dark2);}
+
+.dba-isi-menu{padding-block:12px 64px;}
+.dba-pengaturan{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding:12px 14px; background:var(--meja); border:1px solid var(--meja-garis); border-radius:var(--radius-lg);}
+.dba-mode{display:flex; flex-wrap:wrap; gap:8px;}
+.dba-mode label{display:flex; gap:10px; padding:10px 14px; border:1.5px solid transparent; border-radius:var(--radius-md); cursor:pointer;}
+.dba-mode label:hover{background:var(--meja-muda);}
+.dba-mode label:has(input:checked){border-color:var(--gold); background:var(--meja-muda);}
 .dba-mode label:has(input:disabled){opacity:.6; cursor:not-allowed;}
-.dba-mode input{width:18px; height:18px; margin:3px 0 0; accent-color:var(--biru); flex:none;}
-.dba-mode b{color:var(--owl-dark2);}
-.dba-mode i{font-style:normal; font-size:0.76rem; font-weight:700; padding:2px 8px; margin-left:4px; border-radius:var(--radius-sm); background:var(--baik-latar); color:var(--baik);}
-.dba-mode small{display:block; margin-top:4px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft);}
-.dba-suara{display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:16px;}
-.dba-suara label{display:flex; align-items:center; gap:8px; min-height:32px; font-size:0.94rem; cursor:pointer;}
-.dba-suara input{width:18px; height:18px; accent-color:var(--biru);}
-.dba-menu > section + section{margin-top:44px; scroll-margin-top:calc(var(--tinggi-nav) + 20px);}
+.dba-mode input, .dba-suara input{width:18px; height:18px; flex:none; accent-color:var(--gold);} .dba-mode input{margin:3px 0 0;}
+.dba-mode i{font-style:normal; font-size:0.76rem; font-weight:700; padding:2px 8px; margin-left:4px; border-radius:var(--radius-sm); background:var(--gold); color:var(--owl-dark2);}
+.dba-mode small{display:block; margin-top:2px; font-size:0.86rem; line-height:1.5; color:var(--meja-samar);}
+.dba-suara{display:flex; flex-wrap:wrap; gap:6px 22px; padding:0 8px;}
+.dba-suara label{display:flex; align-items:center; gap:8px; min-height:36px; font-size:0.94rem; cursor:pointer;}
+.dba-kepala-stage{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 20px; margin-top:40px;}
+.dba-kepala-stage p{margin:0; font-size:0.96rem; font-weight:600; color:var(--meja-samar);}
 #judulStage{scroll-margin-top:calc(var(--tinggi-nav) + 24px);}
-.dba-tingkat{margin-top:24px;}
-.dba-tingkat h3{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; font-size:1.08rem;}
-.dba-tingkat h3 span{font-size:0.9rem; font-weight:500; color:var(--ink-soft);}
-.dba-kisi{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:12px;}
-.dba-stage{display:flex; flex-direction:column; gap:6px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);}
-.dba-stage.kunci{background:var(--bg-deep);}
-.dba-stage p{margin:0; font-size:0.93rem; line-height:1.55; color:var(--ink-soft);}
-.dba-stage h4{font-size:1.1rem; line-height:1.3; margin:0; color:var(--owl-dark2);}
-.dba-stage .dba-nomor{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; font-size:0.86rem; font-weight:700; color:var(--biru);}
-.dba-stage .dba-nomor b{color:var(--hati);}
-.dba-stage .dba-nomor b.lulus{color:var(--baik);}
-.dba-stage .dba-klien{font-weight:600; color:var(--ink);}
-.dba-stage .dba-aksi, .dba-stage .dba-terkunci{margin-top:auto; padding-top:12px;}
-.dba-stage .dba-terkunci{display:flex; align-items:center; gap:8px; font-weight:600;}
-.dba-nanti{display:grid; place-items:center; margin:0; padding:20px; text-align:center; font-size:0.93rem; color:var(--ink-soft); border:1px dashed var(--line-kuat); border-radius:var(--radius-lg);}
-.dba-cara{margin-top:40px; padding:16px 20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);}
-.dba-cara summary{font-weight:700; cursor:pointer; color:var(--owl-dark2);}
-.dba-cara p{max-width:var(--lebar-baca); line-height:1.65; margin:12px 0 0;}
-.dba-fiktif{margin-top:20px; font-size:0.9rem; line-height:1.6; color:var(--ink-soft); max-width:var(--lebar-baca);}
-@media (max-width:900px){ .dba-kisi, .dba-mode{grid-template-columns:minmax(0,1fr);} }
+
+.dba-kisi{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; margin:18px 0 0; padding:0; list-style:none;}
+.dba-stage{display:flex; flex-direction:column; overflow:hidden; background:var(--meja); border:1px solid var(--meja-garis); border-radius:var(--radius-lg); transition:transform .18s, border-color .18s, box-shadow .18s;}
+.dba-stage.buka:hover, .dba-stage.buka:focus-within{transform:translateY(-4px); border-color:var(--gold); box-shadow:0 18px 36px -20px rgba(0,0,0,0.8);}
+.dba-gambar{position:relative; overflow:hidden; aspect-ratio:16/9; background:var(--meja-muda);}
+.dba-gambar img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s;}
+.dba-stage.buka:hover img{transform:scale(1.05);}
+.dba-stage.kunci img{filter:brightness(0.5) saturate(0.6);} .dba-stage.nanti img{filter:brightness(0.38) grayscale(0.85);}
+.dba-level{position:absolute; top:10px; left:10px; padding:4px 10px; font-size:0.8rem; font-weight:700; border-radius:var(--radius-sm); color:var(--surface); background:var(--biru);}
+.dba-level.intern{background:var(--baik);} .dba-level.junior{background:var(--gold); color:var(--owl-dark2);} .dba-level.senior{background:var(--bahaya);}
+.dba-stage.nanti .dba-level{background:var(--meja-muda); color:var(--meja-teks);}
+.dba-gembok{position:absolute; inset:0; display:grid; place-items:center; font-size:2.1rem; color:var(--surface);}
+.dba-bintang{display:inline-flex; gap:3px; font-size:1.15rem; color:var(--gold);}
+.dba-bintang .penuh{fill:currentColor;} .dba-bintang .ikon:not(.penuh){opacity:.75;}
+.dba-gambar .dba-bintang{position:absolute; right:10px; bottom:10px; padding:4px 8px; background:rgba(17,26,46,0.82); border-radius:var(--radius-sm);}
+.dba-stage-isi{flex:1; display:flex; flex-direction:column; gap:3px; padding:14px 16px 16px;}
+.dba-stage p{margin:0; font-size:0.9rem; line-height:1.5; color:var(--meja-samar);}
+.dba-stage .dba-nomor{font-size:0.84rem; font-weight:700; color:var(--gold);}
+.dba-stage h3{margin:0; font-size:1.06rem; line-height:1.35;}
+/* Kartu yang belum ada isinya dipenuhi gambar, supaya tidak ada ruang kosong
+   saat kartu di sebelahnya lebih tinggi. */
+.dba-stage.nanti .dba-gambar{flex:1; aspect-ratio:auto; min-height:150px;} .dba-stage.nanti img{position:absolute; inset:0;} .dba-stage.nanti .dba-stage-isi{flex:none;}
+.dba-stage.nanti h3{color:var(--meja-samar); font-weight:600;} .dba-stage.nanti .dba-nomor{color:var(--meja-samar);}
+.dba-syarat{padding-top:12px; margin-top:auto !important; font-weight:600; color:var(--meja-teks) !important;}
+.dba-capaian{margin-top:auto; padding-top:14px;}
+.dba-capaian p{display:flex; justify-content:space-between; font-weight:600;} .dba-capaian b{color:var(--surface); font-variant-numeric:tabular-nums;}
+.dba-batang{height:6px; margin-top:6px; overflow:hidden; background:var(--meja-tua); border-radius:3px;} .dba-batang i{display:block; height:100%; background:var(--gold); border-radius:3px;}
+.dba-stage .dba-aksi{align-items:center; margin-top:14px;} .dba-stage .dba-tombol{flex:1 1 auto;} .dba-stage .dba-tombol .ikon, #aksiUtama .ikon{fill:currentColor;}
+.dba-jenjang .ikon{fill:none !important;}
+.dba-tombol.gelap{background:var(--meja-muda); border-color:var(--meja-garis); color:var(--surface);} .dba-tombol.gelap:hover{background:var(--meja-garis);}
+.dba-menu .dba-tautan{color:var(--gold);}
+
+.dba-cara{margin-top:52px;}
+.dba-cara ol{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px 32px; margin:18px 0 0; padding:0; list-style:none; counter-reset:cara;}
+.dba-cara li{counter-increment:cara; padding-top:14px; border-top:2px solid var(--meja-garis);}
+.dba-cara li h3{font-size:1.05rem;} .dba-cara li h3::before{content:counter(cara) '. '; color:var(--gold);}
+.dba-cara p{max-width:var(--lebar-baca); margin:8px 0 0; line-height:1.65; color:var(--meja-teks);}
+.dba-cara details{margin-top:26px;} .dba-cara summary{font-weight:700; cursor:pointer;}
+.dba-fiktif{margin:40px 0 0; font-size:0.9rem; line-height:1.6; color:var(--meja-samar); max-width:var(--lebar-baca);}
+@media (max-width:1100px){ .dba-kisi{grid-template-columns:repeat(3, minmax(0,1fr));} }
+@media (max-width:900px){
+  .dba-kisi{grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;} .dba-cara ol{grid-template-columns:minmax(0,1fr);}
+  .dba-sampul::after{background:linear-gradient(90deg, var(--meja-tua) 6%, rgba(25,38,64,0.88) 56%, rgba(25,38,64,0.3)), linear-gradient(0deg, var(--meja-tua), transparent 34%);}
+}
+@media (max-width:560px){
+  /* Gambar sampul berdiri sendiri di atas judul supaya tetap terlihat. */
+  .dba-sampul{padding-top:14px;} .dba-sampul::before{inset:0 0 auto; height:236px; background-position:86% 50%;}
+  .dba-sampul::after{inset:0 0 auto; height:237px; background:linear-gradient(0deg, var(--meja-tua), transparent 46%);}
+  .dba-sampul .back-link{display:inline-block; padding:6px 12px; background:rgba(17,26,46,0.82); border-radius:var(--radius-sm);}
+  .dba-judul{margin-top:172px;}
+  .dba-kisi{grid-template-columns:minmax(0,1fr);}
+  .dba-mode, .dba-mode label{width:100%; box-sizing:border-box;}
+  /* Stage yang belum ada dibuat ringkas supaya daftarnya tidak terlalu panjang. */
+  .dba-stage.nanti{flex-direction:row; align-items:center;} .dba-stage.nanti .dba-gambar{flex:0 0 116px; align-self:stretch; min-height:72px;} .dba-stage.nanti .dba-level{display:none;}
+  .dba-jenjang{gap:10px 0;} .dba-jenjang li{padding-right:34px;} .dba-jenjang li:not(:last-child)::after{right:9px; width:16px;}
+}
 
 /* ============================================================
    2. SCENE DAN RINGKASAN
@@ -125,7 +180,7 @@
 /* ============================================================
    3. MEJA AUDIT
    ============================================================ */
-.dba-meja{position:absolute; inset:0; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; background:var(--meja);}
+.dba-meja{position:absolute; inset:0; display:flex; flex-direction:column; background:var(--meja);}
 .dba-atas{display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--meja-tua);}
 .dba-identitas{display:grid; min-width:0; margin-right:auto; line-height:1.3;}
 .dba-identitas b{font-size:1rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -152,7 +207,7 @@
 .dba-hasil-cari button:hover{background:var(--biru-latar);}
 .dba-hasil-cari small, .dba-lompat small, .dba-menu-kepala small{display:block; font-size:0.8rem; font-weight:600; color:var(--biru);}
 
-.dba-ruang{position:relative; display:grid; grid-template-columns:230px minmax(0,1fr) 320px; min-height:0;}
+.dba-ruang{position:relative; flex:1; display:grid; grid-template-columns:230px minmax(0,1fr) 320px; min-height:0;}
 .dba-daftar{padding:14px 12px 24px; overflow:auto; background:var(--meja-tua); border-right:1px solid var(--meja-garis);}
 .dba-daftar h3{margin:14px 8px 6px; font-size:0.82rem; font-weight:600; color:var(--meja-samar);}
 .dba-daftar section:first-child h3{margin-top:2px;}
@@ -222,6 +277,7 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
 .dba-k.kedip > td, .dba-k.kedip:not(tr){animation:dba-kedip 1.4s ease-out;}
 @keyframes dba-kedip{0%, 60%{background:var(--gold);} }
 .dba-lencana{display:inline-flex; gap:4px; margin-left:8px; vertical-align:middle; font-family:var(--huruf-isi);}
+.rapat > .dba-lencana{display:flex; flex-wrap:wrap; margin:3px 0 0;}
 .dba-lencana i{padding:1px 7px; font-style:normal; font-size:0.74rem; font-weight:700; line-height:1.5; color:var(--surface); background:var(--baik); border-radius:var(--radius-sm); white-space:nowrap;}
 .dba-lencana .merah{background:var(--bahaya);} .dba-lencana .biru{background:var(--biru);}
 
@@ -250,6 +306,24 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
 .dba-kecil:hover{background:var(--biru-latar);}
 .dba-menu-aksi textarea{width:100%; box-sizing:border-box; padding:8px 10px; font:inherit; font-size:0.9rem; line-height:1.45; resize:vertical; color:var(--ink); background:var(--sorot); border:1px solid var(--line-kuat); border-radius:var(--radius-sm);}
 
+/* ---------- Satu anomali, beberapa bukti ---------- */
+.dba-spanduk{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px; padding:9px 16px; font-size:0.94rem; font-weight:600; color:var(--owl-dark2); background:var(--gold);}
+.dba-meja.mode-bukti .dba-k{cursor:copy;}
+.dba-status-bukti{margin:0; padding:7px 11px; font-size:0.9rem; font-weight:700; color:var(--bahaya); background:var(--bahaya-latar); border-radius:var(--radius-sm);}
+.dba-gabung{display:grid; gap:6px; max-height:220px; overflow:auto; padding:10px; background:var(--bg-deep); border-radius:var(--radius-md);}
+.dba-gabung p{margin:0 0 2px; font-size:0.86rem; line-height:1.45; color:var(--ink-soft);}
+.dba-gabung button{padding:8px 11px; font:inherit; font-size:0.9rem; line-height:1.4; text-align:left; cursor:pointer; color:var(--ink); background:var(--surface); border:1px solid var(--line-kuat); border-radius:var(--radius-sm);}
+.dba-gabung button:hover{border-color:var(--biru); background:var(--biru-latar);}
+.dba-gabung small{display:block; font-size:0.82rem; color:var(--ink-soft);}
+.dba-anomali{margin-bottom:14px; border:1px solid var(--line-kuat); border-left:4px solid var(--bahaya); border-radius:var(--radius-md); overflow:hidden;}
+.dba-anomali.aktif{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold);}
+.dba-anomali h3{display:flex; justify-content:space-between; align-items:baseline; margin:0; padding:9px 12px; font-size:0.96rem; background:var(--bg-deep);}
+.dba-anomali h3 span{font-size:0.84rem; font-weight:600; color:var(--ink-soft);}
+.dba-anomali ul{margin:0; padding:0; list-style:none;} .dba-anomali li{display:flex; align-items:flex-start; border-bottom:1px solid var(--line);}
+.dba-tambah-bukti{width:100%; min-height:40px; padding:8px 12px; font:inherit; font-size:0.88rem; font-weight:700; text-align:left; cursor:pointer; color:var(--biru); background:none; border:0;}
+.dba-tambah-bukti:hover{background:var(--biru-latar);} .dba-tambah-bukti[aria-pressed=true]{background:var(--sorot); color:var(--hati);}
+.dba-info-bukti{margin:18px 0 0; padding-top:14px; font-size:0.88rem; line-height:1.6; color:var(--ink-soft); border-top:1px solid var(--line);}
+
 /* ---------- Panel samping ---------- */
 .dba-samping{display:flex; flex-direction:column; min-height:0; background:var(--surface); color:var(--ink);}
 .dba-tab{display:flex; border-bottom:1px solid var(--line);}
@@ -277,6 +351,7 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
 .dba-pemandu svg{width:84px; height:84px; flex:none;}
 .dba-pemandu div{padding:14px 18px; background:var(--surface); color:var(--ink); border:2px solid var(--gold); border-radius:var(--radius-lg) var(--radius-lg) var(--radius-lg) 0; box-shadow:var(--shadow-lg);}
 .dba-pemandu p{margin:0; font-size:0.98rem; line-height:1.55;}
+.dba-pemandu button{margin-top:10px; pointer-events:auto;}
 .dba-cincin{outline:3px solid var(--gold) !important; outline-offset:2px; animation:dba-denyut 1.3s infinite;}
 @keyframes dba-denyut{50%{outline-offset:6px;} }
 
@@ -306,6 +381,9 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
 .dba-cap{font-size:0.82rem; font-weight:700; color:var(--baik);} .terlewat .dba-cap{color:var(--hati);} .salah .dba-cap{color:var(--bahaya);}
 .dba-jawaban h4{margin:2px 0 6px; font-size:1.05rem; line-height:1.4; color:var(--owl-dark2);}
 .dba-jawaban p{margin:0 0 6px; max-width:78ch; line-height:1.65;}
+.dba-bukti-anda{margin:0 0 8px; font-size:0.92rem;} .dba-bukti-anda ul{margin:4px 0 0; padding-left:20px; line-height:1.6;} .dba-jawaban .dba-bukti-anda li{padding:0; background:none; border:0;}
+.dba-saran{padding:9px 13px; background:var(--sorot); border-left:3px solid var(--gold);}
+.dba-hasil .dba-bintang{font-size:1.9rem; color:var(--gold-deep);} .dba-hasil .dba-bintang .penuh{color:var(--gold); stroke:var(--gold-deep);}
 .dba-istilah{font-weight:600; color:var(--biru);} .dba-lokasi-bukti{font-size:0.9rem; color:var(--ink-soft);}
 
 .dba-tanya{width:min(460px, calc(100% - 32px)); box-sizing:border-box; padding:26px 28px; color:var(--ink); background:var(--surface); border:0; border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);}
@@ -355,7 +433,9 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
   .dba-pemandu{left:10px; right:10px; bottom:62px; width:auto; gap:8px;}
   /* Saat menu aksi terbuka dari bawah, pemandu pindah ke atas supaya
      kalimatnya tidak tertutup. */
-  .dba-menu-aksi:not([hidden]) ~ .dba-pemandu{bottom:auto; top:146px; z-index:31;}
+  .dba-menu-aksi{box-sizing:border-box; max-height:calc(100% - 176px); overflow:auto;}
+  .dba-menu-aksi:not([hidden]) ~ .dba-pemandu{bottom:auto; top:8px; z-index:31;}
+  .dba-menu-aksi:not([hidden]) ~ .dba-pemandu:has(button:not([hidden])){display:none;}
   .dba-pemandu svg{width:52px; height:52px;} .dba-pemandu div{padding:11px 14px;} .dba-pemandu p{font-size:0.92rem;}
   .dba-lokasi{top:12px; left:12px; max-width:calc(100% - 160px); font-size:0.84rem;} .dba-lewati{top:12px; right:12px; padding-inline:12px;}
   .dba-dialog{bottom:16px; padding:16px 18px;} .dba-ucapan{font-size:1rem; padding-right:0; padding-bottom:44px;}
