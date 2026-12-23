@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://www.googleapis.com https://*.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Di Balik Angka - KAFBE Hub</title>
+<meta name="description" content="Game cerita tentang audit dan due diligence. Periksa dokumen perusahaan, temukan angka yang janggal, lalu lihat akibat dari laporan Anda." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="angka/angka.css">
+<!-- Penerap pengaturan situs: maintenance, status fitur, dan naskah dari admin.
+     Dipasang di head supaya status maintenance sudah berlaku sebelum isi
+     halaman tergambar. -->
+<script src="/firebase-config.js"></script>
+<script src="/shared/situs.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-fitur-halaman="belajar-main di-balik-angka">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kafbe-owl" viewBox="0 0 300 300">
+    <ellipse cx="150" cy="160" rx="98" ry="108" fill="var(--owl-light)"/>
+    <polygon points="85,62 111,62 92,40" fill="var(--owl-dark)"/>
+    <polygon points="189,62 215,62 208,40" fill="var(--owl-dark)"/>
+    <path d="M62 110 Q30 160 55 220 Q75 235 96 220 Q80 165 90 118 Z" fill="var(--owl-dark)"/>
+    <path d="M238 110 Q270 160 245 220 Q225 235 204 220 Q220 165 210 118 Z" fill="var(--owl-dark)"/>
+    <ellipse cx="150" cy="185" rx="58" ry="66" fill="var(--owl-belly)"/>
+    <circle cx="115" cy="128" r="42" fill="var(--owl-light2)" stroke="var(--owl-dark)" stroke-width="4"/>
+    <circle cx="185" cy="128" r="42" fill="var(--owl-light2)" stroke="var(--owl-dark)" stroke-width="4"/>
+    <circle cx="115" cy="128" r="25" fill="var(--owl-dark2)"/>
+    <circle cx="185" cy="128" r="25" fill="var(--owl-dark2)"/>
+    <circle cx="107" cy="118" r="7" fill="var(--surface)"/><circle cx="177" cy="118" r="7" fill="var(--surface)"/>
+    <path d="M150 145 q-6 0 -6 10 q0 16 6 20 q6 -4 6 -20 q0 -10 -6 -10 Z" fill="var(--gold)"/>
+  </symbol>
+</svg>
+
+<div id="kafbeNav"></div>
+<script src="/shared/bahasa.js"></script>
+<script src="/shared/nav.js"></script>
+
+<main class="wrap halaman-isi dba-menu" id="menuUtama">
+  <a class="back-link" href="../index.html#belajar-main">← Kembali ke Hub</a>
+  <div class="section-head" data-bagian="Kepala Halaman">
+    <span class="kicker" data-teks="angka.label" data-label="Label halaman">Belajar Sambil Bermain</span>
+    <h1 data-teks="angka.judul" data-label="Judul game">Di Balik Angka</h1>
+    <p data-teks="angka.teks" data-label="Keterangan game">Anda bekerja di kantor audit. Periksa dokumen klien, tandai angka yang janggal, lalu lihat apa yang terjadi pada perusahaan itu karena laporan Anda.</p>
+  </div>
+
+  <section class="dba-panel" aria-labelledby="judulMode">
+    <h2 id="judulMode">Cara bermain di device ini</h2>
+    <div class="dba-mode" role="radiogroup" aria-labelledby="judulMode" id="pilihMode">
+      <label><input type="radio" name="mode" value="kompleks" /><span><b>Mode kompleks</b> <i id="saranKompleks" hidden>Disarankan</i><small>Ada scene animasi 3D sebelum dan sesudah audit. Cocok untuk laptop dan komputer.</small></span></label>
+      <label><input type="radio" name="mode" value="simple" /><span><b>Mode simple</b> <i id="saranSimple" hidden>Disarankan</i><small>Tanpa animasi, langsung ke ringkasan kasus. Cocok untuk smartphone atau device yang lambat.</small></span></label>
+    </div>
+    <div class="dba-suara">
+      <label><input type="checkbox" id="suaraEfek" checked /> Efek suara</label>
+      <label><input type="checkbox" id="suaraLatar" checked /> Suara latar</label>
+    </div>
+  </section>
+
+  <section aria-labelledby="judulStage">
+    <h2 id="judulStage">Pilih stage</h2>
+    <div id="daftarStage"></div>
+  </section>
+
+  <details class="dba-cara">
+    <summary>Cara menghitung skor</summary>
+    <p>Skor dihitung dari jumlah anomali yang ditemukan, dibagi seluruh anomali ditambah salah tandai. Menandai semua baris tidak akan meluluskan Anda.</p>
+    <p>Satu masalah bisa muncul di beberapa dokumen. Menandai salah satunya sudah cukup, dan menandai lebih dari satu tidak mengurangi skor.</p>
+    <p>Skor minimal 60 dibutuhkan untuk membuka stage berikutnya. Setiap petunjuk yang dibuka mengurangi 5 poin.</p>
+  </details>
+  <p class="dba-fiktif">Seluruh perusahaan, tokoh, dan kasus di game ini fiktif. Dokumennya disederhanakan untuk belajar. <button type="button" class="dba-tautan" id="hapusProgres">Hapus progres di device ini</button></p>
+</main>
+
+<!-- ============ PERMAINAN ============ -->
+<div id="game" class="dba-game" hidden>
+
+  <section id="layarAdegan" class="dba-adegan" hidden aria-label="Scene cerita">
+    <canvas id="kanvas" role="img" aria-label="Scene"></canvas>
+    <p class="dba-lokasi" id="adeganLokasi" hidden></p>
+    <button type="button" class="dba-lewati" id="adeganLewati">Lewati scene</button>
+    <div class="dba-dialog" id="adeganKotak" hidden>
+      <p class="dba-siapa"><b id="adeganNama"></b> <span id="adeganJabatan"></span></p>
+      <p class="dba-ucapan" id="adeganTeks" aria-live="polite"></p>
+      <button type="button" class="dba-lanjut" id="adeganLanjut">Lanjut</button>
+    </div>
+    <div class="dba-berat" id="pesanBerat" hidden><span>Scene terasa berat di device ini?</span> <button type="button" class="dba-tombol kecil" id="pindahSimple">Pindah ke mode simple</button></div>
+  </section>
+
+  <section id="layarRingkas" class="dba-tengah" hidden></section>
+
+  <section id="layarMeja" class="dba-meja" hidden aria-label="Meja audit">
+    <header class="dba-atas">
+      <button type="button" class="dba-ikon-tombol" id="tombolKeluar" aria-label="Simpan dan keluar ke menu"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kiri"/></svg></button>
+      <div class="dba-identitas"><b id="mejaKlien"></b><span id="mejaJabatan"></span></div>
+      <span class="dba-hitung" id="mejaHitung" aria-live="polite"></span>
+      <button type="button" class="dba-ikon-tombol" id="tombolSuara" aria-label="Matikan suara"></button>
+      <button type="button" class="dba-tombol emas" id="tombolSubmit" disabled>Submit report</button>
+    </header>
+
+    <div class="dba-alat" role="toolbar" aria-label="Alat audit">
+      <div class="dba-segmen" id="alatUtama">
+        <button type="button" data-alat="pilih" title="Pilih (1)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-pilih"/></svg><span>Pilih</span></button>
+        <button type="button" data-alat="sorot" title="Highlight (2)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-sorot"/></svg><span>Highlight</span></button>
+        <button type="button" data-alat="cek" title="Tanda sudah dicek (3)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-cek"/></svg><span>Sudah dicek</span></button>
+        <button type="button" data-alat="hapus" title="Hapus highlight dan tanda cek (4)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-hapus"/></svg><span>Hapus</span></button>
+      </div>
+      <div class="dba-warna" id="alatWarna" role="group" aria-label="Warna highlight" hidden></div>
+      <button type="button" class="dba-alat-tombol" id="alatBanding" aria-pressed="false" title="Bandingkan dua dokumen (B)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-banding"/></svg><span>Bandingkan</span></button>
+      <button type="button" class="dba-alat-tombol" id="alatKalkulator" aria-pressed="false" title="Kalkulator (K)"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kalkulator"/></svg><span>Kalkulator</span></button>
+      <button type="button" class="dba-alat-tombol" id="alatPetunjuk" title="Minta petunjuk"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-petunjuk"/></svg><span id="alatPetunjukTeks">Petunjuk</span></button>
+      <div class="dba-cari"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-cari"/></svg><input type="search" id="inputCari" placeholder="Cari di semua dokumen" aria-label="Cari di semua dokumen" autocomplete="off" /><div class="dba-hasil-cari" id="hasilCari" hidden></div></div>
+      <div class="dba-segmen dba-huruf" role="group" aria-label="Ukuran huruf dokumen"><button type="button" id="hurufKecil" aria-label="Perkecil huruf">A−</button><button type="button" id="hurufBesar" aria-label="Perbesar huruf">A+</button></div>
+    </div>
+
+    <div class="dba-ruang" id="ruang">
+      <nav class="dba-daftar" id="daftarDokumen" aria-label="Daftar dokumen"></nav>
+      <div class="dba-lembar" id="lembar"></div>
+      <aside class="dba-samping" id="samping" aria-label="Temuan dan catatan"></aside>
+    </div>
+
+    <div class="dba-bawah">
+      <button type="button" id="bawahDokumen"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-dokumen"/></svg><span>Dokumen</span></button>
+      <button type="button" id="bawahTemuan"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-bendera"/></svg><span id="bawahTemuanTeks">Temuan</span></button>
+    </div>
+    <div class="dba-menu-aksi" id="menuAksi" role="dialog" aria-label="Aksi untuk baris ini" hidden></div>
+    <div class="dba-pemandu" id="pemandu" hidden><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg><div><p id="pemanduTeks" aria-live="polite"></p></div></div>
+  </section>
+
+  <section id="layarHasil" class="dba-hasil" hidden aria-label="Hasil audit"></section>
+
+  <p class="dba-kabar" id="kabar" role="status" hidden></p>
+  <div class="dba-tirai" id="tirai"></div>
+</div>
+
+<dialog class="dba-tanya" id="tanya" aria-labelledby="tanyaJudul">
+  <h2 id="tanyaJudul"></h2><p id="tanyaTeks"></p>
+  <div class="dba-aksi"><button type="button" class="dba-tombol" id="tanyaTidak"></button><button type="button" class="dba-tombol emas" id="tanyaYa"></button></div>
+</dialog>
+
+<footer class="wrap" data-bagian="Penutup">
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener">@ka.fbe.ubaya</a>.</p>
+  <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../storage.js"></script>
+<script type="module" src="angka/main.js"></script>
+
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/shared/kunjungan.js"></script>
+</body>
+</html>

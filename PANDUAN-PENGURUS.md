@@ -996,6 +996,45 @@ dibaca pemain.
 
 ---
 
+## Bagian 2E - Game Di Balik Angka
+
+Game cerita tentang audit dan due diligence. Halamannya ada di
+`/belajar-sambil-main/di-balik-angka`, dan kartunya tampil di bagian Belajar
+Sambil Bermain pada beranda. Tidak ada yang perlu dipasang: skor dan progres
+disimpan di device masing-masing pemain, dan tidak ada data yang dikirim ke
+Firestore.
+
+| Stage | Role pemain | Kasus | Jumlah kesalahan diberitahukan |
+|---|---|---|---|
+| Tutorial | Latihan | Kedai Kopi Senja | Ya |
+| 1 | Audit Intern | PT Roti Awan Pagi, pengajuan kredit bank | Ya |
+| 4 | Junior Auditor | PT Kilat Elektro Raya, menjelang IPO | Tidak |
+| 8 | Senior Auditor | PT Lumbung Farma Sentosa, akuisisi | Tidak |
+
+Stage lain tampil sebagai segera hadir. Skor minimal 60 membuka stage
+berikutnya yang sudah tersedia.
+
+### Mengubah atau menambah kasus
+
+Setiap kasus adalah satu file di `belajar-sambil-main/angka/kasus/`. Isinya
+dokumen, kunci jawaban, petunjuk, dan naskah scene. Daftar stage ada di
+`daftar.js` pada folder yang sama.
+
+Setelah mengubah kasus, jalankan pemeriksanya:
+
+```
+node scripts/periksa-kasus.mjs
+```
+
+Pemeriksa itu memastikan neraca seimbang, laba cocok dengan arus kas, dan
+kunci jawaban menunjuk baris yang benar-benar ada. Angka yang tidak seimbang
+akan dikira pemain sebagai anomali.
+
+**Kunci jawaban ikut terkirim ke browser.** Pemain yang membuka Console bisa
+melihatnya. Karena itu skor game ini jangan dipakai sebagai nilai tugas.
+
+---
+
 ## Bagian 3 - Mengelola admin
 
 ### Menambah admin operasional baru
