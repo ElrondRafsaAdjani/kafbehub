@@ -24,7 +24,8 @@ export function ikon(nama){
   return s;
 }
 
-const komponen = (tag, x, anak, kelas = '') => el(tag, { kelas: ('dba-k ' + kelas).trim(), tabindex: '0', data: { kunci: x.kunci } }, anak);
+// Baris tanpa kunci berasal dari dokumen yang hanya untuk dibaca.
+const komponen = (tag, x, anak, kelas = '') => x.kunci ? el(tag, { kelas: ('dba-k ' + kelas).trim(), tabindex: '0', data: { kunci: x.kunci } }, anak) : el(tag, { kelas: kelas || null }, anak);
 
 // Isi pendek seperti tanggal dan nomor bukti tidak boleh terpotong ke baris baru.
 const kelasSel = (rata, s) => [rata, s.length <= 12 ? 'rapat' : ''].filter(Boolean).join(' ') || null;

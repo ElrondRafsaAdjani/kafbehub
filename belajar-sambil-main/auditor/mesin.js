@@ -19,15 +19,16 @@
   Pengelompokan bukti sengaja tidak memengaruhi skor. Temuan yang terpecah dua
   atau tercampur dijelaskan di halaman hasil, bukan dihukum.
 
-  Setiap petunjuk yang dibuka mengurangi 5 poin.
+  Setiap hint mengurangi 5 poin, kecuali di Tutorial.
 */
 export const BATAS_LULUS = 60;
-export const HARGA_PETUNJUK = 5;
+export const HARGA_HINT = 5;
+export const hargaHint = (kasus) => kasus.tingkat === 'tutorial' ? 0 : HARGA_HINT;
 
 // Nama komponen untuk baris tanpa nama dibuat dari urutannya.
 export function daftarKomponen(kasus){
   const hasil = new Map();
-  for(const d of kasus.dokumen){
+  for(const d of kasus.dokumen.filter(x => !x.hanyaBaca)){
     let urut = 0;
     const tambah = (x, sel) => { x.kunci = `${d.id}.${x.id || 'b' + (++urut)}`; hasil.set(x.kunci, { dokumen: d, sel }); };
     for(const b of d.blok){
@@ -43,7 +44,7 @@ export function daftarKomponen(kasus){
 export const anomaliDari = (kasus, kunci) => kasus.anomali.find(a => a.terima.includes(kunci)) || null;
 
 // temuan: larik berisi larik kunci bukti, misalnya [['kas.kopi', 'bank.kopi']].
-export function nilai(kasus, temuan, petunjukDipakai = 0){
+export function nilai(kasus, temuan, hintDipakai = 0){
   const netral = kasus.netral || [];
   const isi = temuan.map((bukti, i) => {
     const kena = [...new Set(bukti.map(k => anomaliDari(kasus, k)).filter(Boolean))];
@@ -57,7 +58,7 @@ export function nilai(kasus, temuan, petunjukDipakai = 0){
   // Temuan yang isinya hanya baris terdampak: tidak salah, tetapi belum cukup.
   const kurang = isi.filter(t => !t.kena.length && !t.keliru.length);
   const benar = anomali.filter(a => a.bukti.length).length, jumlah = kasus.anomali.length;
-  const skor = Math.max(0, Math.round(100 * benar / (jumlah + salah.length)) - HARGA_PETUNJUK * petunjukDipakai);
+  const skor = Math.max(0, Math.round(100 * benar / (jumlah + salah.length)) - hargaHint(kasus) * hintDipakai);
   return { anomali, benar, terlewat: jumlah - benar, salah, kurang, tercampur: isi.filter(t => t.kena.length > 1), jumlah, skor, lulus: skor >= BATAS_LULUS };
 }
 

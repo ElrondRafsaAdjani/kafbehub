@@ -1015,6 +1015,18 @@ Stage lain tampil sebagai segera hadir. Skor minimal 60 membuka stage
 berikutnya yang sudah tersedia. Skor 60 mendapat satu bintang, 80 dua bintang,
 dan 100 tiga bintang.
 
+### Hint, tutorial, dan suara
+
+- **Hint** hanya ada di Tutorial dan level Easy, paling banyak 2 dalam satu
+  kali main. Isinya clue untuk anomali yang belum ditemukan, bukan jawaban.
+  Batasnya diatur di `daftar.js`, dan clue-nya ditulis di tiap anomali.
+- **Tombol Tutorial** di meja audit membuka penjelasan semua alat, dengan
+  tombol Lanjut dan Kembali. Di stage Tutorial penjelasan itu terbuka sendiri.
+- **Volume** dibagi tiga: ambiance (hujan), SFX (klik dan kertas), dan scene.
+  Ketiganya terpisah, jadi membisukan meja audit tidak membisukan scene.
+- **Surat Tugas** hanya untuk dibaca dan tidak bisa ditandai. Dokumen lain bisa
+  dibuat serupa dengan menambahkan `hanyaBaca: true` di file kasusnya.
+
 ### Anomali dan bukti
 
 Satu anomali boleh didukung satu bukti atau lebih. Bukti adalah satu baris di
