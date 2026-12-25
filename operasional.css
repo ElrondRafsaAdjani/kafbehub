@@ -170,7 +170,7 @@ textarea{ resize:vertical; }
 .op-aksi{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
 .op-saring{ margin-bottom:14px; max-width:340px; }
 
-/* Dua penyaring berdampingan, dipakai tab Akun Pengajar yang menyaring
+/* Dua penyaring berdampingan, dipakai tab Akun Operasional yang menyaring
    sekaligus dengan kata kunci dan status. Di layar sempit keduanya menumpuk
    sendiri karena lebar minimalnya sudah tidak muat berdampingan. */
 .op-saring.op-saring-dua{
@@ -178,18 +178,6 @@ textarea{ resize:vertical; }
 }
 .op-saring.op-saring-dua input[type=search]{ flex:1 1 220px; }
 .op-saring.op-saring-dua select{ flex:1 1 150px; }
-
-/* Peringatan hasil pencocokan dengan data pengajar. Ditulis sebagai daftar
-   pendek di dalam sel tabel, bukan sebagai satu kalimat panjang, supaya dua
-   masalah yang berbeda tidak terbaca sebagai satu masalah. */
-.op-periksa{ margin:0; padding-left:16px; font-size:0.8rem; line-height:1.5; }
-.op-periksa li{ margin-bottom:2px; }
-.op-periksa li.salah{ color:var(--bahaya); }
-/* Kuning tua, bukan --gold-deep. Warna emas itu dipakai untuk lencana dengan
-   latar berwarna, dan di atas latar putih kontrasnya cuma sekitar 2,5 banding
-   1, jauh di bawah syarat 4,5 banding 1 untuk teks sekecil ini. */
-.op-periksa li.hati{ color:var(--hati); }
-.op-periksa li.benar{ color:var(--baik); }
 
 /* Penyaring daftar kelas. Dipisahkan dari baris isian yang sesungguhnya lewat
    garis putus-putus, supaya jelas bahwa isinya tidak ikut tersimpan. */
