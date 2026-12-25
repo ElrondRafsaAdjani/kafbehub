@@ -92,6 +92,7 @@
       <button class="op-tab-btn" data-tab="tampilan" role="tab">Tampilan Situs</button>
       <button class="op-tab-btn" data-tab="status" role="tab">Status Situs</button>
       <button class="op-tab-btn" data-tab="catatan" role="tab">Catatan Versi</button>
+      <button class="op-tab-btn" data-tab="kunci" role="tab">Kunci Jawaban</button>
     </nav>
 
     <!-- ---------- DASBOR ---------- -->
@@ -322,6 +323,44 @@
       </form>
 
       <div id="daftarCatatan" class="ak-riwayat"></div>
+    </section>
+
+    <!-- ---------- KUNCI JAWABAN ---------- -->
+    <!-- Diisi shared/kunci-auditor.js saat tabnya pertama kali dibuka. -->
+    <section class="op-panel" id="panel-kunci" hidden>
+      <div class="op-panel-kepala">
+        <div>
+          <h2>Kunci Jawaban Menjadi Auditor</h2>
+          <p>
+            Semua anomali, buktinya, dan pengecohnya di setiap stage. Isinya
+            dibaca langsung dari file kasus, jadi selalu sama dengan yang
+            dinilai game. Satu bukti untuk tiap anomali sudah cukup untuk
+            mendapat skor 100. <span id="kunciHint"></span>
+          </p>
+        </div>
+        <div class="op-tombol-baris">
+          <a href="/belajar-sambil-main/menjadi-auditor.html" class="btn btn-primary op-kecil" target="_blank" rel="noopener noreferrer">Buka game di tab baru</a>
+        </div>
+      </div>
+
+      <label class="ak-saklar">
+        <input type="checkbox" id="kunciUji" />
+        <span>
+          <strong>Buka semua stage di browser ini</strong>
+          Untuk menguji stage mana pun tanpa menyelesaikan stage sebelumnya.
+          Pemain lain tidak terpengaruh.
+        </span>
+      </label>
+
+      <div class="op-baris ak-jawab-pilih">
+        <div class="op-field">
+          <label for="kunciStage">Stage</label>
+          <select id="kunciStage"></select>
+        </div>
+      </div>
+
+      <p class="op-pesan" id="kunciPesan" role="alert"></p>
+      <div id="kunciIsi"></div>
     </section>
   </div>
 </div>

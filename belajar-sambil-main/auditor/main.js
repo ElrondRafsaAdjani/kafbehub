@@ -17,12 +17,14 @@
 import { STAGE, STAGE_SIAP, TINGKAT } from './kasus/daftar.js';
 import { daftarKomponen, anomaliDari, nilai, bintang, BATAS_LULUS, hargaHint } from './mesin.js';
 import { mulaiTur, turBerjalan, sambungkanTur, tutupTur } from './tur.js';
-import { el, ikon, gambarDokumen, pasangTanda, namaKomponen, angkaKomponen } from './dokumen.js';
+import { el, ikon, gambarDokumen, muatkanTabel, pasangTanda, namaKomponen, angkaKomponen } from './dokumen.js';
 import { hitung, tulis } from './kalkulator.js';
 import * as Suara from './suara.js';
 
 const $ = (id) => document.getElementById(id);
 const KUNCI_ATUR = 'kafbe_angka_atur', KUNCI_KERJA = 'kafbe_angka_kerja';
+// Dinyalakan pengurus dari tab Kunci Jawaban di /adminkafbe untuk menguji stage.
+const KUNCI_UJI = 'kafbe_angka_uji';
 const WARNA = { kuning: 'Kuning', hijau: 'Hijau', merah: 'Merah muda' };
 const baca = (k) => { try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } };
 const simpan = (k, v) => { try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
@@ -57,7 +59,9 @@ function saranMode(){
 const terbuka = async (s) => {
   const i = STAGE_SIAP.indexOf(s);
   // Tutorial dan stage pertama selalu terbuka, jadi tutorial boleh dilewati.
-  return i <= 1 || (await KafbeStorage.getBest(idSkor(STAGE_SIAP[i - 1]))) >= BATAS_LULUS;
+  // Stage yang pernah dimainkan tetap terbuka walaupun ada stage baru yang
+  // disisipkan sebelumnya.
+  return i <= 1 || baca(KUNCI_UJI) === true || (await KafbeStorage.getBest(idSkor(s))) > 0 || (await KafbeStorage.getBest(idSkor(STAGE_SIAP[i - 1]))) >= BATAS_LULUS;
 };
 
 const namaStage = (s) => s.nomor ? 'Stage ' + s.nomor : 'Tutorial';
@@ -84,8 +88,12 @@ function kartuStage(s, { buka, terbaik, berjalan }){
 }
 
 async function gambarMenu(){
+  $('modeUji').hidden = baca(KUNCI_UJI) !== true;
   const lanjut = baca(KUNCI_KERJA), data = new Map();
-  for(const s of STAGE_SIAP) data.set(s, { buka: await terbuka(s), terbaik: await KafbeStorage.getBest(idSkor(s)), berjalan: !!lanjut && lanjut.id === s.kasus.id });
+  for(const s of STAGE_SIAP){
+    const berjalan = !!lanjut && lanjut.id === s.kasus.id;
+    data.set(s, { buka: berjalan || await terbuka(s), terbaik: await KafbeStorage.getBest(idSkor(s)), berjalan });
+  }
   $('daftarStage').replaceChildren(...STAGE.map(s => kartuStage(s, data.get(s) || {})));
 
   const lulus = STAGE_SIAP.filter(s => data.get(s).terbaik >= BATAS_LULUS), jumlahBintang = STAGE_SIAP.reduce((a, s) => a + bintang(data.get(s).terbaik), 0);
@@ -95,7 +103,7 @@ async function gambarMenu(){
   const jalan = STAGE_SIAP.find(s => data.get(s).berjalan), berikut = jalan || STAGE_SIAP.find(s => data.get(s).buka && data.get(s).terbaik < BATAS_LULUS && (s.nomor || !lulus.length)), kini = (berikut || STAGE_SIAP.at(-1)).tingkat;
   const tingkat = Object.keys(TINGKAT), selesai = (t) => STAGE_SIAP.filter(s => s.tingkat === t).every(s => lulus.includes(s));
   $('aksiUtama').replaceChildren(
-    berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas besar', saat: { click: () => mulai(berikut, !!jalan) } }, ikon('ik-main'), `${jalan ? 'Lanjutkan' : 'Mulai'} ${namaStage(berikut)}`) : el('p', { kelas: 'dba-tamat' }, 'Semua stage yang tersedia sudah selesai. Kejar tiga bintang di setiap stage.'),
+    berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas besar', saat: { click: () => mulai(berikut, !!jalan) } }, ikon('ik-main'), `${jalan ? 'Lanjutkan' : 'Mulai'} ${namaStage(berikut)}`) : el('p', { kelas: 'dba-tamat' }, 'Semua stage sudah selesai. Kejar tiga bintang di setiap stage.'),
     el('ol', { kelas: 'dba-jenjang', 'aria-label': 'Jenjang karier Anda' }, tingkat.map(t => el('li', { kelas: selesai(t) ? 'selesai' : t === kini ? 'kini' : '', 'aria-current': t === kini ? 'step' : null }, el('span', {}, selesai(t) ? ikon('ik-cek') : null), TINGKAT[t].jabatan))));
 }
 
@@ -270,9 +278,13 @@ function gambarLembar(){
     return el('section', { kelas: 'dba-panel-lembar' + (banding && i === panelAktif ? ' aktif' : ''), data: { dokumen: d ? d.id : '', panel: String(i) } },
       banding ? el('button', { type: 'button', kelas: 'dba-judul-panel', saat: { click: () => { panelAktif = i; tandaiPanel(); } } }, d ? d.nama : 'Dokumen kedua') : null, gulung);
   }));
+  muatkanTabel(wadah);
   for(const l of wadah.querySelectorAll('.dba-panel-lembar')) l.querySelector('.dba-gulung').scrollTop = gulir[l.dataset.dokumen] || 0;
   segarkan();
 }
+// Lebar layar bisa berubah saat smartphone diputar, jadi tabelnya diukur ulang.
+let lebarLembar = 0;
+new ResizeObserver(([x]) => { const w = Math.round(x.contentRect.width); if(w && w !== lebarLembar){ lebarLembar = w; muatkanTabel($('lembar'), true); } }).observe($('lembar'));
 function tandaiPanel(){ for(const l of $('lembar').querySelectorAll('.dba-panel-lembar')) l.classList.toggle('aktif', +l.dataset.panel === panelAktif); gambarDaftar(); }
 
 function aturBanding(hidup){
@@ -286,6 +298,7 @@ function aturBanding(hidup){
 // Memperbarui semua tanda di layar setelah pekerjaan berubah.
 function segarkan(){
   pasangTanda($('lembar'), kerja);
+  muatkanTabel($('lembar'));
   const n = kerja.temuan.length;
   $('mejaHitung').textContent = `${n} anomali dicatat` + (TINGKAT[kasus.tingkat].beritahuJumlah ? `, cari ${kasus.anomali.length}` : '');
   $('bawahTemuanTeks').textContent = `Anomali (${n})`;
@@ -396,7 +409,8 @@ function gambarAlat(){
   const sisaHint = TINGKAT[kasus.tingkat].hint - kerja.hint.length;
   $('alatHintTeks').textContent = `Hint (${sisaHint})`;
   $('alatHint').disabled = sisaHint <= 0;
-  $('layarMeja').style.setProperty('--dba-huruf', (1 + atur.huruf * 0.08).toFixed(2));
+  const huruf = (1 + atur.huruf * 0.08).toFixed(2);
+  if($('layarMeja').style.getPropertyValue('--dba-huruf') !== huruf){ $('layarMeja').style.setProperty('--dba-huruf', huruf); muatkanTabel($('lembar'), true); }
 }
 function pilihAlat(a){ alat = a; tutupMenu(); if(modeBukti){ aturModeBukti(null); gambarSamping(); } Suara.bunyi('klik'); gambarAlat(); }
 
@@ -613,7 +627,7 @@ function gambarHasil(H, lama){
       el('h2', {}, kasus.akhir[H.lulus ? 'sukses' : 'gagal'].judul),
       el('div', { kelas: 'dba-skor' }, el('div', { kelas: 'dba-lingkar', style: `--n:${H.skor}`, role: 'img', 'aria-label': `Skor ${H.skor} persen` }, el('b', {}, H.skor + '%')), gambarBintang(bintang(H.skor)),
         el('div', { kelas: 'dba-angka' }, angka(H.benar, `benar dari ${H.jumlah}`, 'benar'), angka(H.salah.length, 'salah tandai', 'salah'), angka(H.terlewat, 'terlewat'), angka(`${menit}:${String(detik).padStart(2, '0')}`, 'waktu audit'))),
-      el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : 'Anda menyelesaikan semua stage yang tersedia. Stage baru akan ditambahkan.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.hint.length && hargaHint(kasus) ? ` Hint mengurangi ${kerja.hint.length * hargaHint(kasus)} poin.` : ''),
+      el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : 'Ini stage terakhir. Kembali ke menu untuk melihat seluruh perjalanan karier Anda.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.hint.length && hargaHint(kasus) ? ` Hint mengurangi ${kerja.hint.length * hargaHint(kasus)} poin.` : ''),
       el('div', { kelas: 'dba-aksi' },
         H.lulus && berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas', saat: { click: () => mulai(berikut, false) } }, 'Stage berikutnya') : null,
         el('button', { type: 'button', kelas: 'dba-tombol' + (H.lulus ? '' : ' emas'), saat: { click: () => mulai(stage, false) } }, 'Ulangi audit'),
@@ -679,6 +693,9 @@ function sambungkan(){
     for(const s of STAGE_SIAP) await KafbeStorage.setBest(idSkor(s), 0);
     simpan(KUNCI_KERJA, null); gambarMenu();
   });
+  $('modeUjiMati').addEventListener('click', () => { simpan(KUNCI_UJI, null); gambarMenu(); });
+  // Saklarnya ada di halaman admin, jadi menu ikut menyesuaikan kalau diubah dari tab lain.
+  addEventListener('storage', e => { if(e.key === KUNCI_UJI && $('game').hidden) gambarMenu(); });
   $('pindahSimple').addEventListener('click', () => { atur.mode = 'simple'; simpanAtur(); pasangPilihanMode(); $('adeganLewati').click(); });
   $('tombolKeluar').addEventListener('click', () => { simpanKerja(); tutupMenu(); keMenu(); });
   $('tombolSubmit').addEventListener('click', submit);

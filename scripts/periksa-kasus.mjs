@@ -43,15 +43,29 @@ for(const { kasus } of STAGE_SIAP){
   const sama = (a, b, ket) => { if(!(Math.abs(a - b) <= 0.5)) lapor(`${ket}: ${a} dan ${b}`); };
   if(komponen.has('neraca.aset')){
     for(const i of [1, 2]) sama(sel('neraca.aset', i), sel('neraca.pasiva', i), `neraca kolom ${i} tidak seimbang`);
-    const dividen = Math.abs(sel('aruskas.dividen', 1));
+    const dividen = komponen.has('aruskas.dividen') ? Math.abs(sel('aruskas.dividen', 1)) : 0;
     sama(sel('neraca.saldoLaba', 1) - sel('neraca.saldoLaba', 2), sel('labarugi.bersih', 1) - dividen, 'mutasi saldo laba tidak sama dengan laba dikurangi dividen');
     sama(sel('aruskas.akhir', 1), sel('neraca.kas', 1), 'kas akhir di arus kas berbeda dari neraca');
-    sama(sel('labarugi.sebelum', 1) * 0.22, Math.abs(sel('labarugi.pajak', 1)), 'pajak bukan 22% dari laba');
+    // Umumnya 22% dari laba. Jasa konstruksi dikenai pajak final dari pendapatan,
+    // dan perusahaan yang rugi tidak membayar pajak.
+    const dasar = kasus.pajakFinal ? sel('labarugi.jual', 1) * kasus.pajakFinal : Math.max(0, sel('labarugi.sebelum', 1)) * 0.22;
+    sama(dasar, Math.abs(sel('labarugi.pajak', 1)), 'pajak tidak sesuai tarif');
+    if(komponen.has('calk.kas')){
+      const angkaKas = (komponen.get('calk.kas').sel[0].match(/\d[\d.]*/g) || []).map(x => angka(x));
+      if(!angkaKas.length) lapor('CALK kas tidak menyebut angka');
+    }
   }
   const pasangan = {
     elektro: [['umur.neto', 5, 'neraca.piutang', 1], ['kartustok.jumlah', 3, 'neraca.persediaan', 1], ['aset.jumlah', 4, 'calk.tetap', null]],
     farma: [['umur.neto', 4, 'neraca.piutang', 1], ['aset.jumlah', 5, 'neraca.tetap', 1], ['bank.akhir', 5, 'konfirmasi.giro', 1], ['jurnal.j8842', 5, 'labarugi.bersih', 1]],
     roti: [['bukubank.akhir', 5, null, 1465000000], ['bank.akhir', 5, null, 1165000000]],
+    kardus: [['kaskecil.akhir', 5, null, 4150000], ['hitung.jumlah', 2, null, 1150000], ['transfer.jumlah', 2, 'gaji.jumlah', 6]],
+    beton: [['proyek.jumlah', 4, 'labarugi.jual', 1]],
+    lompat: [['rinci.jumlah', 1, 'labarugi.jual', 1], ['langganan.jumlah', 2, 'rinci.langganan', 1], ['lain.jumlah', 2, 'neraca.piutangLain', 1], ['aset.jumlah', 2, null, 10100], ['proyeksi.jumlah', 1, 'labarugi.jual', 1]],
+    tekstil: [['stok.jumlah', 1, 'neraca.persediaan', 1], ['beli.sentosa', 3, null, 105600]],
+    tambang: [['jual.jumlah', 3, 'labarugi.jual', 1], ['alat.jumlah', 3, null, 2056000], ['bbm.jumlah', 2, null, 46980]],
+    lentera: [['konsol.jumlah', 4, 'labarugi.jual', 1], ['bank.akhir', 5, 'konfirmasi.giro', 1], ['aset.jumlah', 2, null, 12000]],
+    fajar: [['aset.jumlah', 5, 'neraca.tetap', 1], ['utang.jumlah', 2, 'neraca.utangUsaha', 1], ['aset.jumlah', 4, null, 89]],
   }[kasus.id] || [];
   for(const [a, i, b, k] of pasangan){
     if(b && k === null) continue;

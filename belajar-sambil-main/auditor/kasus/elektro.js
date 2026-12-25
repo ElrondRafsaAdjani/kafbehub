@@ -194,7 +194,7 @@ export default {
         butir('Keputusan rapat',
           ['ipo', 'Pencatatan saham ditargetkan Februari 2026. Seluruh divisi diminta menjaga pertumbuhan penjualan sampai akhir tahun.'],
           ['rak', 'Pembelian rak gudang otomatis Rp3,15 miliar disetujui, dibiayai pinjaman bank jangka panjang.'],
-          ['jaminan', 'Perusahaan bersedia menjadi penjamin pinjaman PT Kilat Properti di Bank Lentera sebesar Rp15 miliar. Dokumen ditandatangani hari ini oleh Direktur Utama.'],
+          ['jaminan', 'Perusahaan bersedia menjadi penjamin pinjaman PT Kilat Properti di Bank Nirwana sebesar Rp15 miliar. Dokumen ditandatangani hari ini oleh Direktur Utama.'],
           ['iklan', 'Anggaran kampanye iklan akhir tahun Rp2,4 miliar disetujui.'],
           ['pajak', 'Kekurangan pajak bulan Agustus sudah disetor dan tidak ada sanksi yang tersisa.']),
       ] },

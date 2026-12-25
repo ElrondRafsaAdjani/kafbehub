@@ -11,8 +11,15 @@
 */
 import tutorial from './tutorial.js';
 import roti from './roti.js';
+import kardus from './kardus.js';
+import fajar from './fajar.js';
 import elektro from './elektro.js';
+import beton from './beton.js';
+import lompat from './lompat.js';
+import tekstil from './tekstil.js';
 import farma from './farma.js';
+import tambang from './tambang.js';
+import lentera from './lentera.js';
 
 /*
   hint: banyaknya clue yang boleh diminta dalam satu kali main. Mulai level
@@ -28,15 +35,15 @@ export const TINGKAT = {
 export const STAGE = [
   { nomor: 0, tingkat: 'tutorial', kasus: tutorial },
   { nomor: 1, tingkat: 'intern', kasus: roti },
-  { nomor: 2, tingkat: 'intern' },
-  { nomor: 3, tingkat: 'intern' },
+  { nomor: 2, tingkat: 'intern', kasus: kardus },
+  { nomor: 3, tingkat: 'intern', kasus: fajar },
   { nomor: 4, tingkat: 'junior', kasus: elektro },
-  { nomor: 5, tingkat: 'junior' },
-  { nomor: 6, tingkat: 'junior' },
-  { nomor: 7, tingkat: 'junior' },
+  { nomor: 5, tingkat: 'junior', kasus: beton },
+  { nomor: 6, tingkat: 'junior', kasus: lompat },
+  { nomor: 7, tingkat: 'junior', kasus: tekstil },
   { nomor: 8, tingkat: 'senior', kasus: farma },
-  { nomor: 9, tingkat: 'senior' },
-  { nomor: 10, tingkat: 'senior' },
+  { nomor: 9, tingkat: 'senior', kasus: tambang },
+  { nomor: 10, tingkat: 'senior', kasus: lentera },
 ];
 
 export const STAGE_SIAP = STAGE.filter(s => s.kasus);

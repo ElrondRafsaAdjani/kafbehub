@@ -36,8 +36,29 @@ function gambarTabel(b){
   const isi = b.baris.map(x => x.gaya === 'kepala'
     ? el('tr', { kelas: 'dba-kepala' }, el('th', { colspan: b.kolom.length, scope: 'colgroup' }, x.sel[0]))
     : komponen('tr', x, x.sel.map((s, i) => el('td', { kelas: kelasSel(rata[i], s), data: { judul: b.kolom[i] || '' } }, s)), x.gaya === 'total' ? 'dba-total' : ''));
-  return el('div', { kelas: 'dba-gulir' }, b.judul ? el('h3', {}, b.judul) : null, el('table', { kelas: b.kolom.length > 4 ? 'dba-lebar' : null }, kepala, el('tbody', {}, isi)));
+  return el('div', { kelas: 'dba-gulir' }, b.judul ? el('h3', {}, b.judul) : null, el('table', { data: { kolom: String(b.kolom.length) } }, kepala, el('tbody', {}, isi)));
 }
+/*
+  Menjaga supaya tidak ada angka yang terpotong di tepi dokumen. Tabel yang
+  tidak muat dirapatkan dulu, lalu disusun menjadi kartu per baris kalau masih
+  tidak muat. Tabel berkolom banyak langsung menjadi kartu di tempat sempit.
+
+  Bentuknya hanya ditinjau ulang dari awal kalau "ulang" diisi, yaitu saat lebar
+  layar atau ukuran huruf berubah, supaya posisi baca pemain tidak melompat.
+*/
+const LEBAR_KARTU = 560;
+export function muatkanTabel(wadah, ulang = false){
+  const posisi = [...wadah.querySelectorAll('.dba-gulung')].map(g => [g, g.scrollTop]);
+  for(const t of wadah.querySelectorAll('.dba-gulir > table')){
+    const tempat = t.parentElement, luber = () => t.scrollWidth > tempat.clientWidth + 1;
+    if(ulang) t.classList.remove('dba-padat', 'dba-kartu');
+    if(t.dataset.kolom > 4 && tempat.clientWidth <= LEBAR_KARTU) t.classList.add('dba-kartu');
+    if(luber()) t.classList.add('dba-padat');
+    if(luber()) t.classList.add('dba-kartu');
+  }
+  for(const [g, y] of posisi) g.scrollTop = y;
+}
+
 function gambarAkunT(b){
   const sisi = (judul, baris) => el('div', {}, el('h4', {}, judul),
     el('table', {}, el('tbody', {}, baris.length ? baris.map(x => komponen('tr', x, x.sel.map((s, i) => el('td', { kelas: kelasSel(i === 2 ? 'angka' : '', s) }, s)))) : el('tr', {}, el('td', { kelas: 'dba-kosong' }, 'Tidak ada mutasi')))));
