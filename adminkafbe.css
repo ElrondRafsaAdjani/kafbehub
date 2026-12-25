@@ -370,3 +370,25 @@
   padding:3px 10px; border-radius:var(--radius-sm);
 }
 .ak-versi-oleh{margin-top:10px; font-size:0.78rem; color:var(--ink-soft);}
+
+/* ---------- Kunci jawaban game ---------- */
+.ak-jawab-pilih{margin-top:18px;}
+.ak-jawab-ringkas{margin:0 0 16px; color:var(--ink-soft); line-height:1.6;}
+.ak-jawab{list-style:none; margin:0 0 20px; padding:0; display:grid; gap:14px;}
+.ak-jawab > li{padding:18px 20px; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--biru); border-radius:var(--radius-md);}
+.ak-jawab h4{margin:0 0 8px; font-size:1.02rem; line-height:1.4; color:var(--owl-dark2);}
+.ak-jawab h5{margin:14px 0 6px; font-size:0.86rem; color:var(--owl-dark2);}
+.ak-jawab p, .ak-jawab-lain p{margin:0 0 8px; max-width:var(--lebar-baca); font-size:0.92rem; line-height:1.65;}
+.ak-jawab-istilah{color:var(--biru);}
+.ak-jawab-bukti{list-style:none; margin:0; padding:0;}
+.ak-jawab-bukti li{display:grid; grid-template-columns:minmax(130px, 190px) minmax(0,1fr); gap:2px 16px; padding:8px 0; font-size:0.9rem; line-height:1.55; border-top:1px solid var(--line);}
+.ak-jawab-bukti span{overflow-wrap:anywhere;}
+.ak-jawab-bukti em{grid-column:2; font-style:normal; color:var(--ink-soft);}
+.ak-jawab-lain{margin-bottom:12px; padding:14px 20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);}
+.ak-jawab-lain summary{font-weight:700; color:var(--owl-dark2); cursor:pointer;}
+.ak-jawab-lain[open] summary{margin-bottom:10px;}
+@media (max-width:620px){
+  .ak-jawab > li, .ak-jawab-lain{padding:14px;}
+  .ak-jawab-bukti li{grid-template-columns:minmax(0,1fr);}
+  .ak-jawab-bukti em{grid-column:1;}
+}

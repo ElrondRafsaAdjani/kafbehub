@@ -71,7 +71,8 @@ export class PemutarAdegan {
     const id = tujuan === 'burung' ? 'burung' : String(tujuan).startsWith('dekat:') ? tujuan.slice(6) : '';
     const p = this.pemeran[id];
     if(p){
-      const y = p.tinggiMata, jauh = p.data.burung ? 3.4 : 5.5, h = p.hadap + (p.hadap > 0 ? -0.34 : 0.34);
+      // Di kursi rapat kepala tokoh lebih tinggi, jadi kameranya ikut dinaikkan
+      const y = p.tinggiMata + (p.duduk && !p.naik ? 0.5 : 0), jauh = p.data.burung ? 3.4 : 5.5, h = p.hadap + (p.hadap > 0 ? -0.34 : 0.34);
       k = { mata: [p.x + Math.sin(h) * jauh, y + 0.42 + p.naik, p.z + Math.cos(h) * jauh], sasaran: [p.x, y - (p.data.burung ? 0.35 : p.naik ? 0.3 : 0.62), p.z], fov: 0.72 };
     }
     this.kameraDari = this.kamera; this.kameraKe = k;

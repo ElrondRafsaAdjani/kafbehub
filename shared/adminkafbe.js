@@ -1424,11 +1424,24 @@ function gambarCatatan(){
    12. Tab
    ============================================================ */
 
+// Kasus game cukup besar, jadi baru diambil saat tabnya dibuka. Kegagalannya
+// ditangkap sendiri supaya tidak mengganggu tab lain.
+async function bukaKunci(){
+  try{
+    const { pasangKunci } = await import('./kunci-auditor.js');
+    pasangKunci();
+  }catch(err){
+    console.error('Kunci jawaban gagal dimuat', err);
+    pesan($('kunciPesan'), 'Kunci jawaban gagal dimuat: ' + esc(err.message || 'tidak diketahui'), 'salah');
+  }
+}
+
 document.querySelectorAll('.op-tab-btn').forEach(tombol => {
   tombol.addEventListener('click', () => {
     document.querySelectorAll('.op-tab-btn').forEach(b => b.classList.remove('active'));
     tombol.classList.add('active');
     document.querySelectorAll('.op-panel').forEach(p => { p.hidden = true; });
     $('panel-' + tombol.dataset.tab).hidden = false;
+    if(tombol.dataset.tab === 'kunci') bukaKunci();
   });
 });

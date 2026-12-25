@@ -128,6 +128,7 @@ const SUASANA = {
   hujan: k => [...lapisan(k, { f: 5200, q: 0.4, jenis: 'highpass', keras: 0.1, goyang: 0.02, lajuGoyang: 0.13 }), ...lapisan(k, { f: 900, keras: 0.2, goyang: 0.05, lajuGoyang: 0.21 })],
   kantor: k => lapisan(k, { f: 210, keras: 0.16 }),
   gudang: k => [...lapisan(k, { f: 150, keras: 0.3 }), ...lapisan(k, { f: 1200, q: 3, jenis: 'bandpass', keras: 0.012 })],
+  proyek: k => [...lapisan(k, { f: 190, keras: 0.26, goyang: 0.08, lajuGoyang: 2.4 }), ...lapisan(k, { f: 1500, q: 5, jenis: 'bandpass', keras: 0.05, goyang: 0.05, lajuGoyang: 1.7 })],
   ramai: k => [...lapisan(k, { f: 480, q: 1.4, jenis: 'bandpass', keras: 0.15, goyang: 0.06, lajuGoyang: 0.7 }), ...lapisan(k, { f: 820, q: 2, jenis: 'bandpass', keras: 0.06, goyang: 0.04, lajuGoyang: 1.3 })],
   malam: k => [...lapisan(k, { f: 180, keras: 0.14 }), ...lapisan(k, { f: 4300, q: 18, jenis: 'bandpass', keras: 0.05, goyang: 0.04, lajuGoyang: 3 })],
   ruang: k => lapisan(k, { f: 260, keras: 0.1 }),

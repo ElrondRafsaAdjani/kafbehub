@@ -797,6 +797,19 @@ Nomor versi yang tampil di kaki halaman publik tidak diambil dari sini. Itu
 naskah biasa bernama `penutup.versi` di tab **Tampilan Situs**, jadi ubah di
 sana kalau ingin ikut berganti.
 
+### Tab Kunci Jawaban
+
+Jawaban game **Menjadi Auditor** untuk semua stage: anomalinya, semua bukti yang
+diterima, pengecoh yang sebenarnya wajar, dan baris terkait yang tidak dinilai.
+Isinya dibaca langsung dari file kasus, jadi tidak perlu diperbarui terpisah.
+
+Saklar **Buka semua stage di browser ini** dipakai untuk menguji stage mana pun
+tanpa menyelesaikan stage sebelumnya. Saklar ini hanya berlaku di browser yang
+menyalakannya. Selama menyala, menu game menampilkan pemberitahuan beserta
+tombol **Matikan**. Skor tetap dicatat di browser itu seperti biasa.
+
+Tab ini bisa dibuka kapan saja, termasuk saat situs sedang aktif.
+
 ---
 
 ## Bagian 2C - Halaman Pengajar (`/pengajar`)
@@ -1008,12 +1021,19 @@ Firestore.
 |---|---|---|---|
 | Tutorial | Tutorial | Kedai Kopi Senja | Ya |
 | 1 | Easy (Intern) | PT Roti Awan Pagi, pengajuan kredit bank | Ya |
+| 2 | Easy (Intern) | PT Kardus Rapi Sentosa, audit laporan keuangan | Ya |
+| 3 | Easy (Intern) | PT Kopi Fajar Abadi, penggabungan usaha | Ya |
 | 4 | Medium (Junior) | PT Kilat Elektro Raya, menjelang IPO | Tidak |
+| 5 | Medium (Junior) | PT Beton Cakra Persada, syarat tender jembatan | Tidak |
+| 6 | Medium (Junior) | PT Lompat Belajar Digital, pendanaan startup | Tidak |
+| 7 | Medium (Junior) | PT Samudra Tekstil Abadi, saham dihentikan bursa | Tidak |
 | 8 | Hard (Senior) | PT Lumbung Farma Sentosa, akuisisi | Tidak |
+| 9 | Hard (Senior) | PT Tambang Arunika Sejahtera, merger | Tidak |
+| 10 | Hard (Senior) | Grup Lentera, audit investigatif untuk pengadilan | Tidak |
 
-Stage lain tampil sebagai segera hadir. Skor minimal 60 membuka stage
-berikutnya yang sudah tersedia. Skor 60 mendapat satu bintang, 80 dua bintang,
-dan 100 tiga bintang.
+Skor minimal 60 membuka stage berikutnya. Skor 60 mendapat satu bintang, 80 dua
+bintang, dan 100 tiga bintang. Stage yang pernah dimainkan tidak akan terkunci
+lagi walaupun ada stage baru yang disisipkan sebelumnya.
 
 ### Hint, tutorial, dan suara
 
@@ -1057,6 +1077,8 @@ node scripts/periksa-kasus.mjs
 Pemeriksa itu memastikan neraca seimbang, laba cocok dengan arus kas, dan
 kunci jawaban menunjuk baris yang benar-benar ada. Angka yang tidak seimbang
 akan dikira pemain sebagai anomali.
+
+Kunci jawaban yang mudah dibaca ada di `/adminkafbe`, tab **Kunci Jawaban**.
 
 **Kunci jawaban ikut terkirim ke browser.** Pemain yang membuka Console bisa
 melihatnya. Karena itu skor game ini jangan dipakai sebagai nilai tugas.

@@ -23,6 +23,19 @@ export const TOKOH = {
   nadine: { nama: 'Nadine', jabatan: 'Direktur Investasi Grup Bahari', nada: 275, kulit: KULIT.gelap, rambut: ['panjang', '#1a1210'], baju: { jas: '#f2f4f6', kemeja: '#1f6f78' }, celana: '#dfe3e8' },
   polisi: { nama: 'Petugas', jabatan: 'Penyidik', nada: 140, kulit: KULIT.gelap, rambut: ['topi', '#3a2f22'], baju: { kemeja: '#8c7a5b', seragam: true }, celana: '#4a3d2c' },
   hakim: { nama: 'Hakim Ketua', jabatan: 'Pengadilan', nada: 120, kulit: KULIT.sawo, rambut: ['pendek', '#8d9097'], kacamata: true, baju: { toga: true, kemeja: '#17181f' }, celana: '#17181f' },
+  hasan: { nama: 'Hasan', jabatan: 'Pemilik PT Kardus Rapi Sentosa', nada: 135, kulit: KULIT.sawo, rambut: ['tipis', '#c4c7cc'], kumis: '#b9bec6', baju: { kemeja: '#c98a4b' }, celana: '#3a3f4b' },
+  nirmala: { nama: 'Nirmala', jabatan: 'Calon penerus PT Kardus Rapi Sentosa', nada: 305, kulit: KULIT.sawo, rambut: ['panjang', '#2a1b16'], baju: { jas: '#3f8a5c', kemeja: '#eef7f0' }, celana: '#2c3a33' },
+  damar: { nama: 'Damar', jabatan: 'Pemilik Kopi Fajar', nada: 205, kulit: KULIT.sawo, rambut: ['pendek', '#2b1d17'], baju: { kemeja: '#f0b93d', celemek: '#22304a' }, celana: '#3a3f4b' },
+  teguh: { nama: 'Teguh', jabatan: 'Direktur Utama Beton Cakra', nada: 128, kulit: KULIT.gelap, rambut: ['helm', '#ffffff'], kumis: '#2b1d17', baju: { rompi: '#e0712c', kemeja: '#dfe6ee' }, celana: '#4a4036' },
+  intan: { nama: 'Intan', jabatan: 'Manajer Keuangan Beton Cakra', nada: 295, kulit: KULIT.sawo, rambut: ['kerudung', '#8a4b6b'], baju: { jas: '#59667a', kemeja: '#f4f6f8' }, celana: '#3a4252' },
+  marlina: { nama: 'Marlina', jabatan: 'Panitia tender jembatan', nada: 270, kulit: KULIT.sawo, rambut: ['bob', '#3a231a'], kacamata: true, baju: { jas: '#22304a', kemeja: '#e6f0f7' }, celana: '#22304a' },
+  reza: { nama: 'Reza', jabatan: 'Pendiri Lompat Belajar', nada: 215, kulit: KULIT.terang, rambut: ['belah', '#241a16'], baju: { hoodie: '#51379a', kemeja: '#51379a' }, celana: '#2f3b52' },
+  tania: { nama: 'Tania', jabatan: 'Investor Angin Timur Ventures', nada: 285, kulit: KULIT.terang, rambut: ['panjang', '#5a3422'], baju: { jas: '#1f6f78', kemeja: '#f2f7f7' }, celana: '#24414a' },
+  gunadi: { nama: 'Gunadi', jabatan: 'Direktur Utama Samudra Tekstil', nada: 122, kulit: KULIT.terang, rambut: ['belah', '#8d9097'], baju: { jas: '#5b2f3a', kemeja: '#ffffff', dasi: '#c9a227' }, celana: '#3a2028' },
+  wulan: { nama: 'Wulan', jabatan: 'Pengawas pasar modal', nada: 280, kulit: KULIT.sawo, rambut: ['kerudung', '#d8c7a4'], baju: { jas: '#3a4252', kemeja: '#f4f6f8', kartu: true }, celana: '#3a4252' },
+  bastian: { nama: 'Bastian', jabatan: 'Direktur Utama Tambang Arunika', nada: 118, kulit: KULIT.terang, rambut: ['belah', '#2b1d17'], baju: { jas: '#1d1f26', kemeja: '#e6e9ee', dasi: '#a5322d' }, celana: '#1d1f26' },
+  kirana: { nama: 'Kirana', jabatan: 'Direktur Utama Bumi Selaras', nada: 278, kulit: KULIT.gelap, rambut: ['sanggul', '#17120f'], baju: { jas: '#c9d2da', kemeja: '#1f3a63' }, celana: '#8a97a6' },
+  prakoso: { nama: 'Prakoso', jabatan: 'Jaksa penuntut', nada: 132, kulit: KULIT.sawo, rambut: ['pendek', '#241a16'], baju: { toga: true, kemeja: '#17181f' }, celana: '#17181f' },
   burung: { nama: 'Si Hantu Biru', jabatan: 'Pemandu', nada: 430, burung: true },
 };
 
@@ -77,7 +90,7 @@ export class Pemeran {
       g.kotakM(geser(m, 0, -1.27, 0.08), 0.78, 0.22, 0.98, '#1d1f26', { r: 0.08 });
     }
     // Badan
-    const mBadan = putarX(geser(akar, 0, alas - 0.05, 0), badan), warnaBadan = D.baju.toga ? '#17181f' : D.baju.jas || D.baju.kemeja;
+    const mBadan = putarX(geser(akar, 0, alas - 0.05, 0), badan), warnaBadan = D.baju.toga ? '#17181f' : D.baju.rompi ? D.baju.kemeja : D.baju.jas || D.baju.kemeja;
     g.kotakM(geser(mBadan, 0, 0.8 + napas, 0), 1.64, 1.6, 0.92, warnaBadan, { r: 0.12 });
     g.tempelM(geser(mBadan, 0, 0.8 + napas, 0.466), 1.58, 1.54, gambarBaju(g, this.id, D.baju));
     if(D.baju.celemek) g.kotakM(geser(mBadan, 0, -0.35, 0.44), 1.3, 0.9, 0.08, D.baju.celemek, { r: 0.03 });
@@ -110,6 +123,11 @@ function gambarRambut(g, m, model, w){
   if(model === 'topi'){
     k(0, 1.36, 0, 1.38, 0.36, 1.3, 0.12); k(0, 1.2, 0.72, 1.18, 0.1, 0.42, 0.05); k(0, 1.05, -0.5, 1.24, 0.4, 0.2);
     g.kotakM(geser(m, 0, 1.38, 0.66), 0.26, 0.24, 0.06, '#f0b93d', { r: 0.03 });
+    return;
+  }
+  if(model === 'helm'){
+    k(0, 1.3, -0.02, 1.4, 0.52, 1.34, 0.24); k(0, 1.1, 0.16, 1.48, 0.1, 1.62, 0.05); k(0, 1.58, -0.02, 0.3, 0.14, 1.1, 0.06);
+    g.kotakM(geser(m, 0, 0.94, -0.5), 1.24, 0.4, 0.18, '#241a16', { r: 0.07 });
     return;
   }
   if(model === 'tipis'){
@@ -153,7 +171,7 @@ function gambarWajah(g, D, wajah, kedip, mulut){
     const alis = { diam: [62, 62], senyum: [60, 58], cemas: [66, 52], marah: [52, 68], kaget: [44, 44], heran: [60, 60] }[wajah] || [62, 62];
     for(const s of [-1, 1]){
       const luar = 96 + s * 66, dalam = 96 + s * 26, naik = wajah === 'heran' && s > 0 ? 14 : 0;
-      garis(D.rambut[0] === 'kerudung' ? tinta : (D.rambut[1] === '#b9bec6' ? '#8d9097' : tinta), 8, () => { c.moveTo(luar, alis[0] - naik); c.lineTo(dalam, alis[1] - naik); });
+      garis(D.rambut[0] === 'kerudung' ? tinta : (['#b9bec6', '#c4c7cc'].includes(D.rambut[1]) ? '#8d9097' : tinta), 8, () => { c.moveTo(luar, alis[0] - naik); c.lineTo(dalam, alis[1] - naik); });
       const x = 96 + s * 44, y = 94;
       if(kedip) garis(tinta, 7, () => { c.moveTo(x - 14, y); c.lineTo(x + 14, y); });
       else if(wajah === 'senyum') garis(tinta, 9, () => c.arc(x, y + 6, 13, Math.PI * 1.08, Math.PI * 1.92));
@@ -198,6 +216,14 @@ function gambarBaju(g, id, B){
     } else {
       bidang('rgba(0,0,0,0.12)', [66, 0], [96, 26], [84, 40], [54, 10]); bidang('rgba(0,0,0,0.12)', [126, 0], [96, 26], [108, 40], [138, 10]);
       c.fillStyle = 'rgba(0,0,0,0.14)'; c.fillRect(94, 26, 3, h);
+    }
+    if(B.rompi){
+      bidang(B.rompi, [0, 0], [70, 0], [84, 60], [84, h], [0, h]); bidang(B.rompi, [w, 0], [w - 70, 0], [w - 84, 60], [w - 84, h], [w, h]);
+      c.fillStyle = '#f4f1c9'; c.fillRect(0, 96, 84, 16); c.fillRect(w - 84, 96, 84, 16); c.fillRect(24, 0, 14, h); c.fillRect(w - 38, 0, 14, h);
+    }
+    if(B.hoodie){
+      c.fillStyle = 'rgba(0,0,0,0.2)'; c.beginPath(); c.ellipse(96, 4, 58, 26, 0, 0, 7); c.fill(); c.beginPath(); c.roundRect(44, 118, 104, 54, 14); c.fill();
+      c.strokeStyle = '#f4f6f8'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(78, 24); c.lineTo(76, 74); c.moveTo(114, 24); c.lineTo(116, 74); c.stroke();
     }
     if(B.dasi){ bidang(B.dasi, [84, 0], [108, 0], [103, 22], [89, 22]); bidang(B.dasi, [89, 22], [103, 22], [112, 118], [96, 138], [80, 118]); }
     if(B.celemek){ c.fillStyle = B.celemek; c.beginPath(); c.roundRect(34, 52, 124, 160, 14); c.fill(); c.fillRect(44, 0, 10, 60); c.fillRect(138, 0, 10, 60); c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(64, 118, 64, 6); }

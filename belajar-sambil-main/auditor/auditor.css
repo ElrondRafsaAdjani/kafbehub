@@ -91,6 +91,7 @@
 .dba-volume input{width:100%; height:20px; margin:0; cursor:pointer; accent-color:var(--gold);}
 .dba-kepala-stage{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 20px; margin-top:40px;}
 .dba-kepala-stage p{margin:0; font-size:0.96rem; font-weight:600; color:var(--meja-samar);}
+.dba-mode-uji{margin:14px 0 0; padding:11px 16px; line-height:1.55; border:1px solid var(--gold); border-radius:var(--radius-sm);}
 #judulStage{scroll-margin-top:calc(var(--tinggi-nav) + 24px);}
 
 .dba-kisi{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; margin:18px 0 0; padding:0; list-style:none;}
@@ -288,24 +289,24 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
 .dba-k.kedip > td, .dba-k.kedip:not(tr){animation:dba-kedip 1.4s ease-out;}
 @keyframes dba-kedip{0%, 60%{background:var(--gold);} }
 .dba-lencana{display:inline-flex; gap:4px; margin-left:8px; vertical-align:middle; font-family:var(--huruf-isi);}
-.dba-lebar .rapat > .dba-lencana{display:flex; flex-wrap:wrap; margin:3px 0 0;}
+:is(.dba-padat, .dba-kartu) .rapat > .dba-lencana{display:flex; flex-wrap:wrap; margin:3px 0 0;}
 .dba-lencana i{padding:1px 7px; font-style:normal; font-size:0.74rem; font-weight:700; line-height:1.5; color:var(--surface); background:var(--baik); border-radius:var(--radius-sm); white-space:nowrap;}
 .dba-lencana .merah{background:var(--bahaya);} .dba-lencana .biru{background:var(--biru);}
 
-/* Tabel dengan banyak kolom disusun ulang menjadi kartu per baris saat tempatnya
-   sempit, baik di smartphone maupun saat dua dokumen dibandingkan. Dengan begitu
-   semua kolom terbaca tanpa menggeser ke samping. */
-@container (max-width:620px){
-  .dba-lebar thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
-  .dba-lebar, .dba-lebar tbody{display:block;}
-  .dba-lebar tr{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 14px; padding:11px 10px; border-bottom:1px solid var(--line-kuat);}
-  .dba-lebar :is(td, .angka){display:block; padding:0; border:0; text-align:left; white-space:normal; background:none !important; box-shadow:none !important;}
-  .dba-lebar td:empty{display:none;}
-  .dba-lebar td::before{content:attr(data-judul); display:block; font-size:0.82em; font-weight:500; color:var(--ink-soft);}
-  .dba-lebar tr.dba-kepala{display:block;}
-  .dba-lebar tr.ada-anomali{outline:2px solid var(--bahaya); outline-offset:-2px; box-shadow:inset 6px 0 0 var(--bahaya);}
-  .dba-lebar tr.ada-anomali > td{border:0;}
-}
+/* Tabel yang tidak muat dirapatkan, lalu disusun ulang menjadi kartu per baris,
+   baik di smartphone maupun saat dua dokumen dibandingkan. Dengan begitu semua
+   kolom terbaca tanpa menggeser ke samping. Kelasnya dipasang muatkanTabel. */
+.dba-kertas .dba-padat :is(td, th){padding-inline:5px;}
+@media (min-width:821px){ .dba-kertas .dba-padat:not(.dba-kartu){font-size:0.93em;} }
+.dba-kartu thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+.dba-kartu, .dba-kartu tbody{display:block;}
+.dba-kartu tr{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 14px; padding:11px 10px; border-bottom:1px solid var(--line-kuat);}
+.dba-kartu :is(td, .angka){display:block; padding:0; border:0; text-align:left; white-space:normal; background:none !important; box-shadow:none !important;}
+.dba-kartu td:empty{display:none;}
+.dba-kartu td::before{content:attr(data-judul); display:block; font-size:0.82em; font-weight:500; color:var(--ink-soft);}
+.dba-kartu tr.dba-kepala{display:block;}
+.dba-kartu tr.ada-anomali{outline:2px solid var(--bahaya); outline-offset:-2px; box-shadow:inset 6px 0 0 var(--bahaya);}
+.dba-kartu tr.ada-anomali > td{border:0;}
 
 /* ---------- Menu aksi ---------- */
 .dba-menu-aksi{position:fixed; z-index:30; width:384px; box-sizing:border-box; display:grid; gap:10px; padding:14px; background:var(--surface); color:var(--ink); border:1px solid var(--line-kuat); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);}
@@ -431,7 +432,7 @@ tr.dba-k.ada-anomali > td{border-block:2px solid var(--bahaya);} tr.dba-k.ada-an
   .dba-ruang{grid-template-columns:minmax(0,1fr);}
   .dba-daftar{position:absolute; z-index:12; inset:auto 0 0 0; max-height:78%; padding-bottom:12px; border:0; border-top:1px solid var(--meja-garis); box-shadow:var(--shadow-lg); visibility:hidden; transform:translateY(100%); transition:transform .22s, visibility .22s;}
   .dba-ruang[data-laci=daftar] .dba-daftar{visibility:visible; transform:none;}
-  .dba-ruang{overflow:hidden;}
+  .dba-ruang{overflow:hidden; overflow:clip;}
   .dba-daftar button{min-height:46px;}
   .dba-samping{inset:auto 0 0 0; width:100%; height:78%; transform:translateY(100%);}
   .dba-bawah{grid-template-columns:1fr 1fr;}
