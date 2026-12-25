@@ -42,9 +42,9 @@ const {
 } = await import(`${SDK}/firebase-firestore.js`);
 
 /*
-  Nama aplikasi "agenda" sengaja dibedakan dari halaman pengajar dan
-  operasional. Sesi anonim game ini tidak boleh menimpa sesi akun pengajar yang
-  mungkin sedang terbuka di tab lain pada peramban yang sama.
+  Nama aplikasi "agenda" sengaja dibedakan dari halaman operasional. Sesi
+  anonim game ini tidak boleh menimpa sesi akun pengurus yang mungkin
+  sedang terbuka di tab lain pada peramban yang sama.
 */
 const app = initializeApp(window.KAFBE_FIREBASE_CONFIG, 'agenda');
 const auth = getAuth(app);

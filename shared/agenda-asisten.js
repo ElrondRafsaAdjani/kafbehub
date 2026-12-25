@@ -1,10 +1,9 @@
 /*
   Panel asisten untuk ruang terkunci game Agenda Tersembunyi.
 
-  Asisten di sini berarti akun pengajar yang sudah diterima, atau pengurus
-  operasional. Yang benar-benar menegakkan wewenang itu adalah firestore.rules
-  (fungsi asistenAgenda). Pemeriksaan di halaman ini hanya untuk menampilkan
-  layar yang sesuai.
+  Yang bisa membuka ruang adalah pengurus operasional. Yang benar-benar
+  menegakkan wewenang itu adalah firestore.rules (fungsi asistenAgenda).
+  Pemeriksaan di halaman ini hanya untuk menampilkan layar yang sesuai.
 
   KODE AKSES
 
@@ -14,12 +13,10 @@
 
   SESI
 
-  Aplikasi Firebase di sini sengaja memakai nama "pengajar", sama dengan
-  halaman /pengajar, supaya pengajar yang sudah masuk di sana langsung dikenali
-  dan keluar di satu halaman berarti keluar di keduanya.
+  Aplikasi Firebase di sini sengaja memakai nama "operasional", sama dengan
+  halaman /operasional, supaya pengurus yang sudah masuk di sana langsung
+  dikenali dan keluar di satu halaman berarti keluar di keduanya.
 */
-
-import { pesanAuth, esc, pesan, bersihkanPesan } from './pengajar-akun.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.13.0';
 const { initializeApp } = await import(`${SDK}/firebase-app.js`);
@@ -28,7 +25,7 @@ const {
   getFirestore, doc, getDoc, setDoc, onSnapshot, writeBatch, serverTimestamp,
 } = await import(`${SDK}/firebase-firestore.js`);
 
-const app = initializeApp(window.KAFBE_FIREBASE_CONFIG, 'pengajar');
+const app = initializeApp(window.KAFBE_FIREBASE_CONFIG, 'operasional');
 const auth = getAuth(app);
 const db = getFirestore(app);
 
@@ -58,6 +55,32 @@ const data = { ruang: {}, kunci: {} };
 let lepas = [];
 let email = '';
 
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+  ));
+}
+function pesan(el, teks, jenis){
+  el.className = 'op-pesan tampil ' + (jenis || '');
+  el.textContent = teks;
+}
+function bersihkanPesan(el){
+  el.className = 'op-pesan';
+  el.textContent = '';
+}
+function pesanAuth(kode){
+  switch(kode){
+    case 'auth/invalid-email':          return 'Format email tidak benar.';
+    case 'auth/user-disabled':          return 'Akun ini dinonaktifkan. Hubungi pengurus lain.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':     return 'Email atau password salah.';
+    case 'auth/too-many-requests':      return 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.';
+    case 'auth/network-request-failed': return 'Gagal menghubungi server. Periksa koneksi internet Anda.';
+    default:                            return 'Tidak bisa masuk (' + kode + ').';
+  }
+}
+
 function tampilkanLayar(id){
   for(const l of ['layarMasuk', 'layarTolak', 'aplikasi']) $(l).hidden = l !== id;
 }
@@ -71,7 +94,7 @@ $('formMasuk').addEventListener('submit', async (e) => {
     await signInWithEmailAndPassword(auth, $('email').value.trim(), $('sandi').value);
     $('sandi').value = '';
   }catch(err){
-    pesan($('pesanMasuk'), esc(pesanAuth(err.code || '')), 'salah');
+    pesan($('pesanMasuk'), pesanAuth(err.code || ''), 'salah');
   }finally{
     tombol.disabled = false;
   }
@@ -86,16 +109,11 @@ onAuthStateChanged(auth, async (user) => {
 
   let boleh = false;
   try{
-    const [akun, admin] = await Promise.all([
-      getDoc(doc(db, 'pengajarakun', user.uid)).catch(() => null),
-      getDoc(doc(db, 'admins', user.uid)).catch(() => null),
-    ]);
-    const status = akun && akun.exists() ? (akun.data().status || 'diterima') : '';
-    boleh = status === 'diterima' || !!(admin && admin.exists());
+    boleh = (await getDoc(doc(db, 'admins', user.uid))).exists();
   }catch(err){ console.error(err); }
 
   if(!boleh){
-    $('alasanTolak').textContent = 'Akun ini belum terdaftar sebagai pengajar yang diterima. Hubungi pengurus operasional jika menurut Anda ini keliru.';
+    $('alasanTolak').textContent = 'Akun ini belum terdaftar sebagai pengurus operasional. Jika Anda sudah mendaftar, tunggu pengajuannya diterima.';
     tampilkanLayar('layarTolak');
     return;
   }
@@ -218,7 +236,7 @@ $('daftarRuang').addEventListener('click', async (e) => {
     }
   }catch(err){
     console.error(err);
-    pesan($('pesanPanel'), 'Perintah ditolak server. Pastikan akun Anda pengajar yang sudah diterima, lalu coba lagi.', 'salah');
+    pesan($('pesanPanel'), 'Perintah ditolak server. Pastikan akun Anda masih terdaftar sebagai pengurus operasional, lalu coba lagi.', 'salah');
   }finally{
     t.disabled = false;
   }

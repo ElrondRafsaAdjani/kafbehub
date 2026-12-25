@@ -49,7 +49,6 @@
      tampil apa adanya. -->
 <script src="/firebase-config.js"></script>
 <script src="/shared/situs.js"></script>
-<script src="/shared/materi.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -96,8 +95,8 @@
 <section class="wrap wrap-sedang halaman-isi">
   <a class="back-link" href="pemi.html">← Kembali ke Pengantar Mikroekonomi</a>
   <div class="section-head">
-    <h1 data-materi="surplus-konsumen-surplus-produsen.judul" data-label="Surplus Konsumen, Surplus Produsen dan Deadweight Loss">Surplus Konsumen, Surplus Produsen dan Deadweight Loss</h1>
-    <p data-materi="surplus-konsumen-surplus-produsen.1" data-label="Lanjutan dari kurva supply dan demand, kali ini kita li…">Lanjutan dari kurva supply dan demand, kali ini membahas siapa yang diuntungkan dan seberapa besar, serta apa yang terjadi ketika ada pajak.</p>
+    <h1>Surplus Konsumen, Surplus Produsen dan Deadweight Loss</h1>
+    <p>Lanjutan dari kurva supply dan demand, kali ini membahas siapa yang diuntungkan dan seberapa besar, serta apa yang terjadi ketika ada pajak.</p>
   </div>
 
   <div class="story-card">
@@ -252,18 +251,6 @@
     { chapter:'rumus', formula:null,
       text:'Jika dijumlahkan, SK+SP+DWL = 100+500+200 = <strong>800</strong>, sama dengan total sebelum monopoli. Rumus luas bangun datar sederhana berupa segitiga, persegi panjang, dan trapesium ternyata sudah cukup untuk menghitung seluruh konsep ini.' }
   ];
-
-  /*
-    Naskah tiap langkah boleh diubah pengajar melalui halaman /pengajar.
-
-    Yang ditimpa hanya medan berisi kalimat. Nama gambar, daftar elemen yang
-    disorot, dan seluruh angka model tetap milik halaman ini, jadi grafiknya
-    tidak ikut berubah ketika naskahnya diperbarui.
-  */
-  if(window.KafbeMateri){
-    KafbeMateri.daftarLangkah(STEPS, { label:'Langkah' }, render);
-    KafbeMateri.daftarPeta('bab', CHAPTERS, 'Nama bagian', render);
-  }
 
   // ===================================================================
   // Chart setup
@@ -496,7 +483,6 @@
     const monoCostGuideH = svgEl('line', { x1:margin.left, y1:sy(MONO_COST), x2:sx(MONO_Q), y2:sy(MONO_COST), stroke:SUPPLY_C, 'stroke-width':1.2, 'stroke-dasharray':'3,3', class:'curve-fade' });
     chartSvg.appendChild(monoCostGuideH); chartSvg.appendChild(monoCostDot);
     revealMap['monoCostPoint'] = [monoCostDot, monoCostGuideH];
-
 
     const taxLine = svgEl('path', { d:'M '+sx(0)+','+sy(supplyTaxP(0))+' L '+sx(Q_MAX)+','+sy(supplyTaxP(Q_MAX)), fill:'none', stroke:SUPPLY_C, 'stroke-width':3, 'stroke-dasharray':'8,6', class:'curve-fade' });
     chartSvg.appendChild(taxLine);

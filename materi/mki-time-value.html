@@ -38,7 +38,6 @@
      tampil apa adanya. -->
 <script src="/firebase-config.js"></script>
 <script src="/shared/situs.js"></script>
-<script src="/shared/materi.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -71,8 +70,8 @@
   <a class="back-link" href="mki.html">← Kembali ke Manajemen Keuangan dan Investasi</a>
 
   <div class="section-head">
-    <h1 data-materi="time-value-of-money.judul" data-label="Time Value of Money">Time Value of Money</h1>
-    <p data-materi="time-value-of-money.1" data-label="Uang berpindah nilai saat berpindah waktu. Maju ke depa…">Uang berpindah nilai saat berpindah waktu. Maju ke depan disebut compounding, mundur ke belakang disebut discounting.</p>
+    <h1>Time Value of Money</h1>
+    <p>Uang berpindah nilai saat berpindah waktu. Maju ke depan disebut compounding, mundur ke belakang disebut discounting.</p>
   </div>
 
   <nav class="lompat">
@@ -82,8 +81,8 @@
 
   <!-- ============ 1. ARAH ============ -->
   <div class="kotak-materi" id="arah">
-    <h2 data-materi="1-dua-arah-perpindahan.judul" data-label="1. Dua arah perpindahan nilai">1. Dua arah perpindahan nilai</h2>
-    <p data-materi="1-dua-arah-perpindahan.1" data-label="Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan…">Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan hal yang sama. Uang yang ada sekarang bisa dibungakan, sedangkan uang yang baru datang tahun depan tidak sempat. Selisih itulah yang dihitung.</p>
+    <h2>1. Dua arah perpindahan nilai</h2>
+    <p>Rp1.000.000 hari ini dan Rp1.000.000 tahun depan bukan hal yang sama. Uang yang ada sekarang bisa dibungakan, sedangkan uang yang baru datang tahun depan tidak sempat. Selisih itulah yang dihitung.</p>
 
     <div class="saklar">
       <button type="button" data-arah="maju">Compounding, maju ke depan</button>
@@ -125,12 +124,12 @@
     <!--
       Mulai dari sini sampai "Apa yang sebenarnya ditunjukkan" semuanya diisi
       skrip dari contoh dan angka yang sedang dipilih di atas. Kalimatnya ada di
-      objek CERITA di bawah, dan tetap bisa diubah lewat halaman /pengajar.
+      objek CERITA di bawah.
     -->
     <h3 id="cthJudul"></h3>
     <div class="soal" id="cthSoal"></div>
 
-    <p style="margin-top:12px;" data-materi="contoh-menabung-untuk-laptop.1" data-label="Dari satu keadaan ini muncul dua pertanyaan yang arah p…">Dari satu keadaan ini muncul dua pertanyaan yang arah pandangnya
+    <p style="margin-top:12px;">Dari satu keadaan ini muncul dua pertanyaan yang arah pandangnya
       berlawanan. Keduanya dijawab rumus yang sama, hanya dibalik.</p>
 
     <div id="cthTanya">
@@ -144,7 +143,7 @@
       </div>
     </div>
 
-    <h3 data-materi="saldo-tabungan-tahun-demi.judul" data-label="Nilainya tahun demi tahun">Nilainya tahun demi tahun</h3>
+    <h3>Nilainya tahun demi tahun</h3>
     <p id="cthTabelAntar"></p>
 
     <div class="tabel-gulir">
@@ -156,7 +155,7 @@
 
     <p style="margin-top:10px;" id="cthTabelCara"></p>
 
-    <h3 data-materi="apa-yang-sebenarnya-ditunjukkan.judul" data-label="Apa yang sebenarnya ditunjukkan angka-angka itu">Apa yang sebenarnya ditunjukkan angka-angka itu</h3>
+    <h3>Apa yang sebenarnya ditunjukkan angka-angka itu</h3>
     <div class="dua" id="cthSimpul">
       <div><b></b><span></span></div>
       <div><b></b><span></span></div>
@@ -164,18 +163,18 @@
 
     <p style="margin-top:14px;" id="cthAnggapan"></p>
 
-    <h3 data-materi="rumusnya-saling-kebalikan.judul" data-label="Rumusnya saling kebalikan">Rumusnya saling kebalikan</h3>
+    <h3>Rumusnya saling kebalikan</h3>
     <div class="rumus">FV = PV × (1 + r)<sup>n</sup></div>
     <div class="rumus">PV =
       <span class="pecahan"><span class="atas">FV</span><span class="bawah">(1 + r)<sup>n</sup></span></span>
     </div>
-    <p style="margin-top:6px;" data-materi="rumusnya-saling-kebalikan.1" data-label="Keduanya persamaan yang sama, hanya dibalik arah pandan…">Keduanya persamaan yang sama, hanya dibalik arah pandangnya. Jika salah satu sudah bisa, yang lain otomatis bisa.</p>
+    <p style="margin-top:6px;">Keduanya persamaan yang sama, hanya dibalik arah pandangnya. Jika salah satu sudah bisa, yang lain otomatis bisa.</p>
   </div>
 
   <!-- ============ 2. SISI ============ -->
   <div class="kotak-materi" id="sisi">
-    <h2 data-materi="2-discount-rate-dan.judul" data-label="2. Discount rate dan interest rate">2. Discount rate dan interest rate</h2>
-    <p data-materi="2-discount-rate-dan.1" data-label="Keduanya sering terasa membingungkan karena angkanya bi…">Keduanya sering terasa membingungkan karena angkanya bisa sama persis. Yang membedakan bukan angkanya, melainkan siapa yang memandang dan ke arah mana pandangannya.</p>
+    <h2>2. Discount rate dan interest rate</h2>
+    <p>Keduanya sering terasa membingungkan karena angkanya bisa sama persis. Yang membedakan bukan angkanya, melainkan siapa yang memandang dan ke arah mana pandangannya.</p>
 
     <div class="saklar">
       <button type="button" data-sisi="pemberi" class="aktif">Dari sisi pemberi modal</button>
@@ -189,7 +188,7 @@
       <div><b>Penerima modal</b><span id="tekPenerima">Menggunakan uang itu sekarang dan mengembalikannya lebih besar nanti. Angkanya disebut bunga atau biaya modal.</span></div>
     </div>
 
-    <h3 data-materi="ringkasnya.judul" data-label="Ringkasnya">Ringkasnya</h3>
+    <h3>Ringkasnya</h3>
     <div class="tabel-gulir">
       <table class="ringkas">
         <thead><tr><th>Istilah</th><th>Digunakan oleh</th><th>Artinya</th><th>Arah</th></tr></thead>
@@ -216,7 +215,7 @@
       </table>
     </div>
 
-    <p style="margin-top:16px;" data-materi="ringkasnya.1" data-label="Satu angka yang sama bisa disebut biaya oleh yang memak…">Satu angka yang sama bisa disebut biaya oleh yang menggunakan uang, dan disebut imbal hasil oleh yang menyerahkan uang. Karena itu ketika perusahaan menilai proyek, angka yang digunakan untuk mendiskonto adalah biaya modalnya sendiri.</p>
+    <p style="margin-top:16px;">Satu angka yang sama bisa disebut biaya oleh yang menggunakan uang, dan disebut imbal hasil oleh yang menyerahkan uang. Karena itu ketika perusahaan menilai proyek, angka yang digunakan untuk mendiskonto adalah biaya modalnya sendiri.</p>
   </div>
 </section>
 
@@ -321,11 +320,6 @@
     'cair.simpul2': 'Jika ada yang menawarkan uang tunai hari ini sebagai gantinya, tawaran di atas {pv} lebih menguntungkan daripada menunggu. Di bawah angka itu, lebih baik menunggu.',
     'cair.anggapan': 'Perhitungan ini menganggap uangnya pasti cair sesuai janji. Jika ada kemungkinan gagal cair, bunga yang dipakai perlu dinaikkan, sehingga nilainya hari ini menjadi lebih kecil.',
   };
-
-  // Didaftarkan supaya kalimatnya bisa diubah pengajar, sama seperti naskah lain.
-  if(window.KafbeMateri){
-    KafbeMateri.daftarPeta('contoh', CERITA, 'Teks contoh, kata dalam { } diisi angka', () => gambarWaktu());
-  }
 
   document.querySelectorAll('[data-contoh]').forEach(b => b.addEventListener('click', () => {
     contoh = b.dataset.contoh;

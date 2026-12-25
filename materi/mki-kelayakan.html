@@ -22,12 +22,11 @@
   #svgGaris{aspect-ratio:660/200;}
   .kotak-materi.belum-tayang{border-left:3px solid var(--gold);}
 </style>
-<!-- Status situs dan naskah materi. Sengaja dimuat di <head> dan tidak
-     ditunda, supaya layar penutup dan naskah pengajar sempat dipasang
-     SEBELUM isi halaman tergambar. -->
+<!-- Status situs dan status fitur. Sengaja dimuat di <head> dan tidak
+     ditunda, supaya layar penutup sempat dipasang SEBELUM isi halaman
+     tergambar. -->
 <script src="/firebase-config.js"></script>
 <script src="/shared/situs.js"></script>
-<script src="/shared/materi.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -60,13 +59,13 @@
   <a class="back-link" href="mki.html">← Kembali ke Manajemen Keuangan dan Investasi</a>
 
   <div class="section-head">
-    <h1 data-materi="kelayakan-proyek.judul" data-label="Kelayakan Proyek">Kelayakan Proyek</h1>
-    <p data-materi="kelayakan-proyek.1" data-label="Empat cara menilai apakah sebuah proyek pantas dijalank…">Empat cara menilai apakah sebuah proyek pantas dijalankan: Payback Period, NPV, IRR, dan Profitability Index.</p>
+    <h1>Kelayakan Proyek</h1>
+    <p>Empat cara menilai apakah sebuah proyek pantas dijalankan: Payback Period, NPV, IRR, dan Profitability Index.</p>
   </div>
 
   <div class="kotak-materi belum-tayang">
-    <h2 data-materi="materi-ini-belum-ditayangkan.judul" data-label="Materi ini belum ditayangkan">Materi ini belum ditayangkan</h2>
-    <p style="margin:0;" data-materi="materi-ini-belum-ditayangkan.1" data-label="Isinya masih menunggu pemeriksaan pengurus, jadi angkan…">Isinya masih menunggu pemeriksaan pengurus, jadi angkanya belum tentu benar. Jangan dijadikan acuan untuk mengerjakan soal.</p>
+    <h2>Materi ini belum ditayangkan</h2>
+    <p style="margin:0;">Isinya masih menunggu pemeriksaan pengurus, jadi angkanya belum tentu benar. Jangan dijadikan acuan untuk mengerjakan soal.</p>
   </div>
 
   <nav class="lompat">
@@ -80,8 +79,8 @@
 
   <!-- ============ SOAL ============ -->
   <div class="kotak-materi" id="soal">
-    <h2 data-materi="soal-yang-dipakai.judul" data-label="Soal yang digunakan">Soal yang digunakan</h2>
-    <p data-materi="soal-yang-dipakai.1" data-label="Venus Corp. mempertimbangkan dua proyek yang saling men…">Venus Corp. mempertimbangkan dua proyek yang saling meniadakan. Modal awal masing-masing $121.000, batas payback period 2 tahun, dan biaya modal 20%. Angkanya boleh diubah sendiri.</p>
+    <h2>Soal yang digunakan</h2>
+    <p>Venus Corp. mempertimbangkan dua proyek yang saling meniadakan. Modal awal masing-masing $121.000, batas payback period 2 tahun, dan biaya modal 20%. Angkanya boleh diubah sendiri.</p>
 
     <div class="saklar">
       <button type="button" data-proyek="X" class="aktif">Proyek X</button>
@@ -104,8 +103,8 @@
 
   <!-- ============ PAYBACK PERIOD ============ -->
   <div class="kotak-materi" id="pp">
-    <h2 data-materi="payback-period.judul" data-label="Payback Period">Payback Period</h2>
-    <p data-materi="payback-period.1" data-label="Berapa lama modal awal kembali. Arus kas dikumpulkan ta…">Berapa lama modal awal kembali. Arus kas dikumpulkan tahun demi tahun sampai menutup modalnya. Cara ini mengabaikan nilai waktu uang, jadi tidak pernah digunakan sendirian.</p>
+    <h2>Payback Period</h2>
+    <p>Berapa lama modal awal kembali. Arus kas dikumpulkan tahun demi tahun sampai menutup modalnya. Cara ini mengabaikan nilai waktu uang, jadi tidak pernah digunakan sendirian.</p>
 
     <div class="gambar-kotak"><svg id="svgPp" viewBox="0 0 660 260"></svg></div>
     <div class="langkah-hitung" id="hitungPp"></div>
@@ -113,8 +112,8 @@
 
   <!-- ============ NPV ============ -->
   <div class="kotak-materi" id="npv">
-    <h2 data-materi="net-present-value.judul" data-label="Net Present Value">Net Present Value</h2>
-    <p data-materi="net-present-value.1" data-label="Seluruh arus kas ditarik ke nilai hari ini, lalu dikura…">Seluruh arus kas ditarik ke nilai hari ini, lalu dikurangi modal awal. Sisanya adalah tambahan kekayaan yang benar-benar didapat setelah biaya modal terpenuhi.</p>
+    <h2>Net Present Value</h2>
+    <p>Seluruh arus kas ditarik ke nilai hari ini, lalu dikurangi modal awal. Sisanya adalah tambahan kekayaan yang benar-benar didapat setelah biaya modal terpenuhi.</p>
 
     <div class="gambar-kotak"><svg id="svgNpv" viewBox="0 0 660 300"></svg></div>
     <div class="tabel-gulir"><table class="data" id="tabelNpv"></table></div>
@@ -123,8 +122,8 @@
 
   <!-- ============ IRR ============ -->
   <div class="kotak-materi" id="irr">
-    <h2 data-materi="internal-rate-of-return.judul" data-label="Internal Rate of Return">Internal Rate of Return</h2>
-    <p data-materi="internal-rate-of-return.1" data-label="Tingkat diskonto yang membuat NPV tepat nol. Tidak ada…">Tingkat diskonto yang membuat NPV tepat nol. Tidak ada rumus langsungnya, sehingga nilainya dicari dengan cara trial and error: ambil dua tingkat diskonto, hitung NPV masing-masing, lalu tarik garis lurus di antaranya untuk menebak di mana NPV menyentuh nol.</p>
+    <h2>Internal Rate of Return</h2>
+    <p>Tingkat diskonto yang membuat NPV tepat nol. Tidak ada rumus langsungnya, sehingga nilainya dicari dengan cara trial and error: ambil dua tingkat diskonto, hitung NPV masing-masing, lalu tarik garis lurus di antaranya untuk menebak di mana NPV menyentuh nol.</p>
 
     <div class="kendali">
       <label>Tebakan pertama <span id="lblR1" class="nilai-besar">15%</span>
@@ -135,27 +134,27 @@
       </label>
     </div>
 
-    <h3 data-materi="garis-bantu-interpolasi.judul" data-label="Garis bantu interpolasi">Garis bantu interpolasi</h3>
+    <h3>Garis bantu interpolasi</h3>
     <div class="gambar-kotak"><svg id="svgGaris" viewBox="0 0 660 200"></svg></div>
     <div class="langkah-hitung" id="hitungIrr"></div>
 
-    <h3 data-materi="kalau-npv-digambar-untuk.judul" data-label="Jika NPV digambar untuk semua tingkat diskonto">Jika NPV digambar untuk semua tingkat diskonto</h3>
+    <h3>Jika NPV digambar untuk semua tingkat diskonto</h3>
     <div class="gambar-kotak"><svg id="svgIrr" viewBox="0 0 660 300"></svg></div>
     <p class="catatan" id="catatanIrr"></p>
   </div>
 
   <!-- ============ PI ============ -->
   <div class="kotak-materi" id="pi">
-    <h2 data-materi="profitability-index.judul" data-label="Profitability Index">Profitability Index</h2>
-    <p data-materi="profitability-index.1" data-label="Nilai sekarang dari seluruh arus kas dibagi modal awal.…">Nilai sekarang dari seluruh arus kas dibagi modal awal. Menjawab pertanyaan berapa rupiah manfaat yang didapat untuk tiap satu rupiah yang ditanam.</p>
+    <h2>Profitability Index</h2>
+    <p>Nilai sekarang dari seluruh arus kas dibagi modal awal. Menjawab pertanyaan berapa rupiah manfaat yang didapat untuk tiap satu rupiah yang ditanam.</p>
     <div class="langkah-hitung" id="hitungPi"></div>
-    <p class="catatan" data-materi="profitability-index.2" data-label="PI dan NPV selalu sepakat: bila NPV di atas nol, PI pas…">PI dan NPV selalu sepakat: bila NPV di atas nol, PI pasti di atas satu. Bedanya, NPV menyebut jumlah uangnya, sedangkan PI menyebut perbandingannya, sehingga lebih enak digunakan membandingkan proyek yang modalnya berbeda jauh.</p>
+    <p class="catatan">PI dan NPV selalu sepakat: bila NPV di atas nol, PI pasti di atas satu. Bedanya, NPV menyebut jumlah uangnya, sedangkan PI menyebut perbandingannya, sehingga lebih enak digunakan membandingkan proyek yang modalnya berbeda jauh.</p>
   </div>
 
   <!-- ============ KESIMPULAN ============ -->
   <div class="kotak-materi" id="putusan">
-    <h2 data-materi="kesimpulan.judul" data-label="Kesimpulan">Kesimpulan</h2>
-    <p data-materi="kesimpulan.1" data-label="Kedua proyek dinilai dengan seluruh alat ukur pada angk…">Kedua proyek dinilai dengan seluruh alat ukur pada angka yang sedang digunakan di atas.</p>
+    <h2>Kesimpulan</h2>
+    <p>Kedua proyek dinilai dengan seluruh alat ukur pada angka yang sedang digunakan di atas.</p>
     <div class="tabel-gulir"><table class="putusan" id="tabelPutusan"></table></div>
     <p class="catatan" id="catatanPutusan"></p>
 
