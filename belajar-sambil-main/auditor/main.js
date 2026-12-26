@@ -1,5 +1,5 @@
 /*
-  Menjadi Auditor: alur permainan.
+  Dit, Auditin Dit: alur permainan.
 
   URUTAN SATU STAGE
 
@@ -104,7 +104,7 @@ async function gambarMenu(){
   const tingkat = Object.keys(TINGKAT), selesai = (t) => STAGE_SIAP.filter(s => s.tingkat === t).every(s => lulus.includes(s));
   $('aksiUtama').replaceChildren(
     berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas besar', saat: { click: () => mulai(berikut, !!jalan) } }, ikon('ik-main'), `${jalan ? 'Lanjutkan' : 'Mulai'} ${namaStage(berikut)}`) : el('p', { kelas: 'dba-tamat' }, 'Semua stage sudah selesai. Kejar tiga bintang di setiap stage.'),
-    el('ol', { kelas: 'dba-jenjang', 'aria-label': 'Jenjang karier Anda' }, tingkat.map(t => el('li', { kelas: selesai(t) ? 'selesai' : t === kini ? 'kini' : '', 'aria-current': t === kini ? 'step' : null }, el('span', {}, selesai(t) ? ikon('ik-cek') : null), TINGKAT[t].jabatan))));
+    el('ol', { kelas: 'dba-jenjang', 'aria-label': 'Jenjang karier Adit' }, tingkat.map(t => el('li', { kelas: selesai(t) ? 'selesai' : t === kini ? 'kini' : '', 'aria-current': t === kini ? 'step' : null }, el('span', {}, selesai(t) ? ikon('ik-cek') : null), TINGKAT[t].jabatan))));
 }
 
 /* ============================================================
@@ -149,6 +149,9 @@ function tanya(judul, teks, ya, tidak){
    3. Scene dan ringkasan
    ============================================================ */
 
+// Adit naik jabatan mengikuti level. Di Tutorial ia sudah menjadi Audit Intern.
+const jabatanAdit = () => TINGKAT[kasus.tingkat === 'tutorial' ? 'intern' : kasus.tingkat].jabatan;
+
 async function putarScene(babak){
   if(atur.mode !== 'kompleks') return false;
   tampilkan('layarAdegan');
@@ -158,6 +161,7 @@ async function putarScene(babak){
       pemutar = new PemutarAdegan({ kanvas: $('kanvas'), lokasi: $('adeganLokasi'), kotak: $('adeganKotak'), nama: $('adeganNama'), jabatan: $('adeganJabatan'), teks: $('adeganTeks'), lewati: $('adeganLewati'), tirai: $('tirai') }, () => { $('pesanBerat').hidden = false; });
     }
     Suara.aturModus('scene');
+    pemutar.jabatan = { adit: jabatanAdit() };
     await pemutar.putar(babak);
     return true;
   }catch(err){
@@ -180,7 +184,7 @@ async function pembuka(){
   if(await putarScene(kasus.adegan.pembuka)) return;
   const T = TINGKAT[kasus.tingkat];
   await kartuRingkas({ atas: kasus.nomor ? `Stage ${kasus.nomor}, ${T.lencana}` : 'Tutorial', judul: kasus.judul, tombol: 'Mulai audit',
-    isi: el('div', {}, el('dl', {}, el('dt', {}, 'Klien'), el('dd', {}, kasus.klien), el('dt', {}, 'Penugasan'), el('dd', {}, kasus.jenis)), el('p', {}, kasus.ringkas), el('p', {}, kasus.tujuan), el('p', {}, 'Satu anomali boleh didukung satu bukti atau lebih, dari dokumen mana pun.'),
+    isi: el('div', {}, el('dl', {}, el('dt', {}, 'Klien'), el('dd', {}, kasus.klien), el('dt', {}, 'Penugasan'), el('dd', {}, kasus.jenis), el('dt', {}, 'Auditor'), el('dd', {}, `Adit, ${jabatanAdit()}`)), el('p', {}, kasus.ringkas), el('p', {}, kasus.tujuan), el('p', {}, 'Satu anomali boleh didukung satu bukti atau lebih, dari dokumen mana pun.'),
       el('p', { kelas: 'dba-penting' }, T.beritahuJumlah ? `Ada ${kasus.anomali.length} anomali yang harus ditemukan.` : 'Jumlah anomali tidak diberitahukan. Hal yang janggal belum tentu salah.')) });
   await tirai(true);
 }
@@ -627,7 +631,7 @@ function gambarHasil(H, lama){
       el('h2', {}, kasus.akhir[H.lulus ? 'sukses' : 'gagal'].judul),
       el('div', { kelas: 'dba-skor' }, el('div', { kelas: 'dba-lingkar', style: `--n:${H.skor}`, role: 'img', 'aria-label': `Skor ${H.skor} persen` }, el('b', {}, H.skor + '%')), gambarBintang(bintang(H.skor)),
         el('div', { kelas: 'dba-angka' }, angka(H.benar, `benar dari ${H.jumlah}`, 'benar'), angka(H.salah.length, 'salah tandai', 'salah'), angka(H.terlewat, 'terlewat'), angka(`${menit}:${String(detik).padStart(2, '0')}`, 'waktu audit'))),
-      el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : 'Ini stage terakhir. Kembali ke menu untuk melihat seluruh perjalanan karier Anda.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.hint.length && hargaHint(kasus) ? ` Hint mengurangi ${kerja.hint.length * hargaHint(kasus)} poin.` : ''),
+      el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : 'Ini stage terakhir. Kembali ke menu untuk melihat seluruh perjalanan karier Adit.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.hint.length && hargaHint(kasus) ? ` Hint mengurangi ${kerja.hint.length * hargaHint(kasus)} poin.` : ''),
       el('div', { kelas: 'dba-aksi' },
         H.lulus && berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas', saat: { click: () => mulai(berikut, false) } }, 'Stage berikutnya') : null,
         el('button', { type: 'button', kelas: 'dba-tombol' + (H.lulus ? '' : ' emas'), saat: { click: () => mulai(stage, false) } }, 'Ulangi audit'),

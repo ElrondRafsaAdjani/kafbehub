@@ -43,7 +43,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Audit Intern' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Audit Intern' },
       blok: [
         meta(['klien', 'Klien', 'PT Kardus Rapi Sentosa'], ['jenis', 'Penugasan', 'Audit laporan keuangan tahun 2025'], ['guna', 'Dipakai untuk', 'Serah terima perusahaan kepada penerus']),
         butir('Arahan dari Bimo, Senior Auditor',
@@ -145,35 +145,35 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'gudang', opsi: {}, lokasi: 'Pabrik PT Kardus Rapi Sentosa, Rabu pukul 09.10',
-        tokoh: { hasan: { di: 'kiri' }, bimo: { di: 'kanan' }, anda: { di: 'jauh' } },
+        tokoh: { hasan: { di: 'kiri' }, bimo: { di: 'kanan' }, adit: { di: 'jauh' } },
         langkah: [
           { k: 'lebar', siapa: 'hasan', teks: 'Awas kepalanya, tumpukannya tinggi. Semua kardus ini dipesan pabrik biskuit untuk tahun baru.', gerak: 'jelaskan', wajah: 'senyum' },
           { k: 'dekat:bimo', siapa: 'bimo', teks: 'Enam belas tahun Bapak bangun ini sendirian. Sekarang mau diserahkan ke putri Bapak, ya?', wajah: 'senyum' },
           { k: 'dekat:hasan', siapa: 'hasan', teks: 'Iya, Nirmala. Bulan Januari. Lutut saya sudah tidak kuat naik turun tangga.', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Ada yang membuat Bapak khawatir sebelum serah terima?', wajah: 'diam' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Ada yang membuat Bapak khawatir sebelum serah terima?', wajah: 'diam' },
           { k: 'dekat:hasan', siapa: 'hasan', teks: 'Uang gaji. Orangnya segitu-gitu saja, tetapi setiap bulan rasanya makin besar. Saya tidak enak kalau menuduh.', gerak: 'pikir', wajah: 'cemas' },
         ] },
       { latar: 'kantor', opsi: { waktu: 'siang' }, lokasi: 'KAP Hantu Biru dan Rekan, Jumat pagi',
-        tokoh: { bimo: { di: 'depan' }, anda: { di: 'meja' } },
+        tokoh: { bimo: { di: 'depan' }, adit: { di: 'meja' } },
         langkah: [
-          { k: 'lebar', siapa: 'bimo', teks: 'Daftar gaji, absensi, dan bukti transfernya sudah masuk. Kas kecilnya juga sudah kita hitung waktu tutup buku.', gerak: 'jelaskan' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Jadi saya cocokkan namanya satu per satu, Kak?', wajah: 'diam' },
+          { k: 'lebar', siapa: 'bimo', teks: 'Dit, daftar gaji, absensi, dan bukti transfernya sudah masuk. Kas kecilnya juga sudah kita hitung waktu tutup buku.', gerak: 'jelaskan' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Jadi saya cocokkan namanya satu per satu, Kak?', wajah: 'diam' },
           { k: 'dekat:bimo', siapa: 'bimo', teks: 'Satu per satu. Gaji itu soal orang, bukan cuma angka. Ada tiga hal yang mengganjal di sini.', gerak: 'tunjuk' },
         ] },
     ],
     sukses: [
       { latar: 'kantor', opsi: { waktu: 'siang' }, lokasi: 'KAP Hantu Biru dan Rekan, tiga hari kemudian',
-        tokoh: { hasan: { di: 'depan' }, anda: { di: 'samping' } },
+        tokoh: { hasan: { di: 'depan' }, adit: { di: 'samping' } },
         langkah: [
-          { k: 'lebar', siapa: 'hasan', teks: 'Jadi selama ini saya menggaji Doni dua kali?', wajah: 'kaget' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Betul, Pak. Nama Bagus Pratama tidak pernah absen, dan rekeningnya milik Doni.', gerak: 'jelaskan' },
+          { k: 'lebar', siapa: 'hasan', teks: 'Jadi selama ini saya menggaji Doni dua kali, Mas Adit?', wajah: 'kaget' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Betul, Pak. Nama Bagus Pratama tidak pernah absen, dan rekeningnya milik Doni.', gerak: 'jelaskan' },
           { k: 'dekat:hasan', siapa: 'hasan', teks: 'Saya kecewa, tetapi lebih baik tahu sekarang daripada Nirmala yang menemukannya nanti.', gerak: 'pikir', wajah: 'cemas' },
         ] },
       { latar: 'gudang', opsi: { pesta: true }, lokasi: 'Hari serah terima, bulan Januari',
-        tokoh: { nirmala: { di: 'kiri' }, hasan: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'jauh', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { nirmala: { di: 'kiri' }, hasan: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'jauh', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'nirmala', teks: 'Mulai bulan ini daftar gaji diperiksa dua orang, dan absensinya saya lihat sendiri.', gerak: 'jelaskan', wajah: 'senyum', bunyi: 'tepuk' },
-          { k: 'dekat:hasan', siapa: 'hasan', teks: 'Nah, itu baru anak saya. Ayo, makan siang dulu. Kali ini kuitansinya saya simpan!', gerak: 'angkat', wajah: 'senyum' },
+          { k: 'dekat:hasan', siapa: 'hasan', teks: 'Nah, itu baru anak saya. Ayo makan siang dulu, Mas Adit. Kali ini kuitansinya saya simpan!', gerak: 'angkat', wajah: 'senyum' },
         ] },
     ],
     gagal: [
@@ -181,7 +181,7 @@ export default {
         tokoh: { nirmala: { di: 'kiri', wajah: 'cemas' }, hasan: { di: 'kanan', gerak: 'lesu', wajah: 'cemas' } },
         langkah: [
           { k: 'lebar', siapa: 'nirmala', teks: 'Yah, sekarang ada empat nama di daftar gaji yang tidak dikenal siapa pun di pabrik.', gerak: 'tunjuk', wajah: 'marah' },
-          { k: 'dekat:hasan', siapa: 'hasan', teks: 'Bukannya waktu itu sudah diperiksa auditor?', gerak: 'lesu', wajah: 'kaget' },
+          { k: 'dekat:hasan', siapa: 'hasan', teks: 'Bukannya waktu itu sudah diperiksa Mas Adit?', gerak: 'lesu', wajah: 'kaget' },
           { k: 'dekat:nirmala', siapa: 'nirmala', teks: 'Sudah, dan katanya bersih. Doni juga sudah berhenti sejak minggu lalu, Yah.', wajah: 'cemas', bunyi: 'gagal' },
         ] },
     ],

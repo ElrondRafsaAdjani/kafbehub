@@ -13,12 +13,12 @@ export default {
   id: 'tekstil', nomor: 7, tingkat: 'junior',
   klien: 'PT Samudra Tekstil Abadi', judul: 'Saham yang Dibekukan', jenis: 'Audit khusus atas permintaan pengawas pasar modal',
   ringkas: 'Harga saham pabrik tekstil ini jatuh dan perdagangannya dihentikan. Direksinya bersikeras semua baik-baik saja.',
-  tujuan: 'Pengawas pasar modal akan memutuskan nasib saham ini dari hasil pemeriksaan Anda. Ribuan pemegang saham kecil ikut menunggu.',
+  tujuan: 'Pengawas pasar modal akan memutuskan nasib saham ini dari hasil pemeriksaan Adit. Ribuan pemegang saham kecil ikut menunggu.',
   suasana: 'gudang',
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Junior Auditor' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Junior Auditor' },
       blok: [
         meta(['klien', 'Yang diperiksa', 'PT Samudra Tekstil Abadi'], ['jenis', 'Penugasan', 'Audit khusus laporan keuangan tahun 2025'], ['guna', 'Diminta oleh', 'Pengawas pasar modal']),
         butir('Arahan dari Ratna, Audit Manager',
@@ -156,44 +156,44 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'bursa', opsi: { naik: false, papan: 'SMTX' }, lokasi: 'Lantai bursa, Senin pagi',
-        tokoh: { wulan: { di: 'gong' }, ratna: { di: 'kiri' }, anda: { di: 'kanan' } },
+        tokoh: { wulan: { di: 'gong' }, ratna: { di: 'kiri' }, adit: { di: 'kanan' } },
         langkah: [
           { k: 'lebar', siapa: 'wulan', teks: 'Sejak pagi ini perdagangan saham Samudra Tekstil kami hentikan. Harganya sudah jatuh tujuh puluh persen.', gerak: 'jelaskan' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Padahal menurut laporannya, perusahaan itu masih untung.', wajah: 'heran' },
           { k: 'dekat:wulan', siapa: 'wulan', teks: 'Itu yang membuat kami bingung. Setiap hari ada pensiunan yang menelepon, menanyakan tabungannya.', wajah: 'cemas' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Kapan hasil pemeriksaannya dibutuhkan, Bu?' },
-          { k: 'dekat:wulan', siapa: 'wulan', teks: 'Dua minggu. Setelah itu kami harus memutuskan, sahamnya dibuka lagi atau dihapus.', gerak: 'tunjuk' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Kapan hasil pemeriksaannya dibutuhkan, Bu?' },
+          { k: 'dekat:wulan', siapa: 'wulan', teks: 'Dua minggu, Mas Adit. Setelah itu kami harus memutuskan, sahamnya dibuka lagi atau dihapus.', gerak: 'tunjuk' },
         ] },
       { latar: 'gudang', opsi: { isi: 'kain' }, lokasi: 'Gudang PT Samudra Tekstil Abadi, hari berikutnya',
-        tokoh: { gunadi: { di: 'kiri' }, anda: { di: 'kanan' }, ratna: { di: 'jauh' } },
+        tokoh: { gunadi: { di: 'kiri' }, adit: { di: 'kanan' }, ratna: { di: 'jauh' } },
         langkah: [
           { k: 'lebar', siapa: 'gunadi', teks: 'Lihat, gudang kami penuh. Perusahaan yang mau bangkrut tidak punya barang sebanyak ini.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Rak yang di ujung itu debunya tebal sekali, Pak. Sudah lama di sini?', gerak: 'tunjuk', wajah: 'heran' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Rak yang di ujung itu debunya tebal sekali, Pak. Sudah lama di sini?', gerak: 'tunjuk', wajah: 'heran' },
           { k: 'dekat:gunadi', siapa: 'gunadi', teks: 'Oh, itu koleksi klasik. Mode itu berputar, nanti juga dicari orang lagi.', gerak: 'pikir', wajah: 'kaget' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Baik, Pak. Kami mulai dari daftar persediaannya, kalau begitu.', wajah: 'diam' },
         ] },
     ],
     sukses: [
       { latar: 'rapat', opsi: { layar: 'turun', papan: 'RAPAT UMUM PEMEGANG SAHAM', judul: 'LABA 2025', angka: 'RUGI' }, lokasi: 'Rapat pemegang saham luar biasa',
-        tokoh: { wulan: { di: 'ujung' }, gunadi: { di: 'kiri1', gerak: 'lesu', wajah: 'cemas' }, anda: { di: 'kanan1' }, ratna: { di: 'kanan2' } },
+        tokoh: { wulan: { di: 'ujung' }, gunadi: { di: 'kiri1', gerak: 'lesu', wajah: 'cemas' }, adit: { di: 'kanan1' }, ratna: { di: 'kanan2' } },
         langkah: [
           { k: 'lebar', siapa: 'wulan', teks: 'Hasil audit menunjukkan perusahaan ini rugi, dan kapasnya dibeli kemahalan dari komisarisnya sendiri.', gerak: 'jelaskan' },
           { k: 'dekat:gunadi', siapa: 'gunadi', teks: 'Saya hanya ingin menjaga harga sahamnya. Saya pikir keadaannya akan membaik.', gerak: 'lesu', wajah: 'cemas' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Pemegang saham berhak tahu lebih dulu, Pak. Mereka yang menanggung akibatnya.', wajah: 'diam' },
         ] },
       { latar: 'bursa', opsi: { naik: true, papan: 'SMTX' }, lokasi: 'Lantai bursa, enam bulan kemudian',
-        tokoh: { wulan: { di: 'gong' }, ratna: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { wulan: { di: 'gong' }, ratna: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'wulan', teks: 'Dengan direksi baru dan laporan yang benar, saham Samudra Tekstil resmi diperdagangkan lagi.', gerak: 'tunjuk', wajah: 'senyum', bunyi: 'gong' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Harganya belum setinggi dulu, tetapi kali ini orang tahu apa yang mereka beli.', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Harganya belum setinggi dulu, tetapi kali ini orang tahu apa yang mereka beli.', wajah: 'senyum' },
         ] },
     ],
     gagal: [
       { latar: 'bursa', opsi: { naik: false, papan: 'SMTX' }, lokasi: 'Lantai bursa, setahun kemudian',
-        tokoh: { wulan: { di: 'gong', wajah: 'cemas' }, ratna: { di: 'kiri', wajah: 'cemas' }, anda: { di: 'kanan', gerak: 'lesu', wajah: 'cemas' } },
+        tokoh: { wulan: { di: 'gong', wajah: 'cemas' }, ratna: { di: 'kiri', wajah: 'cemas' }, adit: { di: 'kanan', gerak: 'lesu', wajah: 'cemas' } },
         langkah: [
           { k: 'lebar', siapa: 'wulan', teks: 'Sahamnya kami buka kembali berdasarkan laporan kalian. Tiga bulan kemudian banknya menagih semua utang sekaligus.', gerak: 'jelaskan', wajah: 'marah' },
-          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Surat bank itu ada di tumpukan dokumen kita.', gerak: 'lesu', wajah: 'cemas' },
+          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Surat bank itu ada di tumpukan dokumen kita, Dit.', gerak: 'lesu', wajah: 'cemas' },
           { k: 'dekat:wulan', siapa: 'wulan', teks: 'Hari ini perusahaannya pailit, dan sahamnya dihapus dari bursa. Teleponnya tidak berhenti berdering.', wajah: 'cemas', bunyi: 'telepon' },
         ] },
     ],

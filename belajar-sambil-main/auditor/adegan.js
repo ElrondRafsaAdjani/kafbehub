@@ -20,6 +20,8 @@ export class PemutarAdegan {
     this.g = new Panggung(el.kanvas);
     this.jalan = false;
     this.maju = () => {};
+    // Jabatan yang berbeda dari bawaan tokohnya, misalnya karena sudah naik.
+    this.jabatan = {};
     this.kurangiGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tekan = () => this.maju();
     el.kotak.addEventListener('click', tekan);
@@ -89,7 +91,8 @@ export class PemutarAdegan {
     if(l.bunyi){ Suara.bunyi(l.bunyi); if(l.bunyi === 'gong') this.sejakGong = 0; }
     if(l.pesta) this.pesta = true;
 
-    el.nama.textContent = T.nama; el.jabatan.textContent = T.jabatan; el.jabatan.hidden = !T.jabatan;
+    const jabatan = this.jabatan[l.siapa] || T.jabatan;
+    el.nama.textContent = T.nama; el.jabatan.textContent = jabatan; el.jabatan.hidden = !jabatan;
     el.kotak.hidden = false; el.kotak.classList.remove('selesai');
     // Teks utuh dibaca pembaca layar, sedangkan huruf demi huruf hanya hiasan.
     el.teks.textContent = '';

@@ -84,7 +84,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Junior Auditor' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Junior Auditor' },
       blok: [
         meta(['klien', 'Klien', 'PT Kilat Elektro Raya'], ['jenis', 'Penugasan', 'Audit laporan keuangan tahun 2025 untuk IPO'], ['batas', 'Tenggat', 'Laporan ditandatangani Jumat ini']),
         butir('Arahan dari Ratna, Audit Manager',
@@ -263,7 +263,7 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'rapat', opsi: { layar: 'naik', papan: 'KILAT ELEKTRO RAYA', angka: '+33,5%' }, lokasi: 'Kantor pusat PT Kilat Elektro Raya, lantai 12',
-        tokoh: { darmawan: { di: 'ujung' }, siska: { di: 'kiri1' }, ratna: { di: 'kanan1' }, anda: { di: 'kanan2' } },
+        tokoh: { darmawan: { di: 'ujung' }, siska: { di: 'kiri1' }, ratna: { di: 'kanan1' }, adit: { di: 'kanan2' } },
         langkah: [
           { k: 'lebar', siapa: 'darmawan', teks: 'Bulan depan kami melantai di bursa. Penjualan naik tiga puluh tiga persen!', gerak: 'angkat', wajah: 'senyum' },
           { k: 'dekat:siska', siapa: 'siska', teks: 'Investor sudah menunggu. Kami berharap auditnya selesai Jumat ini.', wajah: 'cemas' },
@@ -271,23 +271,23 @@ export default {
           { k: 'dekat:darmawan', siapa: 'darmawan', teks: 'Notulen rapat? Oh, tentu. Nanti saya minta sekretaris menyiapkannya.', gerak: 'jelaskan', wajah: 'kaget' },
         ] },
       { latar: 'gudang', opsi: {}, lokasi: 'Gudang utama, sore harinya',
-        tokoh: { ratna: { di: 'kiri' }, anda: { di: 'kanan' } },
+        tokoh: { ratna: { di: 'kiri' }, adit: { di: 'kanan' } },
         langkah: [
-          { k: 'lebar', siapa: 'ratna', teks: 'Ini gudang yang kita hitung bersama pada malam tahun baru. Catatan hitungannya masih kamu simpan?', gerak: 'tunjuk' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Masih, Bu. Ada beberapa jumlah yang berbeda dengan sistem mereka, tetapi sebagian ada penjelasannya.', gerak: 'pikir', wajah: 'heran' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Ini gudang yang kita hitung bersama pada malam tahun baru. Catatan hitungannya masih kamu simpan, Dit?', gerak: 'tunjuk' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Masih, Bu. Ada beberapa jumlah yang berbeda dengan sistem mereka, tetapi sebagian ada penjelasannya.', gerak: 'pikir', wajah: 'heran' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Bagus. Yang berbeda belum tentu salah, dan yang rapi belum tentu benar.', gerak: 'lipat' },
-          { k: 'lebar', siapa: 'ratna', teks: 'Satu lagi. Mulai sekarang saya tidak akan bilang ada berapa masalahnya. Kamu Junior Auditor sekarang.', gerak: 'lipat', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Satu lagi, Dit. Mulai sekarang saya tidak akan bilang ada berapa masalahnya. Kamu Junior Auditor sekarang.', gerak: 'lipat', wajah: 'senyum' },
         ] },
     ],
     sukses: [
       { latar: 'kantor', opsi: { waktu: 'malam' }, lokasi: 'KAP Hantu Biru dan Rekan, Kamis malam',
-        tokoh: { ratna: { di: 'depan' }, anda: { di: 'meja' } },
+        tokoh: { ratna: { di: 'depan' }, adit: { di: 'meja' } },
         langkah: [
-          { k: 'lebar', siapa: 'ratna', teks: 'Penjaminan lima belas miliar, dan penjualan yang barangnya masih di gudang. Kerja bagus.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Mereka mau mengoreksi laporannya, Bu. Labanya turun, tetapi angkanya benar.', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Penjaminan lima belas miliar, dan penjualan yang barangnya masih di gudang. Kerja bagus, Dit.', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Mereka mau mengoreksi laporannya, Bu. Labanya turun, tetapi angkanya benar.', wajah: 'senyum' },
         ] },
       { latar: 'bursa', opsi: { naik: true, papan: 'KLER' }, lokasi: 'Hari pertama pencatatan saham',
-        tokoh: { darmawan: { di: 'gong' }, siska: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, ratna: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'podium', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { darmawan: { di: 'gong' }, siska: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, ratna: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'podium', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'darmawan', teks: 'Dengan ini, PT Kilat Elektro Raya resmi menjadi perusahaan terbuka!', gerak: 'tunjuk', wajah: 'senyum', bunyi: 'gong', pesta: true },
           { k: 'dekat:siska', siapa: 'siska', teks: 'Investor bilang mereka justru percaya karena kami berani mengoreksi laporan.', gerak: 'tepuk', wajah: 'senyum', bunyi: 'tepuk' },
@@ -301,15 +301,15 @@ export default {
           { k: 'dekat:darmawan', siapa: 'darmawan', teks: 'Saham kita turun tujuh puluh persen. Perdagangannya dihentikan.', gerak: 'lesu', wajah: 'cemas' },
         ] },
       { latar: 'kantor', opsi: { waktu: 'malam', hujan: true }, lokasi: 'KAP Hantu Biru dan Rekan, malam itu',
-        tokoh: { ratna: { di: 'depan' }, anda: { di: 'meja', gerak: 'lesu' } },
+        tokoh: { ratna: { di: 'depan' }, adit: { di: 'meja', gerak: 'lesu' } },
         langkah: [
-          { k: 'lebar', siapa: 'ratna', teks: 'Otoritas pasar modal meminta kertas kerja kita. Notulennya ada di map itu sejak awal.', gerak: 'tunjuk', wajah: 'marah', bunyi: 'telepon' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Saya membacanya, Bu. Saya hanya tidak membandingkannya dengan CALK.', gerak: 'lesu', wajah: 'cemas' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Otoritas pasar modal meminta kertas kerja kita, Dit. Notulennya ada di map itu sejak awal.', gerak: 'tunjuk', wajah: 'marah', bunyi: 'telepon' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Saya membacanya, Bu. Saya hanya tidak membandingkannya dengan CALK.', gerak: 'lesu', wajah: 'cemas' },
         ] },
     ],
   },
   akhir: {
     sukses: { judul: 'IPO berjalan dengan laporan yang jujur', isi: 'Laba PT Kilat Elektro Raya dikoreksi turun dan penjaminannya diungkapkan. Investor tetap membeli karena tahu apa yang mereka beli.' },
-    gagal: { judul: 'Saham dihentikan empat bulan setelah IPO', isi: 'Penjaminan Rp15 miliar jatuh tempo dan investor merasa ditipu. Otoritas pasar modal memeriksa perusahaan, direksi, dan kantor audit Anda.' },
+    gagal: { judul: 'Saham dihentikan empat bulan setelah IPO', isi: 'Penjaminan Rp15 miliar jatuh tempo dan investor merasa ditipu. Otoritas pasar modal memeriksa perusahaan, direksi, dan kantor audit tempat Adit bekerja.' },
   },
 };

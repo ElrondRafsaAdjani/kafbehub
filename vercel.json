@@ -7,7 +7,12 @@
   "redirects": [
     {
       "source": "/belajar-sambil-main/di-balik-angka",
-      "destination": "/belajar-sambil-main/menjadi-auditor",
+      "destination": "/belajar-sambil-main/dit-auditin-dit",
+      "permanent": false
+    },
+    {
+      "source": "/belajar-sambil-main/menjadi-auditor",
+      "destination": "/belajar-sambil-main/dit-auditin-dit",
       "permanent": false
     }
   ],

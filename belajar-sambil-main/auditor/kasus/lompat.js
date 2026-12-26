@@ -21,7 +21,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Junior Auditor' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Junior Auditor' },
       blok: [
         meta(['klien', 'Bekerja untuk', 'Angin Timur Ventures, calon investor'], ['target', 'Yang diperiksa', 'PT Lompat Belajar Digital'], ['jenis', 'Penugasan', 'Due diligence untuk pendanaan Rp150 miliar']),
         butir('Arahan dari Ratna, Audit Manager',
@@ -153,43 +153,43 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'startup', opsi: { papan: 'LOMPAT', angka: '+134%' }, lokasi: 'Kantor PT Lompat Belajar Digital, pukul 14.00',
-        tokoh: { reza: { di: 'tengah' }, tania: { di: 'kiri' }, ratna: { di: 'kanan' }, anda: { di: 'jauh' } },
+        tokoh: { reza: { di: 'tengah' }, tania: { di: 'kiri' }, ratna: { di: 'kanan' }, adit: { di: 'jauh' } },
         langkah: [
           { k: 'lebar', siapa: 'reza', teks: 'Selamat datang di Lompat! Sepatunya dilepas saja, beanbag-nya bebas dipakai.', gerak: 'jelaskan', wajah: 'senyum' },
           { k: 'dekat:tania', siapa: 'tania', teks: 'Terima kasih, Reza. Kami sudah mencoba aplikasinya. Anak saya sampai lupa makan.', wajah: 'senyum' },
           { k: 'dekat:reza', siapa: 'reza', teks: 'Nah, itu yang kami mau! Tahun ini kami tumbuh seratus tiga puluh empat persen. Lihat saja grafiknya.', gerak: 'tunjuk', wajah: 'senyum' },
-          { k: 'dekat:tania', siapa: 'tania', teks: 'Grafiknya memang bagus sekali. Karena itu saya ajak tim audit, supaya saya bisa tidur nyenyak.', gerak: 'lipat', wajah: 'senyum' },
+          { k: 'dekat:tania', siapa: 'tania', teks: 'Grafiknya memang bagus sekali. Karena itu saya ajak Adit dan timnya, supaya saya bisa tidur nyenyak.', gerak: 'lipat', wajah: 'senyum' },
           { k: 'dekat:reza', siapa: 'reza', teks: 'Oh, boleh! Datanya terbuka kok. Tinggal minta saja ke saya.', gerak: 'jelaskan', wajah: 'kaget' },
         ] },
       { latar: 'kantor', opsi: { waktu: 'malam' }, lokasi: 'KAP Hantu Biru dan Rekan, malam harinya',
-        tokoh: { ratna: { di: 'depan' }, anda: { di: 'meja', gerak: 'ketik' } },
+        tokoh: { ratna: { di: 'depan' }, adit: { di: 'meja', gerak: 'ketik' } },
         langkah: [
-          { k: 'lebar', siapa: 'ratna', teks: 'Bagaimana kesan pertamamu tentang Reza?' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Orangnya menyenangkan, Bu. Tetapi setiap saya tanya angka, jawabannya selalu grafik.', gerak: 'diam', wajah: 'heran' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Bagaimana kesan pertamamu tentang Reza, Dit?' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Orangnya menyenangkan, Bu. Tetapi setiap saya tanya angka, jawabannya selalu grafik.', gerak: 'diam', wajah: 'heran' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Pengamatan bagus. Ruginya sudah mereka akui, jadi jangan habiskan waktu di situ. Periksa pertumbuhannya.', gerak: 'tunjuk' },
         ] },
     ],
     sukses: [
       { latar: 'startup', opsi: { papan: 'LOMPAT', layar: 'turun', judul: 'PENDAPATAN', angka: '-52,5%', waktu: 'malam' }, lokasi: 'Kantor Lompat, dua minggu kemudian',
-        tokoh: { tania: { di: 'kiri' }, reza: { di: 'kanan', wajah: 'cemas' }, anda: { di: 'jauh' } },
+        tokoh: { tania: { di: 'kiri' }, reza: { di: 'kanan', wajah: 'cemas' }, adit: { di: 'jauh' } },
         langkah: [
           { k: 'lebar', siapa: 'tania', teks: 'Reza, dari sembilan puluh enam miliar, yang benar-benar milikmu cuma sekitar empat puluh enam.', gerak: 'jelaskan' },
           { k: 'dekat:reza', siapa: 'reza', teks: 'Semua startup juga begitu ceritanya. Saya cuma takut kalian tidak jadi masuk.', gerak: 'lesu', wajah: 'cemas' },
           { k: 'dekat:tania', siapa: 'tania', teks: 'Aplikasinya bagus, dan itu nyata. Kembalikan uang rumahnya, terima direktur keuangan dari kami, lalu kita bicara lagi.', gerak: 'lipat' },
         ] },
       { latar: 'startup', opsi: { papan: 'LOMPAT', angka: '+38%', pesta: true }, lokasi: 'Setahun kemudian',
-        tokoh: { reza: { di: 'tengah' }, tania: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { reza: { di: 'tengah' }, tania: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'reza', teks: 'Kami tumbuh tiga puluh delapan persen, dan kali ini setiap rupiahnya bisa saya tunjukkan asalnya!', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
     ],
     gagal: [
       { latar: 'startup', opsi: { papan: 'LOMPAT', layar: 'turun', judul: 'PENGGUNA', angka: '-91%', waktu: 'malam', sepi: true }, lokasi: 'Kantor Lompat, delapan bulan setelah pendanaan',
-        tokoh: { tania: { di: 'kiri', wajah: 'marah' }, anda: { di: 'kanan', gerak: 'lesu', wajah: 'cemas' } },
+        tokoh: { tania: { di: 'kiri', wajah: 'marah' }, adit: { di: 'kanan', gerak: 'lesu', wajah: 'cemas' } },
         langkah: [
           { k: 'lebar', siapa: 'tania', teks: 'Kantornya kosong, gaji karyawan tiga bulan belum dibayar, dan Reza tidak bisa dihubungi.', gerak: 'jelaskan', wajah: 'marah' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Seratus lima puluh miliar habis dalam delapan bulan?', wajah: 'kaget' },
-          { k: 'dekat:tania', siapa: 'tania', teks: 'Pelanggan terbesarnya sudah pergi bahkan sebelum kami tanda tangan. Emailnya ada di tangan kalian.', gerak: 'tunjuk', wajah: 'marah', bunyi: 'gagal' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Seratus lima puluh miliar habis dalam delapan bulan?', wajah: 'kaget' },
+          { k: 'dekat:tania', siapa: 'tania', teks: 'Pelanggan terbesarnya sudah pergi bahkan sebelum kami tanda tangan, Adit. Emailnya ada di tangan kalian.', gerak: 'tunjuk', wajah: 'marah', bunyi: 'gagal' },
         ] },
     ],
   },

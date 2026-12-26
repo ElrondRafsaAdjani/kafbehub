@@ -1,5 +1,5 @@
 /*
-  Pemeriksa kasus game Menjadi Auditor.
+  Pemeriksa kasus game Dit, Auditin Dit.
 
   Angka yang tidak seimbang akan terbaca pemain sebagai anomali, padahal tidak
   ada di kunci jawaban. Berkas ini memeriksa bahwa neraca seimbang, laba dan

@@ -1,5 +1,5 @@
 /*
-  Aturan permainan Menjadi Auditor. Berkas ini tidak menyentuh tampilan, jadi
+  Aturan permainan Dit, Auditin Dit. Berkas ini tidak menyentuh tampilan, jadi
   bisa diuji sendiri lewat scripts/periksa-kasus.mjs.
 
   ISTILAH

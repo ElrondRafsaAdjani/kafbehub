@@ -72,7 +72,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Audit Intern' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Audit Intern' },
       blok: [
         meta(['klien', 'Klien', 'PT Roti Awan Pagi'], ['jenis', 'Penugasan', 'Audit laporan keuangan tahun 2025'], ['guna', 'Dipakai untuk', 'Pengajuan kredit Rp5 miliar ke Bank Cakrawala']),
         butir('Arahan dari Bimo, Senior Auditor',
@@ -171,48 +171,48 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'kantor', opsi: { waktu: 'malam', hujan: true }, lokasi: 'KAP Hantu Biru dan Rekan, pukul 19.40',
-        tokoh: { bimo: { di: 'depan' }, anda: { di: 'meja', gerak: 'ketik' } },
+        tokoh: { bimo: { di: 'depan' }, adit: { di: 'meja', gerak: 'ketik' } },
         langkah: [
-          { k: 'lebar', siapa: 'bimo', teks: 'Masih di sini? Bagus. Saya butuh bantuan untuk klien baru kita, PT Roti Awan Pagi.', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Toko roti yang antreannya selalu panjang itu, Kak?', gerak: 'diam', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'bimo', teks: 'Masih di sini, Dit? Bagus. Saya butuh bantuan untuk klien baru kita, PT Roti Awan Pagi.', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Toko roti yang antreannya selalu panjang itu, Kak?', gerak: 'diam', wajah: 'senyum' },
           { k: 'dekat:bimo', siapa: 'bimo', teks: 'Itu dia. Mereka mau membuka lima outlet baru, dan modalnya dari kredit bank lima miliar.', gerak: 'jelaskan' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Dan banknya minta laporan keuangan yang sudah diaudit dulu.', gerak: 'pikir' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Dan banknya minta laporan keuangan yang sudah diaudit dulu.', gerak: 'pikir' },
           { k: 'lebar', siapa: 'bimo', teks: 'Tepat. Besok pagi kita temui direkturnya di outlet pusat. Pulanglah, sebelum hujannya makin deras.', gerak: 'tunjuk', wajah: 'senyum', bunyi: 'petir' },
         ] },
       { latar: 'toko', opsi: { jenis: 'roti', papan: 'ROTI AWAN PAGI', waktu: 'siang' }, lokasi: 'Outlet pusat PT Roti Awan Pagi, keesokan paginya',
-        tokoh: { lestari: { di: 'kasir' }, bimo: { di: 'pelanggan' }, anda: { di: 'kiri' } },
+        tokoh: { lestari: { di: 'kasir' }, bimo: { di: 'pelanggan' }, adit: { di: 'kiri' } },
         langkah: [
           { k: 'lebar', siapa: 'lestari', teks: 'Selamat datang di Roti Awan Pagi! Maaf ramai, dari subuh antreannya belum putus.', gerak: 'jelaskan', wajah: 'senyum' },
           { k: 'dekat:bimo', siapa: 'bimo', teks: 'Justru pertanda bagus, Bu. Penjualan tahun ini memang naik, ya?', wajah: 'senyum' },
           { k: 'dekat:lestari', siapa: 'lestari', teks: 'Naik empat puluh persen, sejak dua outlet baru buka bulan Maret. Uang masuk terus, saya sendiri sampai kaget!', gerak: 'angkat', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Wah, selamat, Bu. Jadi kredit bank ini untuk lima outlet berikutnya?', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Wah, selamat, Bu. Jadi kredit bank ini untuk lima outlet berikutnya?', wajah: 'senyum' },
           { k: 'dekat:lestari', siapa: 'lestari', teks: 'Iya, mumpung sedang ramai. Laporannya disusun staf keuangan saya. Katanya, dengan laporan seperti itu bank pasti setuju.', gerak: 'jelaskan' },
           { k: 'dekat:bimo', siapa: 'bimo', teks: 'Pasti setuju? Kalau begitu, boleh kami lihat dokumennya, Bu?', gerak: 'pikir', wajah: 'heran' },
           { k: 'dekat:lestari', siapa: 'lestari', teks: 'Silakan, semuanya ada di ruang belakang. Terus terang, saya lebih paham adonan daripada angka.', wajah: 'cemas' },
-          { k: 'lebar', siapa: 'bimo', teks: 'Ini bagianmu. Saya sudah membaca sekilas, dan ada tiga hal yang tidak masuk akal. Temukan semuanya.', gerak: 'tunjuk' },
+          { k: 'lebar', siapa: 'bimo', teks: 'Dit, auditin Dit. Saya sudah membaca sekilas, dan ada tiga hal yang tidak masuk akal. Temukan semuanya.', gerak: 'tunjuk' },
         ] },
     ],
     sukses: [
       { latar: 'rapat', opsi: { layar: 'naik', papan: 'BANK CAKRAWALA', angka: '+40,0%' }, lokasi: 'Bank Cakrawala, dua minggu kemudian',
-        tokoh: { hendra: { di: 'ujung' }, lestari: { di: 'kiri1' }, bimo: { di: 'kanan1' }, anda: { di: 'kanan2' } },
+        tokoh: { hendra: { di: 'ujung' }, lestari: { di: 'kiri1' }, bimo: { di: 'kanan1' }, adit: { di: 'kanan2' } },
         langkah: [
           { k: 'lebar', siapa: 'hendra', teks: 'Laporan hasil koreksi sudah kami terima. Nilai tanahnya kembali wajar dan kasnya cocok.', gerak: 'jelaskan' },
           { k: 'dekat:lestari', siapa: 'lestari', teks: 'Saya malu, tetapi lega. Pembayaran ganda itu juga sudah dikembalikan pemasok.', wajah: 'senyum' },
           { k: 'dekat:hendra', siapa: 'hendra', teks: 'Justru karena laporannya jujur, kreditnya kami setujui.', gerak: 'jabat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
       { latar: 'toko', opsi: { jenis: 'roti', papan: 'ROTI AWAN PAGI', waktu: 'siang', pesta: true }, lokasi: 'Pembukaan outlet kesepuluh',
-        tokoh: { lestari: { di: 'pelanggan', gerak: 'angkat', wajah: 'senyum' }, anda: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, bimo: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { lestari: { di: 'pelanggan', gerak: 'angkat', wajah: 'senyum' }, adit: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, bimo: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
-          { k: 'lebar', siapa: 'lestari', teks: 'Outlet kesepuluh resmi dibuka! Roti pertama untuk tim audit.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
+          { k: 'lebar', siapa: 'lestari', teks: 'Outlet kesepuluh resmi dibuka! Roti pertama untuk Mas Adit dan timnya.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
     ],
     gagal: [
       { latar: 'rapat', opsi: { layar: 'turun', papan: 'BANK CAKRAWALA', judul: 'NILAI TANAH', angka: '-96,8%' }, lokasi: 'Bank Cakrawala, tiga bulan kemudian',
-        tokoh: { hendra: { di: 'ujung' }, lestari: { di: 'kiri1' }, bimo: { di: 'kanan1' }, anda: { di: 'kanan2' } },
+        tokoh: { hendra: { di: 'ujung' }, lestari: { di: 'kiri1' }, bimo: { di: 'kanan1' }, adit: { di: 'kanan2' } },
         langkah: [
           { k: 'lebar', siapa: 'hendra', teks: 'Kami menilai ulang jaminannya. Tanah itu nilainya lima ratus juta, bukan lima belas miliar.', gerak: 'tunjuk', wajah: 'marah' },
           { k: 'dekat:lestari', siapa: 'lestari', teks: 'Tapi laporannya sudah diaudit!', gerak: 'jelaskan', wajah: 'kaget' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Kesalahan itu ada di depan mata saya, dan saya melewatkannya.', gerak: 'lesu', wajah: 'cemas' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Kesalahan itu ada di depan mata saya, dan saya melewatkannya.', gerak: 'lesu', wajah: 'cemas' },
         ] },
       { latar: 'toko', opsi: { jenis: 'roti', papan: 'ROTI AWAN PAGI', waktu: 'malam', tutup: true, hujan: true }, lokasi: 'Outlet pusat, malam itu',
         tokoh: { lestari: { di: 'pelanggan', gerak: 'lesu', wajah: 'cemas' } },
