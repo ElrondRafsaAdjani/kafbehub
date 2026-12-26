@@ -1,3 +1,8 @@
 # Belajar Sambil Main
 
-Folder ini disiapkan untuk game pembelajaran (yang menggabungkan materi kuliah ke dalam game). Belum ada game yang dipublikasikan di sini.
+Game pembelajaran yang menggabungkan materi kuliah ke dalam permainan.
+
+- `menjadi-auditor.html` dan folder `auditor/`: audit dan due diligence.
+- `serve-please.html` dan folder `operasi/`: critical path, lean, dan tata letak.
+
+Penjelasan untuk pengurus ada di `PANDUAN-PENGURUS.md`, Bagian 2D dan 2E.

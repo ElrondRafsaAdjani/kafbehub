@@ -60,6 +60,7 @@ const DAFTAR_HALAMAN = [
   { nama: 'Manajemen Keuangan & Investasi', berkas: '/materi/mki.html' },
   { nama: 'Flappy Owl',                     berkas: '/game-santai/flappy-owl.html' },
   { nama: 'Menjadi Auditor',                berkas: '/belajar-sambil-main/menjadi-auditor.html' },
+  { nama: 'Serve Please!',                  berkas: '/belajar-sambil-main/serve-please.html' },
 ];
 
 // Bagian yang bisa dicentang pada catatan versi. Halaman publik diambil dari

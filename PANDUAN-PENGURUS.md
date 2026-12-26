@@ -949,6 +949,69 @@ melihatnya. Karena itu skor game ini jangan dipakai sebagai nilai tugas.
 
 ---
 
+## Bagian 2E - Game Serve Please!
+
+Game 3D untuk Manajemen Operasi. Halamannya ada di
+`/belajar-sambil-main/serve-please`, dan kartunya tampil di bagian Belajar
+Sambil Bermain pada beranda. Materinya critical path, lean, dan manajemen tata
+letak. Tidak ada yang perlu dipasang: bintang, rekor, dan layout disimpan di
+device masing-masing pemain, dan tidak ada data yang dikirim ke Firestore.
+
+Pemain menata alat di lantai tanpa batas waktu, lalu mengendalikan burung
+hantu biru untuk mengerjakan semua aktivitas secepat mungkin.
+
+| Stage | Level | Tempat | Critical path | Konsep setelah selesai |
+|---|---|---|---|---|
+| 1 | Easy | Kedai Burger | 23 detik | Critical path adalah jalur terpanjang |
+| 2 | Easy | Toko Roti | 41 detik | Menunggu adalah pemborosan |
+| 3 | Easy | Laundry Kilat | 44 detik | Motion dan transportation |
+| 4 | Medium | Sablon Kaos | 49 detik | Work cell berbentuk huruf U |
+| 5 | Medium | Gudang Online | 47 detik | Jarak angkut |
+| 6 | Medium | Pabrik Mebel | 51 detik | Alat yang tidak boleh berdekatan |
+| 7 | Medium | Pit Stop Balap | 31 detik | SMED |
+| 8 | Hard | Pabrik Smartphone | 56 detik | Product-oriented layout |
+| 9 | Hard | Pabrik Mobil | 66 detik | Lini perakitan dan slack |
+| 10 | Hard | Landasan Roket | 54 detik | Fixed-position layout |
+
+### Bintang
+
+- **Tiga bintang**: waktunya paling lama critical path ditambah 10 detik.
+- **Dua bintang**: paling lama critical path ditambah 20 detik.
+- **Satu bintang**: lebih lama dari itu, asalkan semua aktivitas selesai.
+
+Satu bintang sudah cukup untuk membuka stage berikutnya. Waktu longgar 10 detik
+itu diatur lewat `BUFFER` di `belajar-sambil-main/operasi/cpm.js`.
+
+### Mengubah atau menambah stage
+
+Semua isi stage ada di satu file, yaitu `belajar-sambil-main/operasi/stage.js`:
+aktivitas, syarat, lama, alat, ukuran lantai, dan teks konsepnya. Critical path
+tidak ditulis di sana karena selalu dihitung sendiri oleh game.
+
+Setelah mengubahnya, jalankan pemeriksanya:
+
+```
+node scripts/periksa-operasi.mjs
+```
+
+Pemeriksa itu mencari layout dan urutan kerja yang bagus untuk setiap stage,
+lalu memainkannya. Kalau tiga bintang ternyata mustahil dicapai oleh satu
+orang, stage itu dilaporkan. Untuk memeriksa satu stage saja, tambahkan
+nomornya di belakang perintah.
+
+Gambar tiap stage ada di `belajar-sambil-main/operasi/gambar/`, berukuran
+640 x 400 piksel.
+
+### Menguji semua stage
+
+Saklar untuk membuka semua stage ada di `/adminkafbe`, tab **Kunci Jawaban**.
+Saklar itu hanya berlaku di browser yang dipakai.
+
+Mode multiplayer belum tersedia. Kartunya di halaman game bertuliskan Segera
+hadir.
+
+---
+
 ## Bagian 3 - Mengelola admin
 
 ### Menambah admin operasional baru
