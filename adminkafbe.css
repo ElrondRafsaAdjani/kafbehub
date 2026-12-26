@@ -372,7 +372,20 @@
 .ak-versi-oleh{margin-top:10px; font-size:0.78rem; color:var(--ink-soft);}
 
 /* ---------- Kunci jawaban game ---------- */
-.ak-jawab-pilih{margin-top:18px;}
+/* Semua stage ditampilkan sebagai tombol, bukan dropdown, supaya langsung
+   terlihat bahwa kuncinya tersedia untuk setiap stage. */
+.ak-jawab-stage{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap:8px;}
+.ak-jawab-stage button{
+  display:grid; gap:2px; padding:10px 13px; text-align:left; cursor:pointer;
+  font:inherit; font-size:0.84rem; line-height:1.4; color:var(--ink-soft);
+  background:var(--surface); border:1px solid var(--line-kuat); border-radius:var(--radius-sm);
+}
+.ak-jawab-stage strong{font-size:0.95rem; color:var(--owl-dark2);}
+.ak-jawab-stage button:hover{border-color:var(--owl-dark2);}
+.ak-jawab-stage button[aria-pressed=true]{color:var(--ink); background:var(--biru-latar); border-color:var(--biru); box-shadow:inset 3px 0 0 var(--biru);}
+#kunciIsi{scroll-margin-top:calc(var(--tinggi-nav) + 12px);}
+.ak-jawab-pindah{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:20px;}
+.ak-jawab-pindah .maju{margin-left:auto;}
 .ak-jawab-ringkas{margin:0 0 16px; color:var(--ink-soft); line-height:1.6;}
 .ak-jawab{list-style:none; margin:0 0 20px; padding:0; display:grid; gap:14px;}
 .ak-jawab > li{padding:18px 20px; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--biru); border-radius:var(--radius-md);}
@@ -388,6 +401,7 @@
 .ak-jawab-lain summary{font-weight:700; color:var(--owl-dark2); cursor:pointer;}
 .ak-jawab-lain[open] summary{margin-bottom:10px;}
 @media (max-width:620px){
+  .ak-jawab-stage{grid-template-columns:repeat(2, minmax(0,1fr));}
   .ak-jawab > li, .ak-jawab-lain{padding:14px;}
   .ak-jawab-bukti li{grid-template-columns:minmax(0,1fr);}
   .ak-jawab-bukti em{grid-column:1;}
