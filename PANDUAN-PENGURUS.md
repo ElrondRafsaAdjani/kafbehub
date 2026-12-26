@@ -1012,6 +1012,22 @@ hadir.
 
 ---
 
+## Bagian 2F - Thumbnail game di beranda
+
+Aturan ini berlaku untuk Menjadi Auditor, Serve Please!, dan setiap game baru
+di bagian Belajar Sambil Bermain. Kartunya memakai gambar diam dari scene game
+itu sendiri, dengan gaya yang sama seperti sampul di halaman gamenya. Bukan
+ikon dan bukan gambar bergerak.
+
+- Simpan sebagai `kartu.webp` di folder `gambar/` milik gamenya, berukuran
+  700 x 500 piksel dan sebaiknya di bawah 60 KB.
+- Tokoh utamanya harus terlihat jelas, karena di laptop gambar itu hanya
+  tampil selebar 260 piksel.
+- Di `index.html`, pakai kelas `kg-gambar kg-foto` seperti dua kartu yang
+  sudah ada.
+
+---
+
 ## Bagian 3 - Mengelola admin
 
 ### Menambah admin operasional baru

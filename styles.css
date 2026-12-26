@@ -409,6 +409,10 @@ nav.links a.nav-tidak-aktif{color:var(--mati-teks); font-weight:500;}
 .kartu-game .kg-gambar svg{width:116px;}
 .kartu-game .kg-lukisan{background:var(--bg-deep); color:var(--owl-dark2);}
 .kartu-game .kg-lukisan svg{width:176px; height:99px;}
+/* Gambar dari scene game, memenuhi seluruh kotaknya. Dipakai semua game di
+   bagian Belajar Sambil Bermain, dengan file berukuran 700 x 500 piksel. */
+.kartu-game .kg-foto{position:relative; overflow:hidden;}
+.kartu-game .kg-foto img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 .kartu-game + .kartu-game{margin-top:16px;}
 .kartu-game > :not(.kg-gambar){margin-inline:24px;}
 .kartu-game > h3{align-self:end; padding-top:20px; font-size:1.2rem;}
@@ -417,6 +421,7 @@ nav.links a.nav-tidak-aktif{color:var(--mati-teks); font-weight:500;}
 @media (max-width:640px){
   .kartu-game{grid-template-columns:minmax(0,1fr); grid-template-rows:none;}
   .kartu-game .kg-gambar{min-height:150px; grid-row:auto;}
+  .kartu-game .kg-foto{aspect-ratio:7 / 5;}
 }
 
 /* ---------- Elemen bersama yang bisa dimatikan ----------
