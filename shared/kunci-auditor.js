@@ -58,8 +58,14 @@ function gambarStage(s){
   ].filter(Boolean));
 }
 
+const SAKLAR_UJI = [['kunciUji', KUNCI_UJI], ['kunciUjiOperasi', KUNCI_UJI_OPERASI]];
+
 let terpasang = false;
 export function pasangKunci(){
+  // Saklar yang sama juga ada di tab Game, jadi dibaca ulang tiap tab ini dibuka.
+  for(const [id, kunci] of SAKLAR_UJI){
+    try{ $(id).checked = localStorage.getItem(kunci) === 'true'; }catch(e){ $(id).disabled = true; }
+  }
   if(terpasang) return;
   terpasang = true;
 
@@ -67,9 +73,8 @@ export function pasangKunci(){
     el('strong', {}, namaStage(s)), el('span', {}, s.kasus.klien), el('span', {}, `${TINGKAT[s.tingkat].nama}, ${s.kasus.anomali.length} anomali`))));
   $('kunciHint').textContent = `Setiap hint mengurangi ${HARGA_HINT} poin, kecuali di Tutorial.`;
 
-  for(const [id, kunci] of [['kunciUji', KUNCI_UJI], ['kunciUjiOperasi', KUNCI_UJI_OPERASI]]){
+  for(const [id, kunci] of SAKLAR_UJI){
     const saklar = $(id);
-    try{ saklar.checked = localStorage.getItem(kunci) === 'true'; }catch(e){ saklar.disabled = true; }
     saklar.addEventListener('change', () => { saklar.checked ? localStorage.setItem(kunci, 'true') : localStorage.removeItem(kunci); });
   }
 

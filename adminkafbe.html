@@ -92,6 +92,7 @@
       <button class="op-tab-btn" data-tab="tampilan" role="tab">Tampilan Situs</button>
       <button class="op-tab-btn" data-tab="status" role="tab">Status Situs</button>
       <button class="op-tab-btn" data-tab="catatan" role="tab">Catatan Versi</button>
+      <button class="op-tab-btn" data-tab="game" role="tab">Game</button>
       <button class="op-tab-btn" data-tab="kunci" role="tab">Kunci Jawaban</button>
     </nav>
 
@@ -323,6 +324,24 @@
       </form>
 
       <div id="daftarCatatan" class="ak-riwayat"></div>
+    </section>
+
+    <!-- ---------- GAME ---------- -->
+    <!-- Diisi shared/atur-game.js saat tabnya dibuka. -->
+    <section class="op-panel" id="panel-game" hidden>
+      <div class="op-panel-kepala">
+        <div>
+          <h2>Game</h2>
+          <p>
+            Tutup satu game untuk maintenance, atau tekan Atur stage untuk
+            memilih stage mana yang tampil sebagai Coming Soon. Setiap perubahan
+            langsung tersimpan dan tayang, juga saat situs sedang aktif. Mode uji
+            membuat game dan stage yang ditutup tetap bisa dibuka di browser ini.
+          </p>
+        </div>
+      </div>
+      <p class="op-pesan" id="gamePesan" role="alert"></p>
+      <div id="gameIsi"></div>
     </section>
 
     <!-- ---------- KUNCI JAWABAN ---------- -->

@@ -443,6 +443,8 @@ nav.links a.nav-tidak-aktif{color:var(--mati-teks); font-weight:500;}
    terkunci kosong hanya karena jaringan sedang buruk. */
 .situs-menunggu body > *{visibility:hidden;}
 .situs-body-tutup{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;}
+/* Pemberitahuan untuk pengurus yang membuka game tertutup lewat mode uji. */
+.situs-pita-uji{margin:0; padding:10px 16px; font-size:0.92rem; font-weight:600; line-height:1.5; text-align:center; color:var(--hati); background:var(--hati-latar);}
 .situs-tutup{width:100%; display:flex; justify-content:center;}
 .situs-tutup-kartu{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);

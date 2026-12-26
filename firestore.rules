@@ -240,11 +240,13 @@ service cloud.firestore {
       halaman admin. Halaman admin bisa dilewati lewat Console peramban;
       aturan ini tidak bisa.
 
-      Ada dua jalan yang diizinkan:
+      Ada tiga jalan yang diizinkan:
         1. Dokumennya sudah berstatus maintenance, sehingga isinya bebas
            diubah selagi pengunjung melihat layar pemeliharaan.
         2. Yang berubah hanya saklar statusnya sendiri, sehingga situs tetap
            bisa dimasukkan ke dan dikeluarkan dari pemeliharaan.
+        3. Yang berubah hanya kolom "game", sehingga satu game atau satu stage
+           bisa ditutup dari tab Game tanpa menutup seluruh situs.
 
       Akibatnya, mengubah naskah atau status fitur saat situs masih aktif
       selalu ditolak server, siapa pun yang mencoba dan lewat cara apa pun.
@@ -256,6 +258,9 @@ service cloud.firestore {
            resource.data.statusSitus == 'maintenance'
         || request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['statusSitus', 'diperbaruiPada', 'diperbaruiOleh'])
+        || (request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['game', 'diperbaruiPada', 'diperbaruiOleh'])
+             && request.resource.data.game is map)
       );
       allow delete: if false;
     }

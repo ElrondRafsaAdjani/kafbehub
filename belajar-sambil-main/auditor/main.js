@@ -56,12 +56,22 @@ function saranMode(){
   return { gl2, saran: gl2 && !kecil && !lambat && !tenang ? 'kompleks' : 'simple' };
 }
 
+/*
+  Stage yang ditutup pengurus dari tab Game di /adminkafbe. Bagi pemain stage
+  itu Coming Soon dan dilewati saat menentukan stage berikutnya. Skor yang sudah
+  ada tetap disimpan, jadi kembali tampil setelah stage-nya dibuka lagi.
+*/
+let ditutup = [];
+const comingSoon = (s) => !!s.kasus && ditutup.includes(s.kasus.id) && baca(KUNCI_UJI) !== true;
+const tersedia = () => STAGE_SIAP.filter(s => !comingSoon(s));
+
 const terbuka = async (s) => {
-  const i = STAGE_SIAP.indexOf(s);
+  const daftar = tersedia(), i = daftar.indexOf(s);
+  if(i < 0) return false;
   // Tutorial dan stage pertama selalu terbuka, jadi tutorial boleh dilewati.
   // Stage yang pernah dimainkan tetap terbuka walaupun ada stage baru yang
   // disisipkan sebelumnya.
-  return i <= 1 || baca(KUNCI_UJI) === true || (await KafbeStorage.getBest(idSkor(s))) > 0 || (await KafbeStorage.getBest(idSkor(STAGE_SIAP[i - 1]))) >= BATAS_LULUS;
+  return i <= 1 || baca(KUNCI_UJI) === true || (await KafbeStorage.getBest(idSkor(s))) > 0 || (await KafbeStorage.getBest(idSkor(daftar[i - 1]))) >= BATAS_LULUS;
 };
 
 const namaStage = (s) => s.nomor ? 'Stage ' + s.nomor : 'Tutorial';
@@ -73,8 +83,9 @@ function kartuStage(s, { buka, terbaik, berjalan }){
   const T = TINGKAT[s.tingkat], K = s.kasus, lulus = terbaik >= BATAS_LULUS;
   const gambar = (...isi) => el('div', { kelas: 'dba-gambar' }, el('img', { src: `auditor/gambar/stage-${s.nomor}.webp`, alt: '', width: 640, height: 360, loading: 'lazy' }), el('span', { kelas: 'dba-level ' + s.tingkat }, T.lencana), isi);
   if(!K) return el('li', { kelas: 'dba-stage nanti' }, gambar(), el('div', { kelas: 'dba-stage-isi' }, el('p', { kelas: 'dba-nomor' }, namaStage(s)), el('h3', {}, 'Segera hadir')));
+  if(comingSoon(s)) return el('li', { kelas: 'dba-stage nanti' }, gambar(), el('div', { kelas: 'dba-stage-isi' }, el('p', { kelas: 'dba-nomor' }, namaStage(s)), el('h3', {}, K.judul), el('p', { kelas: 'dba-segera' }, 'Coming Soon')));
   if(!buka){
-    const sebelum = STAGE_SIAP[STAGE_SIAP.indexOf(s) - 1];
+    const daftar = tersedia(), sebelum = daftar[daftar.indexOf(s) - 1];
     return el('li', { kelas: 'dba-stage kunci' }, gambar(el('span', { kelas: 'dba-gembok' }, ikon('ik-kunci'))),
       el('div', { kelas: 'dba-stage-isi' }, el('p', { kelas: 'dba-nomor' }, namaStage(s)), el('h3', {}, K.judul), el('p', { kelas: 'dba-klien' }, K.klien), el('p', { kelas: 'dba-syarat' }, `Capai skor ${BATAS_LULUS} di ${namaStage(sebelum)} untuk membuka`)));
   }
@@ -89,21 +100,21 @@ function kartuStage(s, { buka, terbaik, berjalan }){
 
 async function gambarMenu(){
   $('modeUji').hidden = baca(KUNCI_UJI) !== true;
-  const lanjut = baca(KUNCI_KERJA), data = new Map();
-  for(const s of STAGE_SIAP){
+  const lanjut = baca(KUNCI_KERJA), data = new Map(), siap = tersedia(), nanti = STAGE_SIAP.length - siap.length;
+  for(const s of siap){
     const berjalan = !!lanjut && lanjut.id === s.kasus.id;
     data.set(s, { buka: berjalan || await terbuka(s), terbaik: await KafbeStorage.getBest(idSkor(s)), berjalan });
   }
   $('daftarStage').replaceChildren(...STAGE.map(s => kartuStage(s, data.get(s) || {})));
 
-  const lulus = STAGE_SIAP.filter(s => data.get(s).terbaik >= BATAS_LULUS), jumlahBintang = STAGE_SIAP.reduce((a, s) => a + bintang(data.get(s).terbaik), 0);
-  $('rekapStage').textContent = `${lulus.length} dari ${STAGE_SIAP.length} stage selesai, ${jumlahBintang} dari ${STAGE_SIAP.length * 3} bintang`;
+  const lulus = siap.filter(s => data.get(s).terbaik >= BATAS_LULUS), jumlahBintang = siap.reduce((a, s) => a + bintang(data.get(s).terbaik), 0);
+  $('rekapStage').textContent = `${lulus.length} dari ${siap.length} stage selesai, ${jumlahBintang} dari ${siap.length * 3} bintang` + (nanti ? `. ${nanti} stage Coming Soon` : '');
 
   // Tombol besar di sampul selalu mengarah ke hal berikutnya yang perlu dikerjakan.
-  const jalan = STAGE_SIAP.find(s => data.get(s).berjalan), berikut = jalan || STAGE_SIAP.find(s => data.get(s).buka && data.get(s).terbaik < BATAS_LULUS && (s.nomor || !lulus.length)), kini = (berikut || STAGE_SIAP.at(-1)).tingkat;
-  const tingkat = Object.keys(TINGKAT), selesai = (t) => STAGE_SIAP.filter(s => s.tingkat === t).every(s => lulus.includes(s));
+  const jalan = siap.find(s => data.get(s).berjalan), berikut = jalan || siap.find(s => data.get(s).buka && data.get(s).terbaik < BATAS_LULUS && (s.nomor || !lulus.length)), kini = (berikut || siap.at(-1) || STAGE_SIAP[0]).tingkat;
+  const tingkat = Object.keys(TINGKAT), selesai = (t) => { const d = siap.filter(s => s.tingkat === t); return d.length > 0 && d.every(s => lulus.includes(s)); };
   $('aksiUtama').replaceChildren(
-    berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas besar', saat: { click: () => mulai(berikut, !!jalan) } }, ikon('ik-main'), `${jalan ? 'Lanjutkan' : 'Mulai'} ${namaStage(berikut)}`) : el('p', { kelas: 'dba-tamat' }, 'Semua stage sudah selesai. Kejar tiga bintang di setiap stage.'),
+    berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas besar', saat: { click: () => mulai(berikut, !!jalan) } }, ikon('ik-main'), `${jalan ? 'Lanjutkan' : 'Mulai'} ${namaStage(berikut)}`) : el('p', { kelas: 'dba-tamat' }, !siap.length ? 'Semua stage masih Coming Soon. Silakan kembali beberapa saat lagi.' : nanti ? 'Semua stage yang tersedia sudah selesai. Stage lainnya Coming Soon.' : 'Semua stage sudah selesai. Kejar tiga bintang di setiap stage.'),
     el('ol', { kelas: 'dba-jenjang', 'aria-label': 'Jenjang karier Adit' }, tingkat.map(t => el('li', { kelas: selesai(t) ? 'selesai' : t === kini ? 'kini' : '', 'aria-current': t === kini ? 'step' : null }, el('span', {}, selesai(t) ? ikon('ik-cek') : null), TINGKAT[t].jabatan))));
 }
 
@@ -288,7 +299,7 @@ function gambarLembar(){
 }
 // Lebar layar bisa berubah saat smartphone diputar, jadi tabelnya diukur ulang.
 let lebarLembar = 0;
-new ResizeObserver(([x]) => { const w = Math.round(x.contentRect.width); if(w && w !== lebarLembar){ lebarLembar = w; muatkanTabel($('lembar'), true); } }).observe($('lembar'));
+if($('lembar')) new ResizeObserver(([x]) => { const w = Math.round(x.contentRect.width); if(w && w !== lebarLembar){ lebarLembar = w; muatkanTabel($('lembar'), true); } }).observe($('lembar'));
 function tandaiPanel(){ for(const l of $('lembar').querySelectorAll('.dba-panel-lembar')) l.classList.toggle('aktif', +l.dataset.panel === panelAktif); gambarDaftar(); }
 
 function aturBanding(hidup){
@@ -604,7 +615,7 @@ async function submit(){
 }
 
 function gambarHasil(H, lama){
-  const berikut = STAGE_SIAP[STAGE_SIAP.indexOf(stage) + 1], menit = Math.floor(kerja.detik / 60), detik = kerja.detik % 60;
+  const berikut = STAGE_SIAP.slice(STAGE_SIAP.indexOf(stage) + 1).find(s => !comingSoon(s)), menit = Math.floor(kerja.detik / 60), detik = kerja.detik % 60;
   const sebut = (k) => `${komponen.get(k).dokumen.nama}: ${namaKomponen(komponen.get(k))}`;
   const deret = (n) => n.map(x => 'Anomali ' + x).join(' dan ');
   const kartu = (t, terbuka) => {
@@ -631,7 +642,7 @@ function gambarHasil(H, lama){
       el('h2', {}, kasus.akhir[H.lulus ? 'sukses' : 'gagal'].judul),
       el('div', { kelas: 'dba-skor' }, el('div', { kelas: 'dba-lingkar', style: `--n:${H.skor}`, role: 'img', 'aria-label': `Skor ${H.skor} persen` }, el('b', {}, H.skor + '%')), gambarBintang(bintang(H.skor)),
         el('div', { kelas: 'dba-angka' }, angka(H.benar, `benar dari ${H.jumlah}`, 'benar'), angka(H.salah.length, 'salah tandai', 'salah'), angka(H.terlewat, 'terlewat'), angka(`${menit}:${String(detik).padStart(2, '0')}`, 'waktu audit'))),
-      el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : 'Ini stage terakhir. Kembali ke menu untuk melihat seluruh perjalanan karier Adit.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.hint.length && hargaHint(kasus) ? ` Hint mengurangi ${kerja.hint.length * hargaHint(kasus)} poin.` : ''),
+      el('p', {}, H.lulus ? (berikut ? `${lama < BATAS_LULUS ? 'Stage berikutnya terbuka' : 'Stage berikutnya sudah terbuka'}: ${berikut.kasus.klien}.` : ditutup.length && baca(KUNCI_UJI) !== true ? 'Stage berikutnya masih Coming Soon.' : 'Ini stage terakhir. Kembali ke menu untuk melihat seluruh perjalanan karier Adit.') : `Dibutuhkan skor ${BATAS_LULUS} untuk lulus.`, H.skor > lama && lama ? ` Skor terbaik Anda naik dari ${lama} menjadi ${H.skor}.` : '', kerja.hint.length && hargaHint(kasus) ? ` Hint mengurangi ${kerja.hint.length * hargaHint(kasus)} poin.` : ''),
       el('div', { kelas: 'dba-aksi' },
         H.lulus && berikut ? el('button', { type: 'button', kelas: 'dba-tombol emas', saat: { click: () => mulai(berikut, false) } }, 'Stage berikutnya') : null,
         el('button', { type: 'button', kelas: 'dba-tombol' + (H.lulus ? '' : ' emas'), saat: { click: () => mulai(stage, false) } }, 'Ulangi audit'),
@@ -736,4 +747,9 @@ function sambungkan(){
 }
 
 // Halaman ini bisa ditutup dari admin. Kalau begitu, isinya sudah diganti.
-if($('game')){ sambungkan(); gambarMenu(); }
+if($('game')){
+  sambungkan();
+  const terapkan = ({ tutup }) => { ditutup = tutup; if($('game') && $('game').hidden) gambarMenu(); };
+  // Tanpa pengaturan situs, misalnya karena filenya gagal dimuat, semua stage terbuka.
+  window.KafbeSitus && window.KafbeSitus.pantauGame ? window.KafbeSitus.pantauGame('menjadi-auditor', terapkan) : gambarMenu();
+}

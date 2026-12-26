@@ -116,6 +116,7 @@
    saat kartu di sebelahnya lebih tinggi. */
 .dba-stage.nanti .dba-gambar{flex:1; aspect-ratio:auto; min-height:150px;} .dba-stage.nanti img{position:absolute; inset:0;} .dba-stage.nanti .dba-stage-isi{flex:none;}
 .dba-stage.nanti h3{color:var(--meja-samar); font-weight:600;} .dba-stage.nanti .dba-nomor{color:var(--meja-samar);}
+.dba-segera{align-self:flex-start; margin:10px 0 0 !important; padding:4px 11px; font-size:0.84rem; font-weight:700; color:var(--owl-dark2) !important; background:var(--gold); border-radius:var(--radius-sm);}
 .dba-syarat{padding-top:12px; margin-top:auto !important; font-weight:600; color:var(--meja-teks) !important;}
 .dba-capaian{margin-top:auto; padding-top:14px;}
 .dba-capaian p{display:flex; justify-content:space-between; font-weight:600;} .dba-capaian b{color:var(--surface); font-variant-numeric:tabular-nums;}

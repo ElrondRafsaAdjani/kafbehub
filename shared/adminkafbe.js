@@ -262,7 +262,7 @@ onAuthStateChanged(auth, async (user) => {
             selama kolom itu belum pernah ditimpa melalui halaman ini.
 */
 const bawaan  = { fitur: new Map(), teks: new Map(), urutan: new Map() };
-let   simpanan = { statusSitus: 'aktif', pesanMaintenance: {}, fitur: {}, teks: {}, urutan: {}, elemen: {} };
+let   simpanan = { statusSitus: 'aktif', pesanMaintenance: {}, fitur: {}, teks: {}, urutan: {}, elemen: {}, game: {} };
 let   susunan  = [];      // hasil pembacaan halaman publik
 let   catatan  = [];      // isi koleksi catatanversi
 let   dokumenAda = false;
@@ -486,6 +486,7 @@ async function muatSemua(){
         teks:   d.teks   || {},
         urutan: d.urutan || {},
         elemen: d.elemen || {},
+        game:   d.game   || {},
       };
     }
 
@@ -553,7 +554,8 @@ function gambarGembok(){
     el.innerHTML =
       '<div><strong>Situs sedang aktif, jadi isinya terkunci.</strong>'
       + 'Naskah dan status fitur hanya bisa diubah saat situs berstatus maintenance, '
-      + 'supaya pengunjung tidak menemui halaman yang berubah-ubah di tengah pengerjaan.</div>'
+      + 'supaya pengunjung tidak menemui halaman yang berubah-ubah di tengah pengerjaan. '
+      + 'Game dan stage-nya tetap bisa diatur kapan saja di tab Game.</div>'
       + '<button type="button" class="btn btn-ghost op-kecil" id="gembokTutup">Masuk maintenance</button>';
     lampu.className = 'ak-lampu ak-lampu-aktif';
     lampu.textContent = 'Aktif';
@@ -636,6 +638,13 @@ function nilaiFitur(kunci){
   return bawaan.fitur.get(kunci) || 'aktif';
 }
 
+// Kartu game ikut tertutup kalau gamenya ditutup dari tab Game.
+function nilaiKartu(kartu){
+  const g = simpanan.game[kartu.dataset.game];
+  const dua = [nilaiFitur(kartu.dataset.fitur), (g && g.status) || 'aktif'];
+  return dua.includes('maintenance') ? 'maintenance' : dua.includes('pengembangan') ? 'pengembangan' : 'aktif';
+}
+
 function nilaiUrutan(kunci){
   const simpan = simpanan.urutan[kunci];
   if(simpan && simpan.length) return simpan;
@@ -660,7 +669,7 @@ function pasangNilai(wadah){
   });
 
   wadah.querySelectorAll('[data-fitur]').forEach(kartu => {
-    const s = nilaiFitur(kartu.dataset.fitur);
+    const s = nilaiKartu(kartu);
     const l = LENCANA[s] || LENCANA.aktif;
     const lencana = kartu.querySelector('.badge');
     if(lencana){
@@ -960,6 +969,8 @@ function bukaPenyunting(konteks){
   if(konteks.jenis === 'kartu'){
     kunciFitur = konteks.kartu.dataset.fitur;
     judul = labelFitur.get(kunciFitur) || kunciFitur;
+    // Status game hanya diatur dari satu tempat, yaitu tab Game.
+    if(konteks.kartu.dataset.game) kunciFitur = null;
     kunciTeks = [...konteks.kartu.querySelectorAll('[data-teks]')].map(x => x.dataset.teks);
   }else{
     judul = konteks.namaBagian;
@@ -982,7 +993,7 @@ function bukaPenyunting(konteks){
       + '</select>'
       + '<p class="op-catatan">Selain Aktif, tombol pada kartu ini disembunyikan dan halamannya ikut tertutup.</p>'
       + '</div>'
-    : '';
+    : konteks.jenis === 'kartu' ? '<p class="op-catatan">Status game ini diatur di tab <strong>Game</strong>.</p>' : '';
 
   $('penyuntingIsi').innerHTML = bagianStatus
     + (kunciTeks.length
@@ -1425,6 +1436,39 @@ function gambarCatatan(){
    12. Tab
    ============================================================ */
 
+async function simpanGame(game, kabar){
+  bersihkanPesan($('gamePesan'));
+  try{
+    status('Menyimpan…', 'sibuk');
+    await tulisDokumen({
+      game,
+      diperbaruiPada: new Date().toISOString(),
+      diperbaruiOleh: akun ? akun.email : '',
+    });
+    simpanan.game = game;
+    gambarCermin();
+    status(kabar + ' Sudah tayang.', 'benar');
+  }catch(err){
+    console.error(err);
+    status('Gagal menyimpan. Tidak ada yang berubah.', 'salah');
+    pesan($('gamePesan'), err && err.code === 'permission-denied'
+      ? 'Ditolak server. Biasanya karena aturan Firestore yang baru belum dipasang. Tempel ulang isi '
+        + '<code>firestore.rules</code> melalui Firebase Console, lalu coba lagi.'
+      : 'Gagal menyimpan: ' + esc((err && err.message) || 'tidak diketahui'), 'salah');
+  }
+}
+
+async function bukaGame(){
+  bersihkanPesan($('gamePesan'));
+  try{
+    const { pasangGame } = await import('./atur-game.js');
+    await pasangGame({ ambil: () => simpanan.game, simpan: simpanGame });
+  }catch(err){
+    console.error('Pengaturan game gagal dimuat', err);
+    pesan($('gamePesan'), 'Pengaturan game gagal dimuat: ' + esc(err.message || 'tidak diketahui'), 'salah');
+  }
+}
+
 // Kasus game cukup besar, jadi baru diambil saat tabnya dibuka. Kegagalannya
 // ditangkap sendiri supaya tidak mengganggu tab lain.
 async function bukaKunci(){
@@ -1444,5 +1488,6 @@ document.querySelectorAll('.op-tab-btn').forEach(tombol => {
     document.querySelectorAll('.op-panel').forEach(p => { p.hidden = true; });
     $('panel-' + tombol.dataset.tab).hidden = false;
     if(tombol.dataset.tab === 'kunci') bukaKunci();
+    if(tombol.dataset.tab === 'game') bukaGame();
   });
 });

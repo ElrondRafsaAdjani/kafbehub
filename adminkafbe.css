@@ -371,6 +371,29 @@
 }
 .ak-versi-oleh{margin-top:10px; font-size:0.78rem; color:var(--ink-soft);}
 
+/* ---------- Pengaturan game ---------- */
+.ak-game-kisi{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:14px;}
+.ak-game{display:flex; flex-direction:column; gap:12px; padding:18px 20px; background:var(--surface); border:1px solid var(--line-kuat); border-radius:var(--radius-md);}
+.ak-game p, .ak-game-ringkas{margin:0; font-size:0.9rem; line-height:1.6; color:var(--ink-soft);}
+.ak-game .op-field{flex:none;}
+.ak-game .op-tombol-baris{margin-top:auto;}
+.ak-game-kepala{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;}
+.ak-game-kepala h3{margin:0; font-size:1.08rem; color:var(--owl-dark2);}
+.ak-game-kepala .badge{position:static; margin:0;}
+.ak-game-judul{justify-content:flex-start; margin:18px 0 6px;}
+.ak-game-uji{display:flex; align-items:center; gap:9px; font-size:0.9rem; font-weight:600; cursor:pointer;}
+.ak-game-uji input{flex:none; width:auto;}
+.ak-game-atas{display:flex; flex-wrap:wrap; align-items:flex-end; gap:14px 20px; margin:16px 0;}
+.ak-game-atas .op-field{flex:0 1 220px;} .ak-game-atas .ak-game-uji{min-height:38px;}
+.ak-game-stage{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:var(--radius-md);}
+.ak-game-stage li{display:flex; align-items:center; justify-content:space-between; gap:10px 18px; padding:12px 16px;}
+.ak-game-stage li + li{border-top:1px solid var(--line);}
+.ak-game-stage li.tutup{background:var(--hati-latar);}
+.ak-game-stage div{display:grid; gap:2px; min-width:0;} .ak-game-stage strong{line-height:1.4; color:var(--owl-dark2);}
+.ak-game-stage span{font-size:0.86rem; line-height:1.5; color:var(--ink-soft);}
+.ak-game-stage select{flex:none; width:150px;}
+@media (max-width:620px){ .ak-game-stage li{flex-direction:column; align-items:stretch;} .ak-game-stage select{width:100%;} .ak-game-atas .op-field{flex:1 1 100%;} }
+
 /* ---------- Kunci jawaban game ---------- */
 /* Semua stage ditampilkan sebagai tombol, bukan dropdown, supaya langsung
    terlihat bahwa kuncinya tersedia untuk setiap stage. */
