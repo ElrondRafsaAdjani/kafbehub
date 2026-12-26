@@ -992,6 +992,12 @@ tombol Mulai bekerja terkunci sampai semuanya bisa didatangi.
 Alat yang posisinya tetap tidak bisa diputar. Sisi yang bisa dipakai ditulis di
 `depan` pada `stage.js`. Mobil dan roket boleh didatangi dari beberapa sisi.
 
+### Aktivitas yang harus ditunggui
+
+Ikon tangan berarti aktivitasnya harus ditunggui karakter sampai selesai. Ikon
+robot berarti aktivitasnya berjalan sendiri dan bisa ditinggal. Di `stage.js`,
+keduanya ditulis `tangan` dan `mesin`.
+
 ### Mengubah atau menambah stage
 
 Semua isi stage ada di satu file, yaitu `belajar-sambil-main/operasi/stage.js`:

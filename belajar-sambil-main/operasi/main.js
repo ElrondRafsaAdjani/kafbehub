@@ -194,9 +194,20 @@ function mulaiSusun(){
 
 function simpanLayout(){ const semua = baca(KUNCI_LAYOUT) || {}; semua[G.stage.id] = G.layout; simpan(KUNCI_LAYOUT, semua); }
 
+/*
+  Aktivitas tangan harus ditunggui karakter, sedangkan aktivitas mesin bisa
+  ditinggal. Tandanya sama di daftar, di atas alat, dan di petunjuk.
+*/
+const CARA = { tangan: ['ik-tangan', 'Harus ditunggui'], mesin: ['ik-robot', 'Bisa ditinggal'] };
+// tanpaTeks dipakai kalau artinya sudah tertulis di sebelahnya, supaya pembaca
+// layar tidak membacanya dua kali.
+const tandaCara = (cara, tanpaTeks) => el('span', { kelas: 'ok-cara-tanda ' + cara, title: CARA[cara][1] }, ikon(CARA[cara][0]), tanpaTeks ? null : el('span', { kelas: 'sr-only' }, CARA[cara][1]));
+const legendaCara = (jenis, kelas) => el(jenis, { kelas }, ['tangan', 'mesin'].map(c => el('span', {}, el('span', { kelas: 'ok-cara-tanda ' + c }, ikon(CARA[c][0])), CARA[c][1])));
+
 function gambarTabel(){
+  $('legendaTabel').replaceChildren(...legendaCara('p').childNodes);
   $('tabelAktivitas').replaceChildren(...G.stage.aktivitas.map(a => el('tr', {}, el('th', { scope: 'row' }, el('span', { kelas: 'ok-kode-tugas' }, a.id)),
-    el('td', {}, el('b', {}, a.nama), el('span', { kelas: 'ok-sub' }, el('i', { kelas: 'ok-cara-' + a.cara }, a.cara === 'mesin' ? 'Mesin' : 'Tangan'), alatStage(G.stage, a.alat).nama)),
+    el('td', {}, el('b', {}, a.nama), el('span', { kelas: 'ok-sub' }, tandaCara(a.cara), alatStage(G.stage, a.alat).nama)),
     el('td', { kelas: 'syarat' }, a.syarat.length ? a.syarat.join(', ') : '-'), el('td', { kelas: 'angka' }, String(a.detik)))));
 }
 
@@ -467,13 +478,13 @@ async function mulaiMain(){
 function keDunia(x, z){ const p = G.dunia.putar || 0, c = Math.cos(p), s = Math.sin(p); return [x * c + z * s, -x * s + z * c]; }
 
 function buatTugas(){
-  $('tugas').replaceChildren(...G.stage.aktivitas.map(a => el('li', { 'data-akt': a.id }, el('span', { kelas: 'ok-kode-tugas' }, a.id), el('div', {}, el('b', {}, a.nama), el('p', {}, el('small', {}, `Syarat: ${a.syarat.length ? a.syarat.join(', ') : '-'}`), el('span', { kelas: 'ok-status' }))), el('i', { kelas: 'ok-maju' }))));
+  $('tugas').replaceChildren(...G.stage.aktivitas.map(a => el('li', { 'data-akt': a.id }, el('span', { kelas: 'ok-kode-tugas' }, a.id), el('div', {}, el('b', {}, a.nama), el('p', {}, el('small', {}, `Syarat: ${a.syarat.length ? a.syarat.join(', ') : '-'}`), el('span', { kelas: 'ok-status' }))), tandaCara(a.cara), el('i', { kelas: 'ok-maju' }))), legendaCara('li', 'legenda'));
 }
 // Barang hasil sebuah aktivitas yang masih tergeletak di alatnya.
 const siapDiambil = (id) => G.sim.barang.filter(t => t.asal === id && t.status === 'siap');
 const KATA = { kunci: '', antar: 'Antar', antre: 'Antre', siap: 'Siap', jalan: '', jeda: 'Lanjutkan', selesai: '' };
 function segarkanTugas(paksa){
-  for(const li of $('tugas').children){
+  for(const li of $('tugas').querySelectorAll('[data-akt]')){
     const a = G.sim.akt.get(li.dataset.akt), ambil = a.status === 'selesai' && siapDiambil(a.id).length > 0, kunci = a.status + (ambil ? 'ambil' : '') + (a.status === 'jalan' ? Math.ceil(a.detik - a.maju) : '');
     if(!paksa && li.dataset.kunci === kunci){ if(a.status === 'jalan') li.lastChild.style.width = a.maju / a.detik * 100 + '%'; continue; }
     li.dataset.kunci = kunci; li.className = ambil ? 'ambil' : a.status;
@@ -534,15 +545,15 @@ function segarkanTanda(pilihan){
     }
     let kunci = '', buat = null;
     if(jalan && jalan.status === 'jalan'){
-      kunci = 'j' + jalan.id; buat = () => el('span', { kelas: 'ok-cincin' }, el('b', {}, jalan.id));
-    } else if(jalan){ kunci = 'p' + jalan.id; buat = () => el('span', { kelas: 'ok-siap jeda' }, el('b', {}, jalan.id)); }
-    else if(siap){ kunci = 's' + siap.id; buat = () => el('span', { kelas: 'ok-siap' }, el('b', {}, siap.id)); }
+      kunci = 'j' + jalan.id; buat = () => [el('span', { kelas: 'ok-cincin' }, el('b', {}, jalan.id)), tandaCara(jalan.cara)];
+    } else if(jalan){ kunci = 'p' + jalan.id; buat = () => [el('span', { kelas: 'ok-siap jeda' }, el('b', {}, jalan.id)), tandaCara(jalan.cara)]; }
+    else if(siap){ kunci = 's' + siap.id; buat = () => [el('span', { kelas: 'ok-siap' }, el('b', {}, siap.id)), tandaCara(siap.cara)]; }
     else if(antar){
       const b = G.sim.barang.filter(x => x.untuk.includes(antar.id));
       kunci = 'a' + antar.id + b.map(x => x.status === 'tiba' ? 1 : 0).join('');
       buat = () => el('span', { kelas: 'ok-butuh' }, b.map(x => el('span', { kelas: x.status === 'tiba' ? 'ada' : '' }, el('img', { src: ikonBarang.get(x.barang.model), alt: '' }))));
     }
-    if(t.kunci !== kunci){ t.kunci = kunci; t.isi.replaceChildren(...(buat ? [buat()] : [])); }
+    if(t.kunci !== kunci){ t.kunci = kunci; t.isi.replaceChildren(...(buat ? [buat()].flat() : [])); }
     if(jalan) t.isi.firstChild?.style.setProperty('--maju', (jalan.maju / jalan.detik * 360).toFixed(0) + 'deg');
     t.nama.classList.toggle('tampil', !!pilihan.alat && pilihan.alat.id === id || G.sim.pemain.pegang?.ke === id);
   }
@@ -555,10 +566,10 @@ let kunciPetunjuk = '';
 function segarkanPetunjuk(c){
   const p = G.sim.pemain, baris = [], sentuh = kontrol.memakaiJoystick;
   let ambil = '', kerja = '';
-  if(p.kerja) baris.push(['', `Sedang mengerjakan ${p.kerja}. Bergerak berarti berhenti.`]);
+  if(p.kerja) baris.push(['', `Tunggui ${p.kerja} sampai selesai. Bergerak berarti berhenti.`, false, 'tangan']);
   else {
     if(c.ambil){ ambil = { ambil: 'Ambil', taruh: 'Taruh', kembalikan: 'Taruh' }[c.ambil.jenis]; baris.push(['Space', `${ambil} ${kecil(c.ambil.barang.barang.nama)}`, c.ambil.jenis === 'ambil']); }
-    if(c.kerja){ kerja = c.kerja.status === 'jeda' ? 'Lanjutkan' : c.kerja.cara === 'mesin' ? 'Nyalakan' : 'Kerjakan'; baris.push(['E', `${kerja} ${c.kerja.id}, ${c.kerja.nama}`]); }
+    if(c.kerja){ kerja = c.kerja.status === 'jeda' ? 'Lanjutkan' : c.kerja.cara === 'mesin' ? 'Nyalakan' : 'Kerjakan'; baris.push(['E', `${kerja} ${c.kerja.id}, ${c.kerja.nama}`, false, c.kerja.cara]); }
     if(p.pegang && !c.ambil) baris.push(['', `${p.pegang.barang.nama} untuk ${alatNama(p.pegang.ke)}`]);
     if(c.putari) baris.push(['', `Pindah ke depan ${alatNama(c.putari.id)}`]);
   }
@@ -566,7 +577,7 @@ function segarkanPetunjuk(c){
   if(kunci === kunciPetunjuk) return;
   kunciPetunjuk = kunci;
   $('petunjuk').hidden = !baris.length;
-  $('petunjuk').replaceChildren(...baris.map(([k, t, mencolok]) => el('span', { kelas: mencolok ? 'mencolok' : null }, k && !sentuh ? el('kbd', {}, k) : null, t)));
+  $('petunjuk').replaceChildren(...baris.map(([k, t, mencolok, cara]) => el('span', { kelas: mencolok ? 'mencolok' : null }, k && !sentuh ? el('kbd', {}, k) : null, t, cara ? el('em', {}, tandaCara(cara, !!k), k ? CARA[cara][1] : '') : null)));
   for(const [id, teks, bawaan] of [['sentuhAmbil', ambil, p.pegang ? 'Taruh' : 'Ambil'], ['sentuhKerja', kerja, 'Kerjakan']]){ $(id).classList.toggle('bisa', !!teks); $(id).firstChild.textContent = teks || bawaan; }
   $('sentuhAmbil').classList.toggle('mencolok', c.ambil?.jenis === 'ambil');
 }
