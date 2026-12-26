@@ -66,7 +66,8 @@ export function gambarTokoh(k, p, t){
         if(kedip === 1){ k.bola(-0.042, 0.044, 0.108, 0.062, 0.062, 0.03, '#ffffff', { pijar: 0.5 }); k.bola(0.034, -0.038, 0.112, 0.03, 0.03, 0.02, '#ffffff', { pijar: 0.4 }); }
       });
       k.di(0, 0.53, 0.3, { rx: 1.15 }, () => k.tabung(0, 0, 0, 0.12, 0.15, EMAS, { tirus: 0.12, r: 0.02 }));
-      for(const s of [-1, 1]) k.di(s * 0.2, 0.755, 0.0, { rz: -s * 0.34 }, () => k.tabung(0, 0, 0, 0.15, 0.2, TUA, { tirus: 0.08 }));
+      // Jambul telinga berbentuk segitiga pendek seperti maskot, ujungnya tumpul.
+      for(const s of [-1, 1]) k.di(s * 0.2, 0.74, 0.0, { rz: -s * 0.36 }, () => { k.tabung(0, 0, 0, 0.19, 0.15, TUA, { tirus: 0.46, d: 0.15, r: 0.02 }); k.bola(0, 0.143, 0, 0.092, 0.08, 0.074, TUA); });
       k.di(0, 0.815, -0.01, { rx: -0.08 }, () => (TOPI[p.topi] || TOPI.pet)(k));
 
       // Sayap sebagai tangan
