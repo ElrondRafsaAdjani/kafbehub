@@ -464,6 +464,15 @@ nav.links a.nav-tidak-aktif{color:var(--mati-teks); font-weight:500;}
 }
 @media (max-width:900px){ .catatan-layar{display:block;} }
 
+/* Rekomendasi device untuk game. Berbeda dari catatan di atas, yang ini selalu
+   tampil di semua ukuran layar. */
+.callout-device{
+  display:flex; align-items:center; gap:12px; width:fit-content; max-width:100%; margin-top:16px;
+  padding:11px 16px 11px 14px; border:1px solid var(--gold); border-radius:var(--radius-md); background:var(--sorot);
+  font-size:0.94rem; line-height:1.5; color:var(--ink);
+}
+.callout-device .ikon{width:1.7em; height:1.7em; color:var(--gold-deep);}
+
 /* ============================================================
    6. PENGUMUMAN DAN JADWAL
    ============================================================ */
