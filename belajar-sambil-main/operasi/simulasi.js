@@ -15,24 +15,33 @@
     jeda     pekerjaan tangan yang ditinggalkan, kemajuannya tetap tersimpan
     selesai
 
-  TEMPAT BARANG:  belum, siap, tangan, lantai, tiba
+  TEMPAT BARANG:  belum, siap, tangan, tiba
+
+  Barang tidak bisa dilepas di lantai. Dulu bisa, dan pemain sering menjatuhkannya
+  tanpa sengaja karena menekan Space sedikit sebelum sampai di alat tujuan.
 */
 import { hitungCPM } from './cpm.js';
-import { tapak, daftarBarang } from './tata.js';
+import { tapak, daftarBarang, sisiDepan, ARAH } from './tata.js';
 
 export const LAJU = 4.5;
 export const JARI = 0.29;
 const JANGKAUAN = 0.62;
+// Alat tidak bisa dipakai saat dibelakangi. Dari samping masih boleh, karena
+// karakter sering meluncur sedikit melewati alat sebelum berhenti.
+const HADAP = -0.1;
+// Tombol yang ditekan sedikit terlalu cepat tetap dijalankan begitu karakter
+// sampai di alat, asalkan masih dalam waktu ini.
+const TUNDA = 0.25;
 
 export class Simulasi {
   constructor(stage, layout){
     this.stage = stage;
     this.cpm = hitungCPM(stage.aktivitas);
-    this.waktu = 0; this.tamat = false; this.peristiwa = [];
+    this.waktu = 0; this.tamat = false; this.peristiwa = []; this.tunda = null;
     this.alat = new Map();
-    for(const a of stage.alat) if(a.tetap || layout[a.id]) this.alat.set(a.id, { ...a, kotak: tapak(a, layout[a.id]), putar: (a.tetap || layout[a.id])[2] || 0 });
+    for(const a of stage.alat) if(a.tetap || layout[a.id]) this.alat.set(a.id, { ...a, kotak: tapak(a, layout[a.id]), putar: (a.tetap || layout[a.id])[2] || 0, sisi: sisiDepan(a, layout[a.id]) });
     this.akt = new Map(stage.aktivitas.map(a => [a.id, { ...a, status: 'kunci', maju: 0, mulai: null, usai: null }]));
-    this.barang = daftarBarang(stage).map(t => ({ ...t, status: 'belum', x: 0, z: 0 }));
+    this.barang = daftarBarang(stage).map(t => ({ ...t, status: 'belum' }));
     this.pemain = { x: stage.mulai[0] + 0.5, z: stage.mulai[1] + 0.5, arah: 0, laju: 0, vx: 0, vz: 0, pegang: null, kerja: null, tahan: 0 };
     // Bahan halaman hasil: ke mana saja waktunya habis, dan jejak langkahnya.
     this.catatan = { kerja: 0, bawa: 0, kosong: 0, tunggu: 0, jarak: 0, jejak: [[this.pemain.x, this.pemain.z, 0]] };
@@ -70,22 +79,27 @@ export class Simulasi {
     if(t) return t.ke === a.id ? 0.4 : 0;
     return this.barang.some(b => b.dari === a.id && b.status === 'siap') || [...this.akt.values()].some(b => b.alat === a.id && (b.status === 'siap' || b.status === 'jeda')) ? 0.2 : 0;
   }
-  alatDekat(){
+  // Apakah karakter berdiri di salah satu sisi depan alat.
+  diDepan(a){
+    const p = this.pemain, k = a.kotak, L = 0.2;
+    return a.sisi.some(s => { const [dx, dz] = ARAH[s]; return dz ? (dz > 0 ? p.z >= k.z + k.d : p.z <= k.z) && p.x > k.x - L && p.x < k.x + k.w + L : (dx > 0 ? p.x >= k.x + k.w : p.x <= k.x) && p.z > k.z - L && p.z < k.z + k.d + L; });
+  }
+  // salahSisi true mencari alat yang didekati dari samping atau belakang.
+  alatDekat(salahSisi = false){
     const p = this.pemain, hx = Math.sin(p.arah), hz = Math.cos(p.arah);
     let pilih = null, nilai = Infinity;
     for(const a of this.alat.values()){
       const k = a.kotak, x = Math.max(k.x, Math.min(k.x + k.w, p.x)), z = Math.max(k.z, Math.min(k.z + k.d, p.z));
       const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz);
-      if(d > JANGKAUAN) continue;
-      const n = d + 0.42 * (1 - (d > 0.001 ? (dx * hx + dz * hz) / d : 1)) - this.berguna(a);
+      const hadap = d > 0.001 ? (dx * hx + dz * hz) / d : 1;
+      if(d > JANGKAUAN || hadap < (salahSisi ? 0.6 : HADAP) || this.diDepan(a) === salahSisi) continue;
+      const n = d + 0.42 * (1 - hadap) - this.berguna(a);
       if(n < nilai){ nilai = n; pilih = a; }
     }
     return pilih;
   }
-  lantaiDekat(){
-    const p = this.pemain;
-    return this.barang.filter(t => t.status === 'lantai' && Math.hypot(t.x - p.x, t.z - p.z) < 0.85).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0] || null;
-  }
+  // Alat yang berguna saat ini, tetapi sedang didekati bukan dari depannya.
+  perluDiputari(){ const a = this.alatDekat(true); return a && this.berguna(a) ? a : null; }
 
   /*
     Apa saja yang bisa dilakukan sekarang. Dipakai tombol aksi maupun petunjuk
@@ -98,13 +112,9 @@ export class Simulasi {
       const t = p.pegang;
       if(alat && t.ke === alat.id) return { alat, ambil: { jenis: 'taruh', barang: t }, kerja: null };
       if(alat && t.dari === alat.id) return { alat, ambil: { jenis: 'kembalikan', barang: t }, kerja: null };
-      if(alat) return { alat, ambil: null, kerja: null, salah: t };
-      return { alat: null, ambil: { jenis: 'lepas', barang: t }, kerja: null };
+      return { alat, ambil: null, kerja: null, salah: t, putari: alat ? null : this.perluDiputari() };
     }
-    if(!alat){
-      const t = this.lantaiDekat();
-      return { alat: null, ambil: t ? { jenis: 'ambil', barang: t } : null, kerja: null };
-    }
+    if(!alat) return { alat: null, ambil: null, kerja: null, putari: this.perluDiputari() };
     const siap = this.barang.filter(t => t.dari === alat.id && t.status === 'siap').sort((a, b) => this.mendesakBarang(a) - this.mendesakBarang(b))[0];
     const kerja = [...this.akt.values()].filter(a => a.alat === alat.id && (a.status === 'siap' || a.status === 'jeda')).sort((a, b) => this.mendesak(a) - this.mendesak(b))[0];
     return { alat, ambil: siap ? { jenis: 'ambil', barang: siap } : null, kerja: kerja || null };
@@ -112,22 +122,31 @@ export class Simulasi {
 
   // Tombol 'ambil' dan 'kerja'. Jika hanya ada satu pilihan, keduanya sama.
   tekan(tombol){
-    if(this.tamat) return;
-    const c = this.pilihan(), pakai = tombol === 'kerja' ? (c.kerja ? 'kerja' : 'ambil') : (c.ambil ? 'ambil' : 'kerja');
-    if(pakai === 'kerja' && c.kerja) return this.kerjakan(c.kerja);
-    if(pakai === 'ambil' && c.ambil) return this.pindahkan(c.ambil, c.alat);
-    if(!this.pemain.kerja) this.catat('gagal', { salah: c.salah || null, alat: c.alat && c.alat.id });
+    if(this.tamat || this.pemain.kerja) return;
+    this.tunda = this.laksanakan(tombol) ? null : { tombol, sisa: TUNDA };
+  }
+  laksanakan(tombol){
+    const c = this.pilihan();
+    if(c.kerja && (tombol === 'kerja' || !c.ambil)) this.kerjakan(c.kerja);
+    else if(c.ambil) this.pindahkan(c.ambil, c.alat);
+    else return false;
+    return true;
+  }
+  // Mencoba lagi tombol yang tadi ditekan terlalu cepat.
+  cobaTunda(dt){
+    if(!this.tunda) return;
+    if(this.pemain.kerja || this.laksanakan(this.tunda.tombol)){ this.tunda = null; return; }
+    this.tunda.sisa -= dt;
+    if(this.tunda.sisa > 0) return;
+    const c = this.pilihan();
+    this.tunda = null; this.catat('gagal', { salah: c.salah || null, alat: c.alat && c.alat.id, putari: c.putari && c.putari.id });
   }
 
   pindahkan({ jenis, barang: t }, alat){
     const p = this.pemain;
     if(jenis === 'ambil'){ t.status = 'tangan'; p.pegang = t; this.catat('ambil', { barang: t }); }
     else if(jenis === 'kembalikan'){ t.status = 'siap'; p.pegang = null; this.catat('taruh', { barang: t, alat: alat.id }); }
-    else if(jenis === 'lepas'){
-      t.status = 'lantai'; p.pegang = null;
-      t.x = p.x + Math.sin(p.arah) * 0.3; t.z = p.z + Math.cos(p.arah) * 0.3;
-      this.catat('taruh', { barang: t });
-    } else {
+    else {
       t.status = 'tiba'; p.pegang = null;
       this.catat('taruh', { barang: t, alat: alat.id });
       this.segarkan();
@@ -192,6 +211,7 @@ export class Simulasi {
     this.geser(p.vx * dt, p.vz * dt);
     const pindah = Math.hypot(p.x - ax, p.z - az);
     p.laju = dt > 0 ? pindah / dt : 0;
+    this.cobaTunda(dt);
 
     // Setiap saat hanya masuk ke satu golongan, jadi jumlahnya sama dengan waktu total.
     C.jarak += pindah;

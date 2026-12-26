@@ -17,7 +17,7 @@
 */
 import { STAGE, TINGKAT } from './stage.js';
 import { hitungCPM, batasBintang, bintangUntuk } from './cpm.js';
-import { alasanTolak, alatStage, periksaLayout, rapikanLayout, tapak, daftarBarang } from './tata.js';
+import { alasanTolak, alatStage, periksaLayout, masalahDepan, rapikanLayout, tapak, daftarBarang } from './tata.js';
 import { Simulasi } from './simulasi.js';
 import { Kontrol } from './kontrol.js';
 import { el, ikon, bintang, desimal, kecil, diagramJaringan, halamanHasil } from './hasil.js';
@@ -150,7 +150,7 @@ function aturFase(f){
   const main = f === 'main' || f === 'hitung';
   $('game').dataset.fase = f;
   $('panelSusun').hidden = f !== 'susun'; $('tugas').hidden = !main; $('kotakWaktu').hidden = !main && f !== 'usai'; $('target').hidden = f !== 'susun';
-  $('petunjuk').hidden = true; $('siapAmbil').replaceChildren(); $('hasil').hidden = f !== 'hasil'; $('aksiAlat').hidden = true; $('hitung').hidden = f !== 'hitung'; $('pandu').hidden = true; $('tanda').hidden = f === 'hasil' || f === 'usai';
+  $('petunjuk').hidden = true; $('siapAmbil').replaceChildren(); $('hasil').hidden = f !== 'hasil'; $('aksiAlat').hidden = $('putarDekat').hidden = true; $('hitung').hidden = f !== 'hitung'; $('pandu').hidden = true; $('tanda').hidden = f === 'hasil' || f === 'usai';
   kontrol.nyalakan(f === 'main'); tampilKendali(); ukurSisi(true);
 }
 
@@ -180,12 +180,12 @@ function ukurSisi(){
    3. Fase layout
    ============================================================ */
 
-const S = { layout: {}, seret: null, pilih: null, aliran: null };
+const S = { layout: {}, seret: null, pilih: null, aliran: null, masalah: null };
 let genggam = null;
 
 function mulaiSusun(){
   G.sim = null; G.dunia.sim = null; G.dunia.akhir = 0; G.dunia.partikel = [];
-  Object.assign(S, { layout: G.layout, seret: null, pilih: null, aliran: null });
+  Object.assign(S, { layout: G.layout, seret: null, pilih: null, aliran: null, masalah: null });
   G.dunia.susun = S;
   buatTanda(G.stage.alat); aturFase('susun'); pilihTab('Alat');
   gambarTabel(); segarkanSusun();
@@ -202,7 +202,7 @@ function gambarTabel(){
 
 function segarkanSusun(){
   const st = G.stage, cek = periksaLayout(st, G.layout), rak = st.alat.filter(a => !a.tetap && !G.layout[a.id]);
-  S.aliran = atur.aliran ? cek.aliran : null;
+  S.aliran = atur.aliran ? cek.aliran : null; S.masalah = cek.masalah;
   $('rak').replaceChildren(...rak.map(a => {
     const sifat = a.butuh === 'air' ? 'Perlu keran air' : a.butuh === 'listrik' ? 'Perlu panel listrik' : (a.jauhi || []).length ? 'Butuh jarak aman' : '';
     const dipakai = st.aktivitas.filter(x => x.alat === a.id).map(x => x.id).join(', ');
@@ -213,12 +213,29 @@ function segarkanSusun(){
   $('tombolMulai').disabled = !cek.siap;
   $('tombolReset').disabled = !Object.keys(G.layout).length;
   $('tombolAliran').setAttribute('aria-pressed', String(atur.aliran));
-  const pesan = cek.belum.length ? `${cek.belum.length} alat yang dibutuhkan belum dipasang.` : cek.buntu.length ? `Jalan menuju ${cek.buntu.map(a => a.nama).join(', ')} tertutup.` : `Total jarak angkut ${desimal(cek.angkut, 0)} petak.`;
+  const pesan = cek.belum.length ? `${cek.belum.length} alat yang dibutuhkan belum dipasang.` : cek.buntu.length ? `${cek.buntu[0].nama}: ${kecil(cek.masalah.get(cek.buntu[0].id))}. Putar atau pindahkan alatnya` + (cek.buntu.length > 1 ? `, begitu juga ${cek.buntu.length - 1} alat lain.` : '.') : `Total jarak angkut ${desimal(cek.angkut, 0)} petak.`;
   // Di layar tegak target bintangnya tidak muat di kepala, jadi ditulis di sini.
   $('angkut').replaceChildren(pesan, el('span', {}, ` Tiga bintang: ${batasBintang(G.cpm.waktu).tiga} detik.`));
   $('angkut').classList.toggle('bahaya', !cek.belum.length && cek.buntu.length > 0);
-  for(const [id, t] of tanda){ const a = alatStage(st, id); t.akar.hidden = !(a.tetap || G.layout[id]) || S.seret?.id === id; }
-  pandu();
+  for(const [id, t] of tanda){
+    const a = alatStage(st, id), m = cek.masalah.get(id) || '';
+    t.akar.hidden = !(a.tetap || G.layout[id]) || S.seret?.id === id;
+    if(t.kunci !== 'm' + m){ t.kunci = 'm' + m; t.isi.replaceChildren(...(m ? [el('span', { kelas: 'ok-peringatan' }, ikon('ik-peringatan'), m)] : [])); }
+  }
+  tampilAksi(); pandu();
+}
+/* Papan aksi untuk alat yang dipilih atau sedang dipegang. */
+const NAMA_ARAH = ['bawah', 'kiri', 'atas', 'kanan'];
+// Kamera berputar di layar tegak, jadi arahnya disebut menurut layar pemain.
+const arahLayar = (putar) => NAMA_ARAH[(putar + (G.dunia.tegak ? 3 : 0)) % 4];
+function tampilAksi(){
+  const pegang = genggam && !genggam.calon, id = pegang ? genggam.id : S.pilih;
+  $('aksiAlat').hidden = !id || pegang && !S.seret; $('putarDekat').hidden = !S.pilih || !!pegang;
+  if(!id) return;
+  const nama = alatStage(G.stage, id).nama, putar = pegang ? genggam.putar : G.layout[id][2] || 0, m = pegang ? S.seret?.masalah : S.masalah?.get(id);
+  $('aksiAlatNama').textContent = nama; $('aksiAlatArah').textContent = m || `Menghadap ${arahLayar(putar)}`;
+  $('aksiAlat').classList.toggle('bahaya', !!m); $('alatLepas').hidden = !!pegang;
+  $('putarDekat').setAttribute('aria-label', `Putar ${nama}, sekarang menghadap ${arahLayar(putar)}`);
 }
 
 function pilihTab(nama){
@@ -231,16 +248,32 @@ function pilihTab(nama){
 */
 function angkatAlat(id, letak, asal){
   const a = alatStage(G.stage, id);
-  genggam = { id, asal, putar: letak ? letak[2] || 0 : 0, letakLama: letak || null, titik: [Math.floor(a.w / 2), 0] };
+  // Alat baru menghadap pemain. Arahnya menyesuaikan sendiri kalau tertutup,
+  // sampai pemain memutarnya dengan tangan.
+  genggam = { id, asal, otomatis: !letak, putar: letak ? letak[2] || 0 : putarAwal(), letakLama: letak || null, titik: [Math.floor(a.w / 2), 0] };
   S.pilih = null; $('aksiAlat').hidden = true;
   if(letak){ delete G.layout[id]; S.seret = { id, letak: [...letak], sah: true }; }
   Suara.bunyi('angkat');
 }
+const putarAwal = () => G.dunia.tegak ? 1 : 0;
+// Arah pertama yang sah dan depannya terbuka. Jika tidak ada, arah pertama yang sah.
+function pilihArah(id, letakUntuk){
+  const awal = putarAwal();
+  let cadangan = null;
+  for(const n of [0, 1, 3, 2]){
+    const l = letakUntuk((awal + n) % 4);
+    if(!l || alasanTolak(G.stage, G.layout, id, l)) continue;
+    if(!masalahDepan(G.stage, { ...G.layout, [id]: l }, id)) return l;
+    cadangan ||= l;
+  }
+  return cadangan;
+}
 function letakDi(cx, cy){
   const P = $('panggung').getBoundingClientRect(), t = G.dunia.keLantai(cx - P.left, cy - P.top);
   if(!t) return null;
-  const a = alatStage(G.stage, genggam.id), k = tapak(a, [0, 0, genggam.putar]);
-  return [Math.round(t[0] - k.w / 2), Math.round(t[1] - k.d / 2), genggam.putar];
+  const a = alatStage(G.stage, genggam.id), untuk = (putar) => { const k = tapak(a, [0, 0, putar]); return [Math.round(t[0] - k.w / 2), Math.round(t[1] - k.d / 2), putar]; };
+  if(genggam.otomatis) genggam.putar = pilihArah(genggam.id, untuk)?.[2] ?? putarAwal();
+  return untuk(genggam.putar);
 }
 function arahkan(cx, cy){
   const l = letakDi(cx, cy), [lebar, dalam] = G.stage.kisi;
@@ -248,7 +281,8 @@ function arahkan(cx, cy){
   const alasan = alasanTolak(G.stage, G.layout, genggam.id, l);
   if(!S.seret || S.seret.id !== genggam.id) S.seret = { id: genggam.id, letak: l, sah: !alasan };
   if(S.seret.letak.join() !== l.join()) Suara.bunyi('klik');
-  S.seret.letak = l; S.seret.sah = !alasan; genggam.alasan = alasan;
+  S.seret.letak = l; S.seret.sah = !alasan; genggam.alasan = alasan; S.seret.masalah = alasan ? '' : masalahDepan(G.stage, { ...G.layout, [genggam.id]: l }, genggam.id);
+  tampilAksi();
 }
 function taruhAlat(){
   const { id } = genggam;
@@ -270,8 +304,7 @@ function batalkan(){
   genggam = null; S.seret = null; segarkanSusun();
 }
 function pilihAlat(id){
-  S.pilih = id; $('aksiAlat').hidden = !id;
-  if(id) $('aksiAlatNama').textContent = alatStage(G.stage, id).nama;
+  S.pilih = id; tampilAksi();
 }
 
 function pasangSusun(){
@@ -280,6 +313,7 @@ function pasangSusun(){
     const b = e.target.closest('[data-alat]');
     if(!b || e.button > 0) return;
     if(genggam) batalkan();
+    if($('kabarAksi').hidden) $('kabar').hidden = true;
     angkatAlat(b.dataset.alat, null, 'rak');
     genggam.jari = e.pointerId; genggam.mulai = [e.clientX, e.clientY];
     for(const x of $('rak').children) x.classList.toggle('terpilih', x.dataset.alat === b.dataset.alat);
@@ -292,8 +326,8 @@ function pasangSusun(){
     e.preventDefault();
     const [lebar, dalam] = G.stage.kisi;
     for(let z = 1; z <= dalam; z++) for(let x = 1; x <= lebar; x++){
-      const l = [x % lebar, z % dalam, 0];
-      if(alasanTolak(G.stage, G.layout, b.dataset.alat, l)) continue;
+      const l = pilihArah(b.dataset.alat, (putar) => [x % lebar, z % dalam, putar]);
+      if(!l || masalahDepan(G.stage, { ...G.layout, [b.dataset.alat]: l }, b.dataset.alat)) continue;
       G.layout[b.dataset.alat] = l; Suara.bunyi('pasang'); simpanLayout(); segarkanSusun(); pilihAlat(b.dataset.alat); $('kanvas').focus({ preventScroll: true });
       return;
     }
@@ -303,6 +337,8 @@ function pasangSusun(){
   const kanvas = $('panggung');
   kanvas.addEventListener('pointerdown', (e) => {
     if(G.fase !== 'susun' || e.button > 0) return;
+    // Pesan cerita ditutup begitu pemain mulai menata, supaya lantainya terlihat.
+    if($('kabarAksi').hidden) $('kabar').hidden = true;
     if(genggam){ genggam.jari = e.pointerId; arahkan(e.clientX, e.clientY); segarkanTandaSeret(); return; }
     const id = alatDiLayar(e.clientX, e.clientY);
     if(!id){ pilihAlat(null); return; }
@@ -317,7 +353,7 @@ function pasangSusun(){
       angkatAlat(calon, G.layout[calon], 'lantai'); genggam.jari = jari; segarkanSusun();
     }
     const r = $('panelSusun').getBoundingClientRect(), diPanel = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-    if(diPanel){ if(S.seret){ S.seret = null; segarkanTandaSeret(); } return; }
+    if(diPanel){ if(S.seret){ S.seret = null; segarkanTandaSeret(); tampilAksi(); } return; }
     arahkan(e.clientX, e.clientY); segarkanTandaSeret();
   });
   window.addEventListener('pointerup', (e) => {
@@ -335,12 +371,12 @@ function pasangSusun(){
   });
   window.addEventListener('pointercancel', (e) => { if(genggam && genggam.jari === e.pointerId){ if(genggam.calon) genggam = null; else if(genggam.asal === 'lantai') batalkan(); else { genggam.jari = undefined; S.seret = null; } } });
 
-  $('alatPutar').addEventListener('click', putarAlat);
+  $('alatPutar').addEventListener('click', putarAlat); $('putarDekat').addEventListener('click', putarAlat);
   $('alatLepas').addEventListener('click', lepasAlat);
   window.addEventListener('keydown', (e) => {
     if(G.fase !== 'susun' || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey) return;
     if(e.key === 'Escape'){ if(genggam) batalkan(); else if(S.pilih) pilihAlat(null); else bukaPengaturan(); return; }
-    if(e.key === 'r' || e.key === 'R'){ if(genggam && !genggam.calon){ genggam.putar = (genggam.putar + 1) % 4; Suara.bunyi('klik'); if(S.seret) S.seret.letak[2] = genggam.putar; } else putarAlat(); return; }
+    if(e.key === 'r' || e.key === 'R'){ putarAlat(); return; }
     if(!S.pilih) return;
     if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); lepasAlat(); return; }
     const arah = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
@@ -366,6 +402,13 @@ function pasangSusun(){
 }
 function segarkanTandaSeret(){ for(const [id, t] of tanda){ const a = alatStage(G.stage, id); t.akar.hidden = !(a.tetap || G.layout[id]) || S.seret?.id === id; } }
 function putarAlat(){
+  // Alat yang masih dipegang ikut berputar di bawah kursor.
+  if(genggam && !genggam.calon){
+    genggam.otomatis = false; genggam.putar = (genggam.putar + 1) % 4; Suara.bunyi('klik');
+    if(S.seret){ const l = [S.seret.letak[0], S.seret.letak[1], genggam.putar], alasan = alasanTolak(G.stage, G.layout, genggam.id, l); Object.assign(S.seret, { letak: l, sah: !alasan, masalah: alasan ? '' : masalahDepan(G.stage, { ...G.layout, [genggam.id]: l }, genggam.id) }); genggam.alasan = alasan; }
+    tampilAksi();
+    return;
+  }
   const id = S.pilih;
   if(!id) return;
   const a = alatStage(G.stage, id), [x, z, p = 0] = G.layout[id];
@@ -448,8 +491,11 @@ function gambarWaktu(){
 
 /* ---------- Tanda di atas alat ---------- */
 
+// Nama panjang diberi titik penggalan, supaya di layar kecil bisa turun baris
+// dan tidak menimpa nama alat di sebelahnya.
+const PENGGAL = Object.fromEntries(['Pemang-gang', 'Kompre-sor', 'Lami-nator', 'Penge-ring', 'penge-ring', 'Timbang-an', 'Kompu-ter', 'Peng-aduk', 'pendo-rong', 'Pemo-tong', 'wrap-ping', 'Lan-dasan', 'Pema-nas'].map(w => [w.replace('-', ''), w.replace('-', '\u00ad')]));
 function buatTanda(daftar){
-  tanda = new Map(daftar.map(a => { const isi = el('div', { kelas: 'ok-keadaan' }), ambil = el('div'), nama = el('span', { kelas: 'ok-nama-alat' }, a.nama); return [a.id, { akar: el('div', { kelas: 'ok-tanda' + (a.w > 1 ? ' lebar' : '') }, el('div', { kelas: 'ok-gelembung' }, ambil, isi), nama), isi, ambil, nama, kunci: '', kunciAmbil: '' }]; }));
+  tanda = new Map(daftar.map(a => { const isi = el('div', { kelas: 'ok-keadaan' }), ambil = el('div'), nama = el('span', { kelas: 'ok-nama-alat' }, a.nama.replace(/\S+/g, w => PENGGAL[w] || w)); return [a.id, { akar: el('div', { kelas: 'ok-tanda' + (a.w > 1 ? ' lebar' : '') }, el('div', { kelas: 'ok-gelembung' }, ambil, isi), nama), isi, ambil, nama, kunci: '', kunciAmbil: '' }]; }));
   $('tanda').replaceChildren(...[...tanda.values()].map(t => t.akar));
 }
 function letakkanTanda(){
@@ -464,6 +510,11 @@ function letakkanTanda(){
     const k = tapak(a, G.layout[id]), [x, y] = D.layarAlat(a, k, G.fase === 'susun' ? 0.25 : 0.62), [, bawah] = D.keLayar(k.x + k.w / 2, 0, k.z + k.d / 2);
     t.akar.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     t.nama.style.transform = `translate(-50%, ${(bawah - y).toFixed(1)}px)`;
+    // Tombol putar mengikuti alat yang dipilih, di samping peringatannya jika ada.
+    if(S.pilih === id && G.fase === 'susun'){
+      const m = t.isi.firstChild, lebar = m ? m.offsetWidth / 2 + 25 : petak * (D.tegak ? k.d : k.w) / 2 - 2, px = x + lebar > D.g.lebar - 28 ? x - lebar : x + lebar;
+      $('putarDekat').style.transform = `translate(${px.toFixed(1)}px, ${(y - (m ? m.offsetHeight / 2 : 14)).toFixed(1)}px)`;
+    }
   }
 }
 /*
@@ -506,16 +557,17 @@ function segarkanPetunjuk(c){
   let ambil = '', kerja = '';
   if(p.kerja) baris.push(['', `Sedang mengerjakan ${p.kerja}. Bergerak berarti berhenti.`]);
   else {
-    if(c.ambil){ ambil = { ambil: 'Ambil', taruh: 'Taruh', kembalikan: 'Taruh', lepas: 'Lepas' }[c.ambil.jenis]; if(c.ambil.jenis !== 'lepas') baris.push(['Space', `${ambil} ${kecil(c.ambil.barang.barang.nama)}`, c.ambil.jenis === 'ambil']); }
+    if(c.ambil){ ambil = { ambil: 'Ambil', taruh: 'Taruh', kembalikan: 'Taruh' }[c.ambil.jenis]; baris.push(['Space', `${ambil} ${kecil(c.ambil.barang.barang.nama)}`, c.ambil.jenis === 'ambil']); }
     if(c.kerja){ kerja = c.kerja.status === 'jeda' ? 'Lanjutkan' : c.kerja.cara === 'mesin' ? 'Nyalakan' : 'Kerjakan'; baris.push(['E', `${kerja} ${c.kerja.id}, ${c.kerja.nama}`]); }
-    if(p.pegang && !c.ambil || c.ambil?.jenis === 'lepas') baris.push(['', `${p.pegang.barang.nama} untuk ${alatNama(p.pegang.ke)}`]);
+    if(p.pegang && !c.ambil) baris.push(['', `${p.pegang.barang.nama} untuk ${alatNama(p.pegang.ke)}`]);
+    if(c.putari) baris.push(['', `Pindah ke depan ${alatNama(c.putari.id)}`]);
   }
-  const kunci = JSON.stringify([baris, ambil, kerja, sentuh]);
+  const kunci = JSON.stringify([baris, ambil, kerja, sentuh, !!p.pegang]);
   if(kunci === kunciPetunjuk) return;
   kunciPetunjuk = kunci;
   $('petunjuk').hidden = !baris.length;
   $('petunjuk').replaceChildren(...baris.map(([k, t, mencolok]) => el('span', { kelas: mencolok ? 'mencolok' : null }, k && !sentuh ? el('kbd', {}, k) : null, t)));
-  for(const [id, teks, bawaan] of [['sentuhAmbil', ambil, 'Ambil'], ['sentuhKerja', kerja, 'Kerjakan']]){ $(id).classList.toggle('bisa', !!teks); $(id).firstChild.textContent = teks || bawaan; }
+  for(const [id, teks, bawaan] of [['sentuhAmbil', ambil, p.pegang ? 'Taruh' : 'Ambil'], ['sentuhKerja', kerja, 'Kerjakan']]){ $(id).classList.toggle('bisa', !!teks); $(id).firstChild.textContent = teks || bawaan; }
   $('sentuhAmbil').classList.toggle('mencolok', c.ambil?.jenis === 'ambil');
 }
 
@@ -528,7 +580,7 @@ function tanggapi(){
     else if(e.jenis === 'taruh'){ Suara.bunyi('taruh'); D.sentakTokoh(0.8); if(e.alat) D.sentak(e.alat, 1.2); }
     else if(e.jenis === 'mulai'){ if(G.sim.akt.get(e.akt).cara === 'mesin') Suara.bunyi('mesin'); D.sentak(e.alat, 1); }
     else if(e.jenis === 'usai'){ Suara.bunyi(siapDiambil(e.akt).length ? 'bel' : 'usai'); D.sentak(e.alat, 1.6); const k = G.sim.alat.get(e.alat).kotak; D.tabur('kilau', k.x + k.w / 2, 1.2, k.z + k.d / 2, 10); if(siapDiambil(e.akt).length) umumkan(e.akt, e.alat); }
-    else if(e.jenis === 'gagal'){ Suara.bunyi('gagal'); $('petunjuk').classList.remove('goyang'); void $('petunjuk').offsetWidth; $('petunjuk').classList.add('goyang'); if(!p.pegang && !e.alat) kabari('Dekati salah satu alat dulu.', null, 1800); else if(!p.pegang) kabari(alasanDiam(e.alat), null, 2600); }
+    else if(e.jenis === 'gagal'){ Suara.bunyi('gagal'); $('petunjuk').classList.remove('goyang'); void $('petunjuk').offsetWidth; $('petunjuk').classList.add('goyang'); if(e.putari) kabari(`${alatNama(e.putari)} hanya bisa dipakai dari depan.`, null, 2600); else if(!p.pegang && !e.alat) kabari('Dekati dan hadap ke alatnya dulu.', null, 1800); else if(!p.pegang) kabari(alasanDiam(e.alat), null, 2600); }
     else if(e.jenis === 'tamat') selesai();
   }
 }
@@ -657,7 +709,10 @@ function pesanPandu(){
   if(G.fase === 'susun'){
     const n = Object.keys(G.layout).length;
     if(!n) return 'Seret alat dari rak ke lantai. Waktunya belum berjalan, jadi tata dulu sepuasnya.';
-    if(!periksaLayout(G.stage, G.layout).siap) return 'Lihat kolom Syarat di daftar aktivitas. D menunggu A, B, dan C, jadi alat-alatnya sebaiknya mengelilingi Meja rakit.';
+    const cek = periksaLayout(G.stage, G.layout), buntu = cek.buntu[0];
+    if(buntu) return `${buntu.nama}: ${kecil(cek.masalah.get(buntu.id))}. Klik alatnya, lalu tekan Putar sampai anak panahnya hijau.`;
+    if(n === 1) return 'Anak panah hijau di lantai adalah depan alat, satu-satunya sisi untuk memakainya. Tekan Putar kalau ingin mengubah arahnya.';
+    if(!cek.siap) return 'Lihat kolom Syarat di daftar aktivitas. D menunggu A, B, dan C, jadi alat-alatnya sebaiknya mengelilingi Meja rakit.';
     return 'Semua alat sudah terpasang. Klik alat di lantai kalau masih ingin memindahkannya, lalu tekan Mulai bekerja.';
   }
   if(G.fase !== 'main') return '';

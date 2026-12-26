@@ -3,8 +3,9 @@
   jalan yang masih terbuka. Tidak menyentuh tampilan sama sekali, jadi bisa
   dipakai game maupun skrip pemeriksa.
 
-  Layout disimpan sebagai { idAlat: [x, z, putar] }. Putar bernilai 0 sampai 3,
-  masing-masing seperempat putaran.
+  Layout disimpan sebagai { idAlat: [x, z, putar] }. Putar menyatakan arah depan
+  alat menurut lantai: 0 bawah, 1 kiri, 2 atas, 3 kanan. Alat hanya bisa dipakai
+  dari sisi depannya.
 */
 
 // Banyaknya petak kosong minimal di antara dua alat yang tidak boleh berdekatan.
@@ -63,13 +64,19 @@ export function petaJalan(stage, layout){
   return { lebar, dalam, tutup, buka: (x, z) => x >= 0 && z >= 0 && x < lebar && z < dalam && !tutup[z * lebar + x] };
 }
 
-// Petak di sekeliling alat yang bisa dipakai berdiri. Sudut tidak dihitung.
-export function petakAkses(peta, k){
-  const h = [];
-  for(let i = 0; i < k.w; i++) for(const z of [k.z - 1, k.z + k.d]) if(peta.buka(k.x + i, z)) h.push([k.x + i, z]);
-  for(let j = 0; j < k.d; j++) for(const x of [k.x - 1, k.x + k.w]) if(peta.buka(x, k.z + j)) h.push([x, k.z + j]);
+// Arah keempat sisi, dengan urutan yang sama seperti nilai putar.
+export const ARAH = [[0, 1], [-1, 0], [0, -1], [1, 0]];
+export const sisiDepan = (alat, letak) => alat.depan || [((alat.tetap || letak)[2] || 0)];
+
+// Petak di depan satu sisi alat, termasuk yang tertutup atau di luar lantai.
+export function petakSisi(k, sisi){
+  const h = [], [dx, dz] = ARAH[sisi];
+  if(dz) for(let i = 0; i < k.w; i++) h.push([k.x + i, dz > 0 ? k.z + k.d : k.z - 1]);
+  else for(let j = 0; j < k.d; j++) h.push([dx > 0 ? k.x + k.w : k.x - 1, k.z + j]);
   return h;
 }
+// Petak tempat karakter bisa berdiri untuk memakai alat.
+export const petakAkses = (peta, k, sisi) => sisi.flatMap(s => petakSisi(k, s)).filter(([x, z]) => peta.buka(x, z));
 
 // Jarak terpendek dari satu petak ke semua petak lain. Jalan miring boleh
 // selama tidak memotong sudut alat.
@@ -111,20 +118,39 @@ export function daftarBarang(stage){
   return h;
 }
 
+/*
+  Kenapa sisi depan sebuah alat tidak bisa didatangi, dalam kalimat yang bisa
+  langsung ditampilkan. Kosong berarti alatnya bisa dipakai.
+*/
+export function masalahDepan(stage, layout, id, siap){
+  const { peta, dariMulai, kotak } = siap || siapkanJalan(stage, layout), alat = alatStage(stage, id), sisi = sisiDepan(alat, layout[id]), k = kotak.get(id);
+  const buka = petakAkses(peta, k, sisi);
+  if(buka.some(([x, z]) => dariMulai.ke(x, z) < Infinity)) return '';
+  if(buka.length) return 'Jalan ke depannya tertutup';
+  const petak = sisi.flatMap(s => petakSisi(k, s)), dalam = petak.filter(([x, z]) => x >= 0 && z >= 0 && x < peta.lebar && z < peta.dalam);
+  if(!dalam.length) return stage.terbuka ? 'Menghadap ke luar lantai' : 'Menghadap tembok';
+  for(const [x, z] of dalam) for(const [lain, q] of kotak) if(x >= q.x && x < q.x + q.w && z >= q.z && z < q.z + q.d) return `Depannya tertutup ${alatStage(stage, lain).nama}`;
+  return 'Depannya tertutup tiang';
+}
+function siapkanJalan(stage, layout){ const peta = petaJalan(stage, layout); return { peta, dariMulai: jarakDari(peta, [stage.mulai]), kotak: kotakTerpasang(stage, layout) }; }
+
 // Keadaan layout untuk ditampilkan dan untuk memutuskan boleh mulai atau belum.
 export function periksaLayout(stage, layout){
   const wajib = stage.alat.filter(a => !a.tetap && !a.cadangan), belum = wajib.filter(a => !layout[a.id]);
-  const peta = petaJalan(stage, layout), dariMulai = jarakDari(peta, [stage.mulai]), kotak = kotakTerpasang(stage, layout);
-  const buntu = stage.alat.filter(a => kotak.has(a.id) && !a.cadangan && !petakAkses(peta, kotak.get(a.id)).some(([x, z]) => dariMulai.ke(x, z) < Infinity));
+  const siap = siapkanJalan(stage, layout), { peta, kotak } = siap, akses = (id) => petakAkses(peta, kotak.get(id), sisiDepan(alatStage(stage, id), layout[id]));
+  // Alat cadangan ikut diperingatkan, tetapi tidak menghalangi permainan dimulai.
+  const masalah = new Map();
+  for(const a of stage.alat) if(kotak.has(a.id)){ const m = masalahDepan(stage, layout, a.id, siap); if(m) masalah.set(a.id, m); }
+  const buntu = stage.alat.filter(a => masalah.has(a.id) && !a.cadangan);
   let angkut = 0;
   const aliran = [];
   for(const t of daftarBarang(stage)){
     if(!kotak.has(t.dari) || !kotak.has(t.ke)) continue;
-    const j = jarakDari(peta, petakAkses(peta, kotak.get(t.dari))), d = Math.min(Infinity, ...petakAkses(peta, kotak.get(t.ke)).map(([x, z]) => j.ke(x, z)));
+    const j = jarakDari(peta, akses(t.dari)), d = Math.min(Infinity, ...akses(t.ke).map(([x, z]) => j.ke(x, z)));
     aliran.push({ ...t, jarak: d });
     if(d < Infinity) angkut += d;
   }
-  return { belum, buntu, siap: !belum.length && !buntu.length, angkut, aliran, cadanganTerpasang: stage.alat.filter(a => a.cadangan && layout[a.id]) };
+  return { belum, buntu, masalah, siap: !belum.length && !buntu.length, angkut, aliran, cadanganTerpasang: stage.alat.filter(a => a.cadangan && layout[a.id]) };
 }
 
 // Membuang isi simpanan yang tidak lagi cocok, misalnya setelah stage diubah.

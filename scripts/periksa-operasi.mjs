@@ -11,13 +11,15 @@
     1. Data stage lengkap, tidak ada syarat yang berputar, dan setiap alat ada.
     2. Tiga bintang bisa dicapai, dengan sisa waktu untuk manusia.
     3. Layout asal-asalan memang lebih lambat, jadi menata layout ada gunanya.
+    4. Setiap alat bisa dipakai saat dihadapi, tidak bisa saat dibelakangi, dan
+       barang tidak pernah tercecer di lantai. Alat hanya bisa dipakai dari depan.
 
   CARA MENJALANKAN SENDIRI:  node scripts/periksa-operasi.mjs [nomor stage]
 */
 import { existsSync } from 'node:fs';
 import { STAGE, TINGKAT } from '../belajar-sambil-main/operasi/stage.js';
 import { hitungCPM, bintangUntuk, BUFFER } from '../belajar-sambil-main/operasi/cpm.js';
-import { alasanTolak, daftarBarang, jarakDari, kotakTerpasang, periksaLayout, petaJalan, petakAkses, isiPetak } from '../belajar-sambil-main/operasi/tata.js';
+import { alasanTolak, daftarBarang, jarakDari, kotakTerpasang, periksaLayout, petaJalan, petakAkses, petakSisi, sisiDepan, isiPetak } from '../belajar-sambil-main/operasi/tata.js';
 import { Simulasi, LAJU } from '../belajar-sambil-main/operasi/simulasi.js';
 
 // Waktu yang dibutuhkan orang untuk menekan tombol dan memutuskan langkah.
@@ -35,7 +37,7 @@ const pilih = (a) => a[Math.floor(acak() * a.length)];
   didatangi dari dua sisi, dan berpindah sisi tetap harus berjalan memutar.
 */
 function siapkanJarak(stage, layout){
-  const peta = petaJalan(stage, layout), akses = new Map([...kotakTerpasang(stage, layout)].map(([id, k]) => [id, petakAkses(peta, k)])), tabel = new Map();
+  const peta = petaJalan(stage, layout), akses = new Map([...kotakTerpasang(stage, layout)].map(([id, k]) => [id, petakAkses(peta, k, sisiDepan(stage.alat.find(a => a.id === id), layout[id]))])), tabel = new Map();
   const dari = (petak) => { const k = petak[0] + ',' + petak[1]; if(!tabel.has(k)) tabel.set(k, jarakDari(peta, [petak])); return tabel.get(k); };
   // Karakter berhenti di tepi petak, bukan di tengahnya, jadi jaraknya sedikit lebih pendek.
   const detik = (j) => j / LAJU + (j ? 0.12 : 0);
@@ -120,7 +122,7 @@ function urutanTerbaik(stage, layout, lebarBerkas = 60){
 
 function semuaLetak(stage, layout, id){
   const h = [], alat = stage.alat.find(a => a.id === id);
-  for(let x = 0; x < stage.kisi[0]; x++) for(let z = 0; z < stage.kisi[1]; z++) for(const r of alat.w === alat.d ? [0] : [0, 1]) if(!alasanTolak(stage, layout, id, [x, z, r])) h.push([x, z, r]);
+  for(let x = 0; x < stage.kisi[0]; x++) for(let z = 0; z < stage.kisi[1]; z++) for(const r of [0, 1, 2, 3]) if(!alasanTolak(stage, layout, id, [x, z, r])) h.push([x, z, r]);
   return h;
 }
 function layoutAcak(stage){
@@ -174,9 +176,11 @@ export function mainkan(stage, layout, langkah){
   const sim = new Simulasi(stage, layout), peta = petaJalan(stage, layout), dt = 1 / 60, p = sim.pemain;
   const maju = (g) => { sim.langkah(dt, g); if(sim.waktu > 600) throw new Error('macet'); };
   const jalan = (id) => {
-    const k = sim.alat.get(id).kotak, j = jarakDari(peta, petakAkses(peta, k));
+    const k = sim.alat.get(id).kotak, j = jarakDari(peta, petakAkses(peta, k, sim.alat.get(id).sisi));
     let macet = 0;
-    while(!(sim.alatDekat() && sim.alatDekat().id === id && Math.hypot(...tepi(k, p)) < 0.5)){
+    // Seperti pemain sungguhan, baru berhenti setelah menoleh ke alatnya.
+    const hadap = () => { const [ex, ez] = tepi(k, p), n = Math.hypot(ex, ez) || 1; return (ex * Math.sin(p.arah) + ez * Math.cos(p.arah)) / n > 0.5; };
+    while(!(sim.alatDekat() && sim.alatDekat().id === id && Math.hypot(...tepi(k, p)) < 0.5 && hadap())){
       let x = Math.floor(p.x), z = Math.floor(p.z), tuju;
       if(j.ke(x, z) === 0){ const [ex, ez] = tepi(k, p); tuju = [p.x + ex, p.z + ez]; }
       else {
@@ -216,6 +220,30 @@ export function mainkan(stage, layout, langkah){
 }
 const tepi = (k, p) => [Math.max(k.x, Math.min(k.x + k.w, p.x)) - p.x, Math.max(k.z, Math.min(k.z + k.d, p.z)) - p.z];
 
+/* ---------- Aturan memakai alat ---------- */
+
+function periksaInteraksi(stage, layout, lapor){
+  const sim = new Simulasi(stage, layout), p = sim.pemain, peta = petaJalan(stage, layout);
+  // Dari samping dan belakang, alat tidak boleh bisa dipakai walaupun dihadapi.
+  for(const a of sim.alat.values()) for(const s of [0, 1, 2, 3]) if(!a.sisi.includes(s)) for(const [x, z] of petakSisi(a.kotak, s)) if(peta.buka(x, z)){
+    const [ex, ez] = tepi(a.kotak, { x: x + 0.5, z: z + 0.5 }), n = Math.hypot(ex, ez);
+    Object.assign(p, { x: x + 0.5 + ex / n * 0.2, z: z + 0.5 + ez / n * 0.2, arah: Math.atan2(ex, ez) });
+    if(sim.alatDekat()?.id === a.id) lapor(`${a.nama} bisa dipakai dari petak ${x},${z}, padahal itu bukan depannya`);
+  }
+  for(const a of sim.alat.values()) for(const [x, z] of petakAkses(peta, a.kotak, a.sisi)){
+    const [ex, ez] = tepi(a.kotak, { x: x + 0.5, z: z + 0.5 }), n = Math.hypot(ex, ez), arah = Math.atan2(ex, ez);
+    // Berdiri menempel di tengah sisi alat.
+    Object.assign(p, { x: x + 0.5 + ex / n * 0.2, z: z + 0.5 + ez / n * 0.2, arah });
+    if(sim.alatDekat()?.id !== a.id) lapor(`${a.nama} tidak bisa dipakai dari petak ${x},${z} walaupun dihadapi`);
+    for(const putar of [Math.PI, Math.PI * 0.7, -Math.PI * 0.7]){ p.arah = arah + putar; if(sim.alatDekat()?.id === a.id) lapor(`${a.nama} masih bisa dipakai dari petak ${x},${z} sambil dibelakangi`); }
+  }
+  // Barang yang dibawa harus tetap di tangan walaupun tombolnya ditekan jauh dari alat.
+  const t = sim.barang[0];
+  t.status = 'tangan'; p.pegang = t; p.x = stage.mulai[0] + 0.5; p.z = stage.mulai[1] + 0.5;
+  const dekat = [...sim.alat.values()].some(a => Math.hypot(...tepi(a.kotak, p)) < 0.7);
+  if(!dekat){ sim.tekan('ambil'); for(let i = 0; i < 30; i++) sim.langkah(1 / 60); if(p.pegang !== t) lapor('barang terlepas padahal karakter jauh dari alat'); }
+}
+
 /* ---------- Pemeriksaan ---------- */
 
 export { layoutBagus, layoutAcak, urutanTerbaik };
@@ -246,6 +274,7 @@ if(process.argv[1] && process.argv[1].endsWith('periksa-operasi.mjs')){
     const tengah = acak5[acak5.length >> 1];
     let nyata = NaN;
     try{ nyata = mainkan(stage, bagus.layout, bagus.langkah).waktu; }catch(e){ lapor('simulasi gagal: ' + e.message); }
+    periksaInteraksi(stage, bagus.layout, lapor);
     const sisa = cpm.waktu + BUFFER - nyata, f = (n) => n.toFixed(1).padStart(5);
     console.log(`Stage ${String(stage.nomor).padStart(2)} ${stage.judul.padEnd(18)} CP ${cpm.waktu} (${cpm.jalur.join('')})  terbaik ${f(bagus.waktu)}  dimainkan ${f(nyata)}  sisa ${f(sisa)}  layout acak ${f(acak5[0])} ${f(tengah)} ${f(acak5.at(-1))}  bintang acak ${acak5.map(t => bintangUntuk(t, cpm.waktu)).join('')}`);
     if(process.argv.includes('--rinci')) console.log(JSON.stringify(bagus));

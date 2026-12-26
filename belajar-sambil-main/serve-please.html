@@ -75,8 +75,8 @@
       <h2 id="judulCara">Cara bermain</h2>
       <ol>
         <li><h3>Baca aktivitasnya</h3><p>Setiap aktivitas punya syarat. Tanda "-" berarti aktivitas itu bisa langsung dimulai. Aktivitas mesin berjalan sendiri, sedangkan aktivitas tangan harus ditunggui.</p></li>
-        <li><h3>Atur layout sepuasnya</h3><p>Waktunya belum berjalan selama Anda menata alat. Dekatkan alat yang saling bertukar barang supaya langkahnya pendek.</p></li>
-        <li><h3>Kerjakan secepat mungkin</h3><p>Barang yang sudah jadi harus diambil dulu, lalu diantar ke alat berikutnya. Alatnya bergetar dan bertanda Ambil begitu barangnya siap. Tiga bintang didapat jika waktunya paling lama 10 detik di atas critical path, dan dua bintang jika paling lama 20 detik.</p></li>
+        <li><h3>Atur layout sepuasnya</h3><p>Waktunya belum berjalan selama Anda menata alat. Dekatkan alat yang saling bertukar barang supaya langkahnya pendek. Alat hanya bisa dipakai dari depan, yaitu sisi yang diberi anak panah. Putar alatnya kalau depannya tertutup.</p></li>
+        <li><h3>Kerjakan secepat mungkin</h3><p>Hadapkan karakter ke alat yang ingin dipakai. Barang yang sudah jadi harus diambil dulu, lalu diantar ke alat berikutnya. Alatnya bergetar dan bertanda Ambil begitu barangnya siap. Tiga bintang didapat jika waktunya paling lama 10 detik di atas critical path, dan dua bintang jika paling lama 20 detik.</p></li>
       </ol>
       <dl class="ok-tombol-info">
         <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Berjalan</dd></div>
@@ -126,10 +126,12 @@
     </div>
   </section>
   <div class="ok-aksi-alat" id="aksiAlat" role="toolbar" aria-label="Alat terpilih" hidden>
-    <b id="aksiAlatNama"></b>
-    <button type="button" class="ok-tombol kecil" id="alatPutar">Putar</button>
+    <p aria-live="polite"><b id="aksiAlatNama"></b><span id="aksiAlatArah"></span></p>
+    <button type="button" class="ok-tombol emas kecil" id="alatPutar"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-putar"/></svg>Putar <kbd>R</kbd></button>
     <button type="button" class="ok-tombol kecil" id="alatLepas">Simpan ke rak</button>
   </div>
+
+  <button type="button" class="ok-putar-dekat" id="putarDekat" hidden><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-putar"/></svg></button>
 
   <!-- Fase permainan -->
   <ol class="ok-tugas" id="tugas" aria-label="Aktivitas" hidden></ol>

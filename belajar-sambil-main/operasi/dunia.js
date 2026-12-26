@@ -8,7 +8,7 @@ import { Kanvas3D, Kuas } from './gl.js';
 import { ALAT, tempatBarang, PERKAKAS } from './alat.js';
 import { gambarBarang } from './barang.js';
 import { gambarTokoh } from './tokoh.js';
-import { tapak, JARAK_AMAN } from './tata.js';
+import { tapak, JARAK_AMAN, ARAH, sisiDepan, petakSisi } from './tata.js';
 
 /* ============================================================
    1. Ruangan
@@ -119,14 +119,14 @@ export class Dunia {
   constructor(kanvas){
     this.g = new Kanvas3D(kanvas);
     this.t = 0; this.partikel = []; this.sisi = { kiri: 0, kanan: 0, atas: 0, bawah: 0 };
-    this.kam = null; this.kamKini = null; this.susun = null; this.sim = null; this.pegas = new Map(); this.pudar = new Map(); this.kilat = new Map();
+    this.kam = null; this.kamKini = null; this.susun = null; this.sim = null; this.pegas = new Map(); this.pudar = new Map(); this.kilat = new Map(); this.arahKini = new Map();
     this.tokoh = { langkah: 0, gepeng: 0, vGepeng: 0, senang: 0 };
     this.lama = 16; this.hitungLama = 0; this.akhir = 0; this.goyang = 0;
   }
 
   muat(stage){
     this.stage = stage; this.ruang = RUANG[stage.tempat];
-    this.partikel = []; this.pegas.clear(); this.pudar.clear(); this.kilat.clear(); this.akhir = 0; this.sim = null; this.susun = null; this.kamKini = null;
+    this.partikel = []; this.pegas.clear(); this.pudar.clear(); this.kilat.clear(); this.arahKini.clear(); this.akhir = 0; this.sim = null; this.susun = null; this.kamKini = null;
     Object.assign(this.tokoh, { langkah: 0, gepeng: 0, vGepeng: 0, senang: 0 });
     this.tegak = null;
   }
@@ -239,13 +239,42 @@ export class Dunia {
 
   /* ---------- Alat ---------- */
 
-  putaranAlat(a, putar){ return a.w === a.d ? (a.tetap ? 0 : this.putar - putar * Math.PI / 2) : a.tetap ? 0 : -putar * Math.PI / 2; }
+  // Arah depan alat mengikuti lantai, jadi tidak berubah walaupun layar diputar.
+  putaranAlat(a, putar){ return a.tetap ? 0 : -putar * Math.PI / 2; }
+
+  /*
+    Penanda sisi depan di lantai: papan kecil dengan anak panah ke arah alat.
+    Hijau berarti karakter bisa berdiri di sana, merah berarti tertutup.
+      kuat   true untuk alat yang sedang dipilih atau diseret
+      buntu  true kalau tidak ada satu pun sisi depannya yang bisa didatangi
+  */
+  penandaDepan(k, a, letak, { kuat = false, buntu = false, warna = null, alfa = 0.6 } = {}){
+    const kotak = tapak(a, letak), [lebar, dalam] = this.stage.kisi, denyut = Math.sin(this.t * 7);
+    for(const s of sisiDepan(a, letak)){
+      const [dx, dz] = ARAH[s];
+      for(const [px, pz] of petakSisi(kotak, s)){
+        const luar = px < 0 || pz < 0 || px >= lebar || pz >= dalam, w = warna || (buntu ? '#dd4b3e' : '#2f9e62'), maju = (kuat || buntu ? 0.05 * denyut : 0) + (luar ? 0.1 : 0);
+        const x = px + 0.5 - dx * (0.24 + maju), z = pz + 0.5 - dz * (0.24 + maju), al = kuat || buntu ? 0.95 : alfa;
+        k.di(x, 0.022, z, { ry: Math.atan2(dx, dz) }, () => {
+          k.kotak(0, 0, 0, 0.62, 0.02, 0.36, w, { r: 0.008, alfa: al, pijar: kuat || buntu ? 0.3 + denyut * 0.15 : 0.05 });
+          if(buntu) for(const r of [0.75, -0.75]) k.kotak(0, 0.018, 0, 0.3, 0.016, 0.07, '#ffffff', { r: 0.004, ry: r, pijar: 0.4 });
+          else k.di(0, 0.03, 0.1, { rx: -Math.PI / 2 }, () => k.kotak(0, 0, 0, 0.3, 0.2, 0.014, '#ffffff', { r: 0.003, tirus: 0.04, alfa: Math.min(1, al + 0.2), pijar: 0.35 }));
+        });
+      }
+    }
+  }
+  // Putaran alat dibuat halus supaya arah depannya mudah diikuti mata.
+  putarHalus(a, putar){
+    const tuju = this.putaranAlat(a, putar), kini = this.arahKini.get(a.id) ?? tuju, beda = Math.atan2(Math.sin(tuju - kini), Math.cos(tuju - kini)), baru = kini + beda * 0.24;
+    this.arahKini.set(a.id, Math.abs(beda) < 0.004 ? tuju : baru);
+    return baru;
+  }
 
   gambarAlat(k, a, kotak, putar, keadaan, o = {}){
     const p = this.pegas.get(a.id), g = p ? p.x : 0, x = kotak.x + kotak.w / 2, z = kotak.z + kotak.d / 2, jalan = keadaan.jalan || keadaan.kerja;
     const napas = jalan ? Math.sin(this.t * 13) * 0.012 : 0;
     k.pijar = o.pijar || 0; k.pudar = o.pudar ?? 1; k.warnaPaksa = o.warna || null;
-    k.di(x, o.angkat || 0, z, { ry: this.putaranAlat(a, putar), rz: o.miring || 0, sx: 1 + g * 0.1 - napas, sy: 1 - g * 0.16 + napas * 1.4, sz: 1 + g * 0.1 - napas }, () => ALAT[a.model](k, { t: this.t, P: this.ruang.P, maju: 0, jalan: false, kerja: false, akhir: 0, usai: () => false, ada: () => false, ...keadaan }));
+    k.di(x, o.angkat || 0, z, { ry: o.ry ?? this.putaranAlat(a, putar), rz: o.miring || 0, sx: 1 + g * 0.1 - napas, sy: 1 - g * 0.16 + napas * 1.4, sz: 1 + g * 0.1 - napas }, () => ALAT[a.model](k, { t: this.t, P: this.ruang.P, maju: 0, jalan: false, kerja: false, akhir: 0, usai: () => false, ada: () => false, ...keadaan }));
     k.pijar = 0; k.pudar = 1; k.warnaPaksa = null;
   }
 
@@ -253,7 +282,8 @@ export class Dunia {
 
   /*
     susun: { layout, seret: { id, letak, sah, x, z } | null, pilih: id | null,
-             aliran: daftar perpindahan barang | null }
+             aliran: daftar perpindahan barang | null,
+             masalah: Map alat yang depannya tertutup, beserta alasannya }
   */
   gambarSusun(k){
     const S = this.susun, st = this.stage;
@@ -261,7 +291,10 @@ export class Dunia {
       if(!a.tetap && !S.layout[a.id] || S.seret && S.seret.id === a.id) continue;
       const kotak = tapak(a, S.layout[a.id]), pilih = S.pilih === a.id;
       if(pilih) k.kotak(kotak.x + kotak.w / 2, 0.005, kotak.z + kotak.d / 2, kotak.w + 0.1, 0.02, kotak.d + 0.1, '#f0b93d', { r: 0.006, pijar: 0.5 + Math.sin(this.t * 6) * 0.25 });
-      this.gambarAlat(k, a, kotak, (a.tetap || S.layout[a.id])[2] || 0, {}, { pijar: pilih ? 0.08 : 0 });
+      const putar = (a.tetap || S.layout[a.id])[2] || 0, buntu = !!S.masalah?.has(a.id);
+      if(buntu) k.kotak(kotak.x + kotak.w / 2, 0.004, kotak.z + kotak.d / 2, kotak.w + 0.18, 0.018, kotak.d + 0.18, '#dd4b3e', { r: 0.006, pijar: 0.45 + Math.sin(this.t * 7) * 0.3 });
+      this.penandaDepan(k, a, S.layout[a.id], { kuat: pilih, buntu });
+      this.gambarAlat(k, a, kotak, putar, {}, { ry: this.putarHalus(a, putar), pijar: pilih ? 0.08 : 0 });
     }
     if(S.seret){
       const a = st.alat.find(b => b.id === S.seret.id), kotak = tapak(a, S.seret.letak), w = S.seret.sah ? '#43b36e' : '#dd4b3e';
@@ -274,7 +307,8 @@ export class Dunia {
       k.kotak(kotak.x + kotak.w / 2, 0.04, kotak.z + kotak.d / 2, kotak.w * 0.96, 0.03, kotak.d * 0.96, w, { r: 0.01, pijar: 0.5, alfa: 0.7 });
       const halus = S.seret.halus || (S.seret.halus = { x: kotak.x, z: kotak.z });
       halus.x += (kotak.x - halus.x) * 0.35; halus.z += (kotak.z - halus.z) * 0.35;
-      this.gambarAlat(k, a, { ...kotak, x: halus.x, z: halus.z }, S.seret.letak[2] || 0, {}, { angkat: 0.2 + Math.sin(this.t * 7) * 0.03, miring: (kotak.x - halus.x) * -0.18, warna: S.seret.sah ? null : '#e58077' });
+      this.penandaDepan(k, a, S.seret.letak, { kuat: true, buntu: !!S.seret.masalah });
+      this.gambarAlat(k, a, { ...kotak, x: halus.x, z: halus.z }, S.seret.letak[2] || 0, {}, { ry: this.putarHalus(a, S.seret.letak[2] || 0), angkat: 0.2 + Math.sin(this.t * 7) * 0.03, miring: (kotak.x - halus.x) * -0.18, warna: S.seret.sah ? null : '#e58077' });
     }
     if(S.aliran) for(const f of S.aliran){
       const a = tapak(st.alat.find(b => b.id === f.dari), S.layout[f.dari]), b = tapak(st.alat.find(c => c.id === f.ke), S.layout[f.ke]);
@@ -313,6 +347,10 @@ export class Dunia {
       const kilat = Math.max(0, (this.kilat.get(a.id) || 0) - dt), getar = Math.min(1, kilat * 1.6);
       if(kilat) this.kilat.set(a.id, kilat); else this.kilat.delete(a.id);
       this.gambarAlat(k, a, { ...a.kotak, x: a.kotak.x + Math.sin(this.t * 62) * 0.055 * getar, z: a.kotak.z + Math.cos(this.t * 51) * 0.03 * getar }, a.putar, S, { pudar: this.tembus(a, p, dt), miring: Math.sin(this.t * 58) * 0.045 * getar, pijar: (sorot ? 0.16 + Math.sin(this.t * 8) * 0.05 : 0) + getar * (0.28 + Math.sin(this.t * 26) * 0.24) });
+      // Penanda depan tetap samar selama bermain, dan menyala kalau alat ini dituju
+      // atau sedang didekati dari sisi yang salah.
+      const dituju = tuju === a.id || pilihan.putari?.id === a.id;
+      if(!sim.tamat) this.penandaDepan(k, a, [a.kotak.x, a.kotak.z, a.putar], { kuat: dituju, warna: dituju ? '#e0a21c' : '#22314d', alfa: 0.24 });
       const x = a.kotak.x + a.kotak.w / 2, z = a.kotak.z + a.kotak.d / 2, L = tempatBarang(a.model), putar = this.putaranAlat(a, a.putar), taruh = (i, n) => { const g = (i - (n - 1) / 2) * 0.42; return [x + Math.cos(putar) * g + Math.sin(putar) * L.z, z - Math.sin(putar) * g + Math.cos(putar) * L.z]; };
       // Barang yang sudah sampai tetapi belum dipakai, lalu barang jadi yang menunggu diambil.
       const tunggu = sim.barang.filter(t => t.ke === a.id && t.status === 'tiba' && t.untuk.some(id => ['kunci', 'antar', 'antre', 'siap'].includes(sim.akt.get(id).status))), jadi = sim.barang.filter(t => t.dari === a.id && t.status === 'siap');
@@ -321,7 +359,6 @@ export class Dunia {
       if(tuju === a.id){ const y = L.y + 0.85 + Math.sin(this.t * 7) * 0.12; k.di(x, y, z, { rx: Math.PI, ry: this.t * 2.5 }, () => { k.tabung(0, 0, 0, 0.4, 0.34, '#f0b93d', { tirus: 0.06, pijar: 0.55 }); k.tabung(0, -0.26, 0, 0.17, 0.28, '#f0b93d', { pijar: 0.55 }); }); k.cincin(x, 0.03, z, Math.max(a.kotak.w, a.kotak.d) + 0.45 + Math.sin(this.t * 7) * 0.08, 0.05, '#f0b93d', { pijar: 0.8 }); }
       if((S.jalan || S.kerja) && EFEK[a.model] && Math.random() < dt * (EFEK[a.model] === 'percik' ? 26 : EFEK[a.model] === 'uap' || EFEK[a.model] === 'asap' ? 9 : 15)) this.tabur(EFEK[a.model], x + (Math.random() - 0.5) * (a.w - 0.5), a.model === 'mobilDepan' ? 0.35 : L.y + 0.08, z + (a.model === 'mobilDepan' ? (p.z > z ? 0.8 : -0.8) : 0));
     }
-    for(const t of sim.barang) if(t.status === 'lantai') gambarBarang(k, t.barang.model, t.x, 0.02, t.z, { ry: this.putar, s: 0.85 + Math.sin(this.t * 5) * 0.03 });
 
     // Fase langkah mengikuti jarak, jadi kaki tidak pernah terlihat meluncur.
     T.langkah += p.laju * dt * 3.1;

@@ -982,6 +982,16 @@ hantu biru untuk mengerjakan semua aktivitas secepat mungkin.
 Satu bintang sudah cukup untuk membuka stage berikutnya. Waktu longgar 10 detik
 itu diatur lewat `BUFFER` di `belajar-sambil-main/operasi/cpm.js`.
 
+### Sisi depan alat
+
+Alat hanya bisa dipakai dari sisi depannya, yang ditandai anak panah di lantai.
+Saat menata layout, pemain memutar alat dengan tombol Putar atau R. Alat yang
+depannya menghadap tembok atau tertutup alat lain diberi peringatan merah, dan
+tombol Mulai bekerja terkunci sampai semuanya bisa didatangi.
+
+Alat yang posisinya tetap tidak bisa diputar. Sisi yang bisa dipakai ditulis di
+`depan` pada `stage.js`. Mobil dan roket boleh didatangi dari beberapa sisi.
+
 ### Mengubah atau menambah stage
 
 Semua isi stage ada di satu file, yaitu `belajar-sambil-main/operasi/stage.js`:

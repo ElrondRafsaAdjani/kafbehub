@@ -179,6 +179,13 @@ kbd{display:inline-grid; place-items:center; min-width:28px; height:28px; paddin
 .ok-alat-bantu{display:grid; grid-template-columns:repeat(3, auto); gap:8px;} .ok-alat-bantu .ok-tombol{padding-inline:6px; font-size:0.8rem; background:var(--bg-deep);} .ok-alat-bantu .ok-tombol[aria-pressed=true]{background:var(--owl-dark2);} .ok-alat-bantu .ok-tombol:disabled{background:var(--mati);}
 .ok-aksi-alat{position:absolute; z-index:16; left:calc(50% + 180px); bottom:calc(var(--tepi-bawah, 10px) + 8px); transform:translateX(-50%); display:flex; align-items:center; gap:10px; padding:9px 10px 11px 18px; background:var(--owl-dark2); color:var(--surface); border-radius:16px; box-shadow:0 4px 0 var(--ink); white-space:nowrap;}
 
+/* Papan aksi memuat nama alat, arah hadapnya, dan peringatan kalau depannya tertutup. */
+.ok-aksi-alat p{display:grid; margin:0; line-height:1.25;} .ok-aksi-alat span{font-size:0.82rem; color:var(--owl-light);}
+.ok-aksi-alat.bahaya{background:var(--bahaya);} .ok-aksi-alat.bahaya span{color:var(--surface); font-weight:700;}
+.ok-aksi-alat kbd{min-width:22px; height:22px; padding:0 5px; font-size:0.74rem;} .sentuh .ok-aksi-alat kbd{display:none;}
+.ok-putar-dekat{position:absolute; left:0; top:0; z-index:14; display:grid; place-items:center; width:46px; height:46px; margin:-23px 0 0 -23px; padding:0; font-size:1.35rem; cursor:pointer; color:var(--owl-dark2); background:var(--gold); border:3px solid var(--surface); border-radius:50%; box-shadow:0 3px 0 var(--emas-tepi);}
+.ok-putar-dekat:hover{background:var(--emas-muda);} .ok-putar-dekat .ikon{transition:rotate .25s;} .ok-putar-dekat:active .ikon{rotate:90deg;}
+
 /* ---------- Tanda di atas alat ---------- */
 .ok-tanda-wadah{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
 .ok-tanda{position:absolute; left:0; top:0; will-change:transform;}
@@ -206,6 +213,9 @@ kbd{display:inline-grid; place-items:center; min-width:28px; height:28px; paddin
 .ok-siap-ambil{position:absolute; z-index:17; top:calc(var(--tepi-atas, 70px) + 8px); left:50%; transform:translateX(-50%); display:grid; justify-items:center; gap:7px; width:max-content; max-width:92vw; pointer-events:none;}
 .ok-siap-ambil p{display:flex; align-items:center; gap:9px; margin:0; padding:5px 18px 5px 8px; font-size:1.02rem; font-weight:600; line-height:1.3; color:var(--owl-dark2); background:var(--ambil); border:3px solid var(--surface); border-radius:16px; box-shadow:0 4px 0 var(--ambil-tepi); animation:ok-geser .75s, ok-kilat .75s;}
 .ok-siap-ambil img{width:40px; height:40px;} .ok-siap-ambil b{font-weight:800;}
+.ok-peringatan{display:flex; align-items:center; gap:6px; width:max-content; max-width:152px; padding:5px 10px 5px 7px; font-size:0.76rem; font-weight:700; line-height:1.2; color:var(--surface); background:var(--bahaya); border:2px solid var(--surface); border-radius:11px; box-shadow:0 3px 0 var(--ink); animation:ok-kejut .7s, ok-ingat 4s 1.4s infinite;}
+.ok-peringatan .ikon{font-size:1.15rem; color:var(--gold);} .rapat .ok-peringatan{max-width:112px; padding:3px 6px 3px 4px; gap:4px; font-size:0.64rem;}
+[data-fase=susun] .ok-tanda:has(.ok-peringatan){z-index:3;}
 .ok-butuh{display:flex; gap:2px; padding:3px; background:var(--owl-light2); border-radius:12px; box-shadow:0 2px 0 var(--line-kuat);}
 .ok-butuh span{display:block; border-radius:9px;} .ok-butuh img{display:block; width:30px; height:30px; opacity:.72; filter:grayscale(0.5);}
 .ok-butuh .ada{background:var(--baik-latar); box-shadow:inset 0 0 0 2px var(--g-kerja);} .ok-butuh .ada img{opacity:1; filter:none;}
@@ -248,6 +258,7 @@ kbd{display:inline-grid; place-items:center; min-width:28px; height:28px; paddin
 @keyframes ok-pandu-kejut{0%,40%,80%{background-color:var(--ambil);} 20%,60%{background-color:var(--ambil-muda);} 12%,36%,60%{translate:-9px 0;} 24%,48%,72%{translate:9px 0;} 100%{translate:0 0; background-color:var(--surface);}}
 .ok-pandu svg:not(.ikon){width:52px;} .ok-pandu p{margin:0; font-size:0.92rem; font-weight:600; line-height:1.5;}
 .ok-kabar{position:absolute; z-index:30; left:calc(50% + var(--tepi-kiri, 0px) / 2); bottom:calc(var(--tepi-bawah, 10px) + 66px); transform:translateX(-50%); width:max-content; max-width:min(560px, calc(96vw - var(--tepi-kiri, 0px))); margin:0; padding:11px 18px; font-size:0.94rem; font-weight:600; line-height:1.5; text-align:center; background:var(--owl-dark2); color:var(--surface); border-radius:14px; box-shadow:0 4px 0 var(--ink); animation:ok-naik .22s ease-out; pointer-events:none;}
+.ok-game:has(.ok-aksi-alat:not([hidden])) .ok-kabar{bottom:calc(var(--tepi-bawah, 10px) + 84px);}
 .ok-kabar .ok-tautan{color:var(--gold); pointer-events:auto;}
 @keyframes ok-naik{from{translate:0 14px; opacity:0;}}
 
@@ -300,7 +311,7 @@ kbd{display:inline-grid; place-items:center; min-width:28px; height:28px; paddin
 .ok-jaringan text{font-family:var(--huruf-isi);} .ok-kode{font-size:16px; font-weight:800; fill:var(--owl-dark2);} .ok-maju{font-size:12.5px; font-weight:700; fill:var(--owl-dark);} .ok-jaringan .ok-mundur{font-size:12.5px; font-weight:700; fill:var(--gold-deep);} .ok-slack{font-size:11.5px; font-weight:700; fill:var(--ink-soft);}
 
 .ok-legenda{display:flex; flex-wrap:wrap; gap:6px 20px; margin:12px 0 0; padding:0; list-style:none; font-size:0.88rem;} .ok-legenda li{display:flex; align-items:center; gap:8px;}
-.ok-legenda i{width:20px; height:9px; border-radius:4px;} .ok-legenda .rencana{height:5px; background:var(--line-kuat);} .ok-legenda .kritis{background:var(--g-kosong);} .ok-legenda .biasa{background:var(--g-tunggu);} .ok-legenda :is(.bawa, .kosong){height:4px;} .ok-legenda .bawa{background:var(--g-bawa);} .ok-legenda .kosong{background:var(--g-kosong);}
+.ok-legenda i{width:20px; height:9px; border-radius:4px;} .ok-legenda .rencana{height:5px; background:var(--line-kuat);} .ok-legenda .kritis{background:var(--g-kosong);} .ok-legenda .biasa{background:var(--g-tunggu);} .ok-legenda :is(.bawa, .kosong){height:4px;} .ok-legenda .bawa{background:var(--g-bawa);} .ok-legenda .kosong{background:var(--g-kosong);} .ok-legenda .depan{height:4px; background:var(--owl-dark2);}
 .ok-wadah-gantt{position:relative;} .ok-gantt{display:block; width:100%; min-width:620px; height:auto;}
 .ok-gantt text{font-family:var(--huruf-isi);} .ok-sumbu{font-size:11px; fill:var(--ink-soft);} .ok-sumbu.tebal{font-weight:700;} .ok-kode-kecil{font-size:12.5px; font-weight:800; fill:var(--owl-dark2);} .ok-grid{stroke:var(--line); stroke-width:1; fill:none;} .ok-batas{stroke:var(--ink-soft); stroke-width:1.5; stroke-dasharray:6 4; fill:none;}
 .ok-sasaran{fill:transparent;} .ok-baris:hover .ok-sasaran{fill:var(--bg-deep);} .ok-rencana{fill:var(--line-kuat);} .ok-nyata{fill:var(--g-tunggu);} .ok-nyata.kritis{fill:var(--g-kosong);}
@@ -312,7 +323,7 @@ kbd{display:inline-grid; place-items:center; min-width:28px; height:28px; paddin
 .ok-golongan{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 40px; margin:16px 0 0;} .ok-golongan div{display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:0 12px;} .ok-golongan dt{display:flex; align-items:center; gap:9px; font-weight:700;} .ok-golongan i{width:12px; height:12px; border-radius:4px;} .ok-golongan dd{margin:0;} .ok-golongan .arti{grid-column:1 / -1; padding-left:21px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft);}
 
 .ok-jejak{display:block; width:100%; height:auto; max-height:460px; margin-top:12px;} .ok-lantai{fill:var(--bg-deep); stroke:var(--line-kuat); stroke-width:2;} .ok-kotak{stroke:var(--line); stroke-width:1;} .ok-tiang{fill:var(--mati-teks);}
-.ok-alat-denah{fill:var(--surface); stroke:var(--owl-dark2); stroke-width:1.6;} .ok-nama-denah{font-family:var(--huruf-isi); font-size:10.5px; font-weight:700; fill:var(--owl-dark2);}
+.ok-alat-denah{fill:var(--surface); stroke:var(--owl-dark2); stroke-width:1.6;} .ok-depan-denah{fill:none; stroke:var(--owl-dark2); stroke-width:5; stroke-linecap:round;} .ok-nama-denah{font-family:var(--huruf-isi); font-size:9.6px; font-weight:700; fill:var(--owl-dark2);}
 .ok-langkah{fill:none; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; opacity:.86;} .ok-langkah.bawa{stroke:var(--g-bawa);} .ok-langkah.kosong{stroke:var(--g-kosong);}
 @media (max-width:900px){ .ok-hasil-isi{grid-template-columns:minmax(0, 1fr); padding-inline:14px;} .ok-kartu{padding:18px !important;} .ok-golongan{grid-template-columns:minmax(0, 1fr);} }
 
@@ -364,6 +375,7 @@ kbd{display:inline-grid; place-items:center; min-width:28px; height:28px; paddin
 }
 /* Layar mendatar: tombol aksi disusun tegak di tepi kanan, supaya tidak menutupi lantai. */
 @media (orientation:landscape){
+  .sentuh:is([data-fase=main], [data-fase=hitung]) .ok-kabar{left:calc(50% + var(--tepi-kiri, 0px) / 2 - 61px); max-width:calc(94vw - var(--tepi-kiri, 0px) - 122px);}
   .ok-tombol-aksi{width:100px; height:192px;} .ok-tombol-aksi .kerja{left:auto; right:6px; bottom:108px; width:84px; height:84px;}
 }
 /* Joystick menempati kiri bawah, jadi daftar tugasnya diringkas menjadi kode. */
