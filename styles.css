@@ -417,6 +417,13 @@ nav.links a.nav-tidak-aktif{color:var(--mati-teks); font-weight:500;}
 .kartu-game > :not(.kg-gambar){margin-inline:24px;}
 .kartu-game > h3{align-self:end; padding-top:20px; font-size:1.2rem;}
 .kartu-game > p{margin-block:6px 8px;}
+/* Materi kuliah yang dipelajari di game itu. */
+.kg-materi{display:flex; flex-wrap:wrap; gap:6px; margin-block:4px 12px; padding:0; list-style:none;}
+.kg-materi li{padding:3px 10px; font-size:0.8rem; font-weight:600; line-height:1.5; color:var(--biru); background:var(--biru-latar); border-radius:var(--radius-sm);}
+@media (min-width:641px){
+  .kartu-game:has(.kg-materi){grid-template-rows:1fr auto auto 1fr;}
+  .kartu-game:has(.kg-materi) .kg-gambar{grid-row:1 / span 4;}
+}
 .kartu-game > :is(a.btn, .badge){align-self:start; justify-self:start; margin-block:0 20px;}
 @media (max-width:640px){
   .kartu-game{grid-template-columns:minmax(0,1fr); grid-template-rows:none;}
