@@ -92,7 +92,9 @@
         .replace(new RegExp('&lt;' + tag + '\\s*/&gt;', 'gi'), '<' + tag + '>');
     });
 
-    return aman;
+    // Panel admin menyimpan "&" sebagai "&amp;". Dikerjakan paling akhir supaya
+    // "&lt;" yang ditulis admin tetap tampil sebagai tulisan, bukan menjadi tag.
+    return aman.replace(/&amp;(#?\w+;)/g, '&$1');
   }
 
   /* ---------- 1. Layar pemeliharaan ---------- */
