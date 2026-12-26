@@ -5,6 +5,7 @@
   Seluruh teks dimasukkan lewat textContent, tidak pernah lewat innerHTML.
 */
 import { telaah } from './simulasi.js';
+import { ARAH } from './tata.js';
 import { batasBintang } from './cpm.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -151,7 +152,9 @@ function jejak(sim){
   for(const [x, z] of sim.stage.rintang) s.append(svg('rect', { x: x * P + 7, y: z * P + 7, width: P - 14, height: P - 14, rx: 5, class: 'ok-tiang' }));
   for(const a of sim.alat.values()){
     const k = a.kotak, cx = (k.x + k.w / 2) * P, cy = (k.z + k.d / 2) * P, kata = a.nama.split(' ');
-    s.append(svg('rect', { x: k.x * P + 2.5, y: k.z * P + 2.5, width: k.w * P - 5, height: k.d * P - 5, rx: 7, class: 'ok-alat-denah' }), ...kata.map((w, i) => svg('text', { x: cx, y: cy + 3.6 + (i - (kata.length - 1) / 2) * 11.5, 'text-anchor': 'middle', class: 'ok-nama-denah' }, w)));
+    // Sisi depan ditebalkan, supaya jejaknya bisa dibaca bersama arah alatnya.
+    const depan = (n) => { const [dx, dz] = ARAH[n], tx = cx + dx * (k.w * P / 2 - 3), tz = cy + dz * (k.d * P / 2 - 3), p = (dz ? k.w : k.d) * P / 2 - 12; return svg('path', { d: dz ? `M${tx - p} ${tz}H${tx + p}` : `M${tx} ${tz - p}V${tz + p}`, class: 'ok-depan-denah' }); };
+    s.append(svg('rect', { x: k.x * P + 2.5, y: k.z * P + 2.5, width: k.w * P - 5, height: k.d * P - 5, rx: 7, class: 'ok-alat-denah' }), ...a.sisi.map(depan), ...kata.map((w, i) => svg('text', { x: cx, y: cy + 3.6 + (i - (kata.length - 1) / 2) * 11.5, 'text-anchor': 'middle', class: 'ok-nama-denah' }, w)));
   }
   // Jejak dipotong setiap kali tangan karakter berubah dari kosong menjadi terisi.
   const J = sim.catatan.jejak;
@@ -161,7 +164,7 @@ function jejak(sim){
     if(potong.length > 1) s.append(svg('path', { d: 'M' + potong.map(([x, z]) => `${(x * P).toFixed(1)} ${(z * P).toFixed(1)}`).join('L'), class: 'ok-langkah ' + (J[awal][2] ? 'bawa' : 'kosong') }));
     awal = i;
   }
-  return el('div', {}, el('ul', { kelas: 'ok-legenda' }, el('li', {}, el('i', { kelas: 'bawa' }), 'Membawa barang'), el('li', {}, el('i', { kelas: 'kosong' }), 'Tangan kosong')), s);
+  return el('div', {}, el('ul', { kelas: 'ok-legenda' }, el('li', {}, el('i', { kelas: 'bawa' }), 'Membawa barang'), el('li', {}, el('i', { kelas: 'kosong' }), 'Tangan kosong'), el('li', {}, el('i', { kelas: 'depan' }), 'Sisi depan alat')), s);
 }
 
 /* ============================================================

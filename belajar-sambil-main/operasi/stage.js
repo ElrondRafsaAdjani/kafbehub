@@ -10,9 +10,13 @@
     kisi       lebar dan kedalaman lantai dalam petak
     mulai      petak tempat karakter berdiri saat waktu mulai berjalan
     rintang    petak yang tidak bisa dilewati, misalnya tiang
+    terbuka    true kalau tempatnya tidak bertembok
     zona       petak khusus. Alat yang butuh air hanya bisa ditaruh di zona air
     alat       alat yang dipakai. Ukuran bawaannya 1 x 1 petak
                  tetap    posisi alat yang tidak bisa dipindahkan
+                 depan    sisi mana saja yang bisa dipakai, khusus alat tetap.
+                          0 bawah, 1 kiri, 2 atas, 3 kanan. Alat lain mengikuti
+                          arah putarnya
                  butuh    nama zona yang wajib diinjak alat itu
                  jauhi    alat lain yang harus berjarak minimal JARAK_AMAN petak
                  cadangan alat yang tidak dipakai aktivitas mana pun
@@ -43,7 +47,7 @@ const DAFTAR = [
       { id: 'kompor', nama: 'Kompor' },
       { id: 'pemanggang', nama: 'Pemanggang' },
       { id: 'meja', nama: 'Meja rakit', model: 'mejaRakit' },
-      { id: 'loket', nama: 'Loket saji', w: 1, d: 2, tetap: [7, 2] },
+      { id: 'loket', nama: 'Loket saji', w: 1, d: 2, tetap: [7, 2], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Potong sayur', 'talenan', 5, 'tangan', [], ['sayur', 'Sayur potong']],
@@ -68,7 +72,7 @@ const DAFTAR = [
       { id: 'oven', nama: 'Oven', w: 2, d: 1 },
       { id: 'panci', nama: 'Panci selai' },
       { id: 'hias', nama: 'Meja hias', model: 'mejaHias' },
-      { id: 'etalase', nama: 'Etalase', w: 1, d: 2, tetap: [8, 2] },
+      { id: 'etalase', nama: 'Etalase', w: 1, d: 2, tetap: [8, 2], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Aduk adonan', 'mixer', 8, 'mesin', [], ['adonan', 'Adonan']],
@@ -97,7 +101,7 @@ const DAFTAR = [
       { id: 'cuci', nama: 'Mesin cuci', butuh: 'air' },
       { id: 'kering', nama: 'Pengering' },
       { id: 'setrika', nama: 'Setrika uap' },
-      { id: 'loket', nama: 'Loket ambil', model: 'loketLaundry', w: 1, d: 2, tetap: [9, 3] },
+      { id: 'loket', nama: 'Loket ambil', model: 'loketLaundry', w: 1, d: 2, tetap: [9, 3], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Sortir pakaian', 'sortir', 4, 'tangan', [], ['keranjang', 'Pakaian kotor']],
@@ -129,7 +133,7 @@ const DAFTAR = [
       { id: 'sablon', nama: 'Meja sablon', model: 'mejaSablon' },
       { id: 'press', nama: 'Heat press', model: 'heatPress', butuh: 'listrik' },
       { id: 'setrika', nama: 'Setrika uap', cadangan: true },
-      { id: 'kemas', nama: 'Meja kemas', model: 'mejaKemas', w: 1, d: 2, tetap: [9, 3] },
+      { id: 'kemas', nama: 'Meja kemas', model: 'mejaKemas', w: 1, d: 2, tetap: [9, 3], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Buat desain', 'komputer', 7, 'tangan', [], ['desain', 'File desain']],
@@ -162,7 +166,7 @@ const DAFTAR = [
       { id: 'wrap', nama: 'Mesin wrapping' },
       { id: 'timbang', nama: 'Timbangan' },
       { id: 'komputer', nama: 'Komputer', cadangan: true },
-      { id: 'dok', nama: 'Dok kirim', w: 1, d: 2, tetap: [10, 4] },
+      { id: 'dok', nama: 'Dok kirim', w: 1, d: 2, tetap: [10, 4], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Cetak daftar pesanan', 'printer', 5, 'mesin', [], ['kertas', 'Daftar pesanan']],
@@ -196,7 +200,7 @@ const DAFTAR = [
       { id: 'jahit', nama: 'Mesin jahit' },
       { id: 'rakit', nama: 'Meja rakit', model: 'mejaMebel', w: 2, d: 1 },
       { id: 'timbang', nama: 'Timbangan', cadangan: true },
-      { id: 'dok', nama: 'Dok kirim', w: 1, d: 2, tetap: [10, 3] },
+      { id: 'dok', nama: 'Dok kirim', w: 1, d: 2, tetap: [10, 3], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Gergaji papan', 'gergaji', 9, 'mesin', [], ['papan', 'Papan kayu']],
@@ -215,7 +219,7 @@ const DAFTAR = [
     },
   },
   {
-    id: 'pitstop', nomor: 7, tingkat: 'medium', judul: 'Pit Stop Balap', tempat: 'pitstop', topi: 'balap',
+    id: 'pitstop', nomor: 7, tingkat: 'medium', judul: 'Pit Stop Balap', tempat: 'pitstop', topi: 'balap', terbuka: true,
     cerita: 'Mobil balap baru masuk pit. Siapkan ban dan bahan bakar selagi mobil masih dikerjakan, lalu lepas kembali ke lintasan.',
     kisi: [11, 7], mulai: [2, 5], rintang: [], zona: {},
     alat: [
@@ -225,9 +229,9 @@ const DAFTAR = [
       { id: 'sayap', nama: 'Mesin sayap', model: 'mejaSayap' },
       { id: 'komputer', nama: 'Komputer data', model: 'komputer' },
       { id: 'amplas', nama: 'Mesin amplas', cadangan: true },
-      { id: 'depan', nama: 'Sisi depan', model: 'mobilDepan', w: 1, d: 2, tetap: [4, 2] },
-      { id: 'tengah', nama: 'Kokpit', model: 'mobilTengah', w: 1, d: 2, tetap: [5, 2] },
-      { id: 'belakang', nama: 'Sisi belakang', model: 'mobilBelakang', w: 1, d: 2, tetap: [6, 2] },
+      { id: 'depan', nama: 'Sisi depan', model: 'mobilDepan', w: 1, d: 2, tetap: [4, 2], depan: [0, 1, 2] },
+      { id: 'tengah', nama: 'Kokpit', model: 'mobilTengah', w: 1, d: 2, tetap: [5, 2], depan: [0, 2] },
+      { id: 'belakang', nama: 'Sisi belakang', model: 'mobilBelakang', w: 1, d: 2, tetap: [6, 2], depan: [0, 2, 3] },
     ],
     aktivitas: [
       ['A', 'Panaskan ban', 'ban', 15, 'mesin', [], ['ban', 'Ban hangat']],
@@ -264,7 +268,7 @@ const DAFTAR = [
       { id: 'komputer', nama: 'Komputer' },
       { id: 'uji', nama: 'Meja uji', model: 'mejaUji' },
       { id: 'jahit', nama: 'Mesin jahit', cadangan: true },
-      { id: 'kemas', nama: 'Meja kemas', model: 'mejaKemas', w: 1, d: 2, tetap: [10, 4] },
+      { id: 'kemas', nama: 'Meja kemas', model: 'mejaKemas', w: 1, d: 2, tetap: [10, 4], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Cetak papan PCB', 'pcb', 10, 'mesin', [], ['pcb', 'Papan PCB']],
@@ -299,8 +303,8 @@ const DAFTAR = [
       { id: 'angin', nama: 'Kompresor' },
       { id: 'poles', nama: 'Meja poles', model: 'mejaPoles' },
       { id: 'cek', nama: 'Meja cek', model: 'mejaCek', cadangan: true },
-      { id: 'lini', nama: 'Lini rakit', w: 3, d: 2, tetap: [7, 4] },
-      { id: 'roller', nama: 'Roller uji', w: 1, d: 2, tetap: [11, 4] },
+      { id: 'lini', nama: 'Lini rakit', w: 3, d: 2, tetap: [7, 4], depan: [0, 1, 2, 3] },
+      { id: 'roller', nama: 'Roller uji', w: 1, d: 2, tetap: [11, 4], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Cetak panel bodi', 'press', 12, 'mesin', [], ['panel', 'Panel bodi']],
@@ -323,7 +327,7 @@ const DAFTAR = [
     },
   },
   {
-    id: 'roket', nomor: 10, tingkat: 'hard', judul: 'Landasan Roket', tempat: 'roket', topi: 'antariksa',
+    id: 'roket', nomor: 10, tingkat: 'hard', judul: 'Landasan Roket', tempat: 'roket', topi: 'antariksa', terbuka: true,
     cerita: 'Jendela peluncuran hanya terbuka sebentar. Roketnya terlalu besar untuk dipindahkan, jadi semua bagian dibawa ke sana.',
     kisi: [12, 8], mulai: [1, 6], rintang: [[2, 3], [9, 1]],
     zona: { listrik: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 1], [11, 1]] },
@@ -336,8 +340,8 @@ const DAFTAR = [
       { id: 'mesin', nama: 'Meja pendorong', model: 'mejaPendorong' },
       { id: 'komputer', nama: 'Komputer misi', model: 'komputer' },
       { id: 'press', nama: 'Mesin press', w: 2, d: 1, cadangan: true },
-      { id: 'landasan', nama: 'Landasan roket', w: 2, d: 2, tetap: [5, 3] },
-      { id: 'konsol', nama: 'Konsol luncur', w: 1, d: 2, tetap: [11, 5] },
+      { id: 'landasan', nama: 'Landasan roket', w: 2, d: 2, tetap: [5, 3], depan: [0, 1, 2, 3] },
+      { id: 'konsol', nama: 'Konsol luncur', w: 1, d: 2, tetap: [11, 5], depan: [1] },
     ],
     aktivitas: [
       ['A', 'Las badan roket', 'las', 11, 'mesin', [], ['segmen', 'Badan roket']],
