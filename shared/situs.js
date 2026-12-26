@@ -472,6 +472,10 @@
       if(typeof isi.en === 'string' && isi.en.trim() !== ''){
         el.dataset.en = bersihkan(isi.en);
       }
+
+      // Pengalih bahasa hanya menyentuh elemen yang punya versi Inggris, jadi
+      // yang tidak punya harus dipasang di sini.
+      if(el.dataset.en === undefined) el.innerHTML = el.dataset.asli;
     }
 
     if(window.KafbeBahasa) window.KafbeBahasa.terapkan();

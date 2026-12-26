@@ -1070,6 +1070,8 @@ ikon dan bukan gambar bergerak.
   tampil selebar 260 piksel.
 - Di `index.html`, pakai kelas `kg-gambar kg-foto` seperti dua kartu yang
   sudah ada.
+- Tulis materi yang dipelajari di daftar `kg-materi`, paling banyak empat dan
+  singkat. Tulisannya bisa diubah dari tab **Tampilan Situs**.
 
 ---
 
