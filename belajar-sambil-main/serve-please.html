@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://www.googleapis.com https://*.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Serve Please! - KAFBE Hub</title>
+<meta name="description" content="Game 3D tentang manajemen operasional. Atur layout tempat kerja, cari critical path, lalu selesaikan semua aktivitas secepat mungkin." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="operasi/operasi.css">
+<!-- Penerap pengaturan situs: maintenance, status fitur, dan naskah dari admin.
+     Dipasang di head supaya status maintenance sudah berlaku sebelum isi
+     halaman tergambar. -->
+<script src="/firebase-config.js"></script>
+<script src="/shared/situs.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-fitur-halaman="belajar-main serve-please">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kafbe-owl" viewBox="0 0 300 300">
+    <ellipse cx="150" cy="160" rx="98" ry="108" fill="var(--owl-light)"/>
+    <polygon points="85,62 111,62 92,40" fill="var(--owl-dark)"/>
+    <polygon points="189,62 215,62 208,40" fill="var(--owl-dark)"/>
+    <path d="M62 110 Q30 160 55 220 Q75 235 96 220 Q80 165 90 118 Z" fill="var(--owl-dark)"/>
+    <path d="M238 110 Q270 160 245 220 Q225 235 204 220 Q220 165 210 118 Z" fill="var(--owl-dark)"/>
+    <ellipse cx="150" cy="185" rx="58" ry="66" fill="var(--owl-belly)"/>
+    <circle cx="115" cy="128" r="42" fill="var(--owl-light2)" stroke="var(--owl-dark)" stroke-width="4"/>
+    <circle cx="185" cy="128" r="42" fill="var(--owl-light2)" stroke="var(--owl-dark)" stroke-width="4"/>
+    <circle cx="115" cy="128" r="25" fill="var(--owl-dark2)"/>
+    <circle cx="185" cy="128" r="25" fill="var(--owl-dark2)"/>
+    <circle cx="107" cy="118" r="7" fill="var(--surface)"/><circle cx="177" cy="118" r="7" fill="var(--surface)"/>
+    <path d="M150 145 q-6 0 -6 10 q0 16 6 20 q6 -4 6 -20 q0 -10 -6 -10 Z" fill="var(--gold)"/>
+  </symbol>
+</svg>
+
+<div id="kafbeNav"></div>
+<script src="/shared/bahasa.js"></script>
+<script src="/shared/nav.js"></script>
+
+<main class="ok-menu" id="menuUtama">
+  <div class="ok-sampul">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#belajar-main">← Kembali ke Hub</a>
+      <div class="ok-judul" data-bagian="Kepala Halaman">
+        <h1 data-teks="operasi.judul" data-label="Judul game">Serve Please!</h1>
+        <p data-teks="operasi.teks" data-label="Keterangan game">Atur layout tempat kerja, temukan critical path, lalu selesaikan semua aktivitas secepat mungkin bersama burung hantu biru KAFBE.</p>
+      </div>
+      <div class="ok-aksi" id="aksiUtama"></div>
+    </div>
+  </div>
+
+  <div class="wrap ok-isi-menu">
+    <p class="catatan-layar">Game ini disarankan dimainkan melalui komputer atau laptop. Di smartphone, putar layar ke posisi mendatar supaya joystick dan tombolnya lebih mudah dijangkau.</p>
+    <section aria-labelledby="judulMode">
+      <h2 id="judulMode">Pilih mode</h2>
+      <div class="ok-mode">
+        <div class="ok-mode-kartu aktif"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-bendera"/></svg><div><h3>Campaign</h3><p>Main sendiri melewati 10 tempat kerja, dari kedai burger sampai landasan roket.</p></div><a href="#judulStage" class="ok-tombol emas kecil">Lihat stage</a></div>
+        <div class="ok-mode-kartu nanti"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-permainan"/></svg><div><h3>Multiplayer</h3><p>Bagi tugas dengan teman di tempat kerja yang sama.</p></div><span class="ok-lencana-nanti">Segera hadir</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="judulStage">
+      <div class="ok-kepala-stage"><h2 id="judulStage">Campaign</h2><p id="rekapStage"></p></div>
+      <p class="ok-mode-uji" id="modeUji" hidden>Mode uji menyala di browser ini, jadi semua stage terbuka. <button type="button" class="ok-tautan" id="modeUjiMati">Matikan</button></p>
+      <ul class="ok-kisi" id="daftarStage"></ul>
+    </section>
+
+    <section class="ok-cara" aria-labelledby="judulCara">
+      <h2 id="judulCara">Cara bermain</h2>
+      <ol>
+        <li><h3>Baca aktivitasnya</h3><p>Setiap aktivitas punya syarat. Tanda "-" berarti aktivitas itu bisa langsung dimulai. Aktivitas mesin berjalan sendiri, sedangkan aktivitas tangan harus ditunggui.</p></li>
+        <li><h3>Atur layout sepuasnya</h3><p>Waktunya belum berjalan selama Anda menata alat. Dekatkan alat yang saling bertukar barang supaya langkahnya pendek.</p></li>
+        <li><h3>Kerjakan secepat mungkin</h3><p>Barang yang sudah jadi harus diambil dulu, lalu diantar ke alat berikutnya. Alatnya bergetar dan bertanda Ambil begitu barangnya siap. Tiga bintang didapat jika waktunya paling lama 10 detik di atas critical path, dan dua bintang jika paling lama 20 detik.</p></li>
+      </ol>
+      <dl class="ok-tombol-info">
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Berjalan</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Ambil dan taruh barang</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>Kerjakan aktivitas</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Pause dan pengaturan</dd></div>
+      </dl>
+      <p class="ok-catatan">Di smartphone dan tablet, joystick muncul di sisi kiri layar dan tombol aksi ada di sisi kanan. Jika tablet Anda memakai keyboard, pilih Keyboard di Pengaturan.</p>
+    </section>
+    <p class="ok-catatan">Layout dan bintang disimpan di device ini. <button type="button" class="ok-tautan" id="hapusProgres">Hapus progres</button></p>
+  </div>
+</main>
+
+<!-- ============ PERMAINAN ============ -->
+<div id="game" class="ok-game" hidden>
+  <div class="ok-panggung" id="panggung">
+    <canvas id="kanvas" tabindex="-1" aria-label="Tempat kerja"></canvas>
+    <div class="ok-tanda-wadah" id="tanda" aria-hidden="true"></div>
+  </div>
+
+  <header class="ok-atas">
+    <button type="button" class="ok-ikon-tombol" id="tombolKeluar" aria-label="Kembali ke daftar stage"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-kiri"/></svg></button>
+    <div class="ok-nama-stage"><span id="atasStage"></span><b id="atasJudul"></b></div>
+    <div class="ok-waktu" id="kotakWaktu" hidden><b id="waktu" role="timer">0,0</b><div class="ok-meter" aria-hidden="true"><i id="meterIsi"></i><span id="meterTiga"></span></div><span class="ok-meter-bintang" id="meterBintang"></span></div>
+    <dl class="ok-target" id="target"></dl>
+    <button type="button" class="ok-ikon-tombol" id="tombolAtur" aria-label="Pause dan pengaturan"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-gir"/></svg></button>
+  </header>
+
+  <!-- Fase layout -->
+  <section class="ok-panel" id="panelSusun" aria-label="Pengaturan layout" hidden>
+    <div class="ok-tab" role="tablist" aria-label="Isi panel">
+      <button type="button" role="tab" id="tabAlat" aria-controls="isiAlat" aria-selected="true">Alat <span id="sisaAlat"></span></button>
+      <button type="button" role="tab" id="tabAktivitas" aria-controls="isiAktivitas" aria-selected="false">Aktivitas</button>
+    </div>
+    <div class="ok-panel-isi">
+      <div id="isiAlat" role="tabpanel" aria-labelledby="tabAlat"><h2>Rak alat</h2><div class="ok-rak" id="rak"></div><p class="ok-rak-kosong" id="rakKosong" hidden>Semua alat sudah terpasang. Klik alat di lantai untuk memindahkannya.</p></div>
+      <div id="isiAktivitas" role="tabpanel" aria-labelledby="tabAktivitas"><h2>Aktivitas</h2><table class="ok-tabel"><thead><tr><th scope="col"><span class="sr-only">Kode</span></th><th scope="col">Aktivitas</th><th scope="col">Syarat</th><th scope="col">Detik</th></tr></thead><tbody id="tabelAktivitas"></tbody></table></div>
+    </div>
+    <div class="ok-panel-bawah">
+      <p class="ok-angkut" id="angkut" aria-live="polite"></p>
+      <div class="ok-alat-bantu">
+        <button type="button" class="ok-tombol kecil" id="tombolAliran" aria-pressed="false">Aliran barang</button>
+        <button type="button" class="ok-tombol kecil" id="tombolDiagram">Diagram</button>
+        <button type="button" class="ok-tombol kecil" id="tombolReset">Reset layout</button>
+      </div>
+      <button type="button" class="ok-tombol emas besar" id="tombolMulai">Mulai bekerja</button>
+    </div>
+  </section>
+  <div class="ok-aksi-alat" id="aksiAlat" role="toolbar" aria-label="Alat terpilih" hidden>
+    <b id="aksiAlatNama"></b>
+    <button type="button" class="ok-tombol kecil" id="alatPutar">Putar</button>
+    <button type="button" class="ok-tombol kecil" id="alatLepas">Simpan ke rak</button>
+  </div>
+
+  <!-- Fase permainan -->
+  <ol class="ok-tugas" id="tugas" aria-label="Aktivitas" hidden></ol>
+  <!-- Pemberitahuan barang yang baru jadi dan harus diambil. -->
+  <div class="ok-siap-ambil" id="siapAmbil" role="status"></div>
+  <div class="ok-petunjuk" id="petunjuk" aria-live="polite" hidden></div>
+  <div class="ok-kendali" id="kendali" hidden>
+    <div class="ok-stik" id="stik" aria-hidden="true"><i id="stikKepala"></i></div>
+    <div class="ok-tombol-aksi">
+      <button type="button" class="kerja" id="sentuhKerja"><span>Kerjakan</span></button>
+      <button type="button" class="ambil" id="sentuhAmbil"><span>Ambil</span></button>
+    </div>
+  </div>
+  <div class="ok-hitung" id="hitung" role="status" hidden></div>
+  <div class="ok-pandu" id="pandu" hidden><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg><p id="panduTeks" aria-live="polite"></p><button type="button" class="ok-ikon-tombol kecil" id="panduTutup" aria-label="Tutup panduan"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-tutup"/></svg></button></div>
+
+  <section class="ok-hasil" id="hasil" aria-label="Hasil stage" hidden></section>
+  <p class="ok-kabar" id="kabar" role="status" hidden><span id="kabarTeks"></span> <button type="button" class="ok-tautan" id="kabarAksi" hidden></button></p>
+  <div class="ok-tirai" id="tirai"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#kafbe-owl"/></svg></div>
+</div>
+
+<dialog class="ok-dialog" id="pengaturan" aria-labelledby="aturJudul">
+  <div class="ok-dialog-kepala"><h2 id="aturJudul">Pengaturan</h2><button type="button" class="ok-ikon-tombol kecil" id="aturTutup" aria-label="Tutup pengaturan"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-tutup"/></svg></button></div>
+  <fieldset class="ok-kontrol"><legend>Kontrol</legend>
+    <label><input type="radio" name="kontrol" value="otomatis" /><span><b>Otomatis</b><small>Mengikuti device</small></span></label>
+    <label><input type="radio" name="kontrol" value="keyboard" /><span><b>Keyboard</b><small>WASD atau panah</small></span></label>
+    <label><input type="radio" name="kontrol" value="joystick" /><span><b>Joystick</b><small>Di layar sentuh</small></span></label>
+  </fieldset>
+  <div class="ok-volume"><label for="volSfx">SFX</label><input type="range" id="volSfx" min="0" max="100" step="5" /><output for="volSfx" id="outSfx"></output></div>
+  <div class="ok-volume"><label for="volAmbiance">Ambiance</label><input type="range" id="volAmbiance" min="0" max="100" step="5" /><output for="volAmbiance" id="outAmbiance"></output></div>
+  <div class="ok-aksi tegak">
+    <button type="button" class="ok-tombol emas" id="aturLanjut">Lanjutkan</button>
+    <button type="button" class="ok-tombol" id="aturUlang">Ulangi dari layout</button>
+    <button type="button" class="ok-tombol" id="aturKeluar">Keluar ke daftar stage</button>
+  </div>
+</dialog>
+
+<dialog class="ok-dialog lebar" id="diagram" aria-labelledby="diagramJudul">
+  <div class="ok-dialog-kepala"><h2 id="diagramJudul">Diagram jaringan</h2><button type="button" class="ok-ikon-tombol kecil" id="diagramTutup" aria-label="Tutup diagram"><svg class="ikon" aria-hidden="true"><use href="/shared/ikon.svg#ik-tutup"/></svg></button></div>
+  <p>Setiap kotak berisi kode aktivitas dan lamanya dalam detik. Panah menunjuk aktivitas yang menunggu. Coba cari jalur terpanjangnya. Jawabannya muncul setelah stage selesai.</p>
+  <div id="diagramIsi"></div>
+</dialog>
+
+<!-- Hanya anjuran. Layar tegak tetap bisa dipakai bermain. -->
+<dialog class="ok-dialog ok-putar" id="putarLayar" aria-labelledby="putarJudul">
+  <div class="ok-putar-gambar" aria-hidden="true"><i></i></div>
+  <h2 id="putarJudul">Putar layar Anda</h2>
+  <p>Di layar mendatar, joystick dan tombolnya berada di sisi kiri dan kanan, jadi lebih mudah dimainkan dengan dua tangan. Kalau layarnya tidak ikut berputar, matikan dulu kunci rotasi di smartphone Anda.</p>
+  <div class="ok-aksi"><button type="button" class="ok-tombol" id="putarLewati">Tetap main tegak</button></div>
+</dialog>
+
+<dialog class="ok-dialog" id="tanya" aria-labelledby="tanyaJudul">
+  <h2 id="tanyaJudul"></h2><p id="tanyaTeks"></p>
+  <div class="ok-aksi"><button type="button" class="ok-tombol" id="tanyaTidak"></button><button type="button" class="ok-tombol emas" id="tanyaYa"></button></div>
+</dialog>
+
+<footer class="wrap" data-bagian="Penutup">
+  <p data-en="Built by Elrond, for &lt;strong&gt;KAFBE&lt;/strong&gt; and FBE UBAYA. Official schedules and activities are also announced on KAFBE's Instagram: &lt;a href=&quot;https://www.instagram.com/ka.fbe.ubaya&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;@ka.fbe.ubaya&lt;/a&gt;." data-teks="penutup.teks" data-label="Kalimat penutup">Dibuat oleh Elrond, untuk <strong>KAFBE</strong> dan FBE UBAYA. Informasi jadwal dan kegiatan resmi juga ditayangkan melalui Instagram KAFBE: <a href="https://www.instagram.com/ka.fbe.ubaya" target="_blank" rel="noopener noreferrer">@ka.fbe.ubaya</a>.</p>
+  <p data-en="version 1.0" data-teks="penutup.versi" data-label="Nomor versi">version 1.0</p>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../storage.js"></script>
+<script type="module" src="operasi/main.js"></script>
+
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/shared/kunjungan.js"></script>
+</body>
+</html>

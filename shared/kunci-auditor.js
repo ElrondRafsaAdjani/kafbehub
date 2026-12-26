@@ -17,6 +17,8 @@ const $ = id => document.getElementById(id);
 
 // Dibaca juga oleh belajar-sambil-main/auditor/main.js.
 const KUNCI_UJI = 'kafbe_angka_uji';
+// Dibaca juga oleh belajar-sambil-main/operasi/main.js.
+const KUNCI_UJI_OPERASI = 'kafbe_operasi_uji';
 
 const namaStage = s => s.nomor ? 'Stage ' + s.nomor : 'Tutorial';
 
@@ -65,9 +67,11 @@ export function pasangKunci(){
     el('strong', {}, namaStage(s)), el('span', {}, s.kasus.klien), el('span', {}, `${TINGKAT[s.tingkat].nama}, ${s.kasus.anomali.length} anomali`))));
   $('kunciHint').textContent = `Setiap hint mengurangi ${HARGA_HINT} poin, kecuali di Tutorial.`;
 
-  const saklar = $('kunciUji');
-  try{ saklar.checked = localStorage.getItem(KUNCI_UJI) === 'true'; }catch(e){ saklar.disabled = true; }
-  saklar.addEventListener('change', () => { saklar.checked ? localStorage.setItem(KUNCI_UJI, 'true') : localStorage.removeItem(KUNCI_UJI); });
+  for(const [id, kunci] of [['kunciUji', KUNCI_UJI], ['kunciUjiOperasi', KUNCI_UJI_OPERASI]]){
+    const saklar = $(id);
+    try{ saklar.checked = localStorage.getItem(kunci) === 'true'; }catch(e){ saklar.disabled = true; }
+    saklar.addEventListener('change', () => { saklar.checked ? localStorage.setItem(kunci, 'true') : localStorage.removeItem(kunci); });
+  }
 
   gambarStage(STAGE_SIAP[0]);
 }
