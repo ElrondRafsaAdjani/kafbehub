@@ -15,6 +15,10 @@
        admin, lengkap dengan versi bahasa Inggrisnya.
     4. Elemen bersama. Kepala navigasi, penutup halaman, dan saklar bahasa bisa
        dimatikan untuk seluruh situs sekaligus.
+    5. Status game. Diatur di tab Game pada /adminkafbe, terpisah dari status
+       fitur supaya bisa diubah tanpa menutup seluruh situs. Kartu game memakai
+       data-game, dan halaman gamenya memakai data-game-halaman. Stage yang
+       ditutup diteruskan ke gamenya lewat KafbeSitus.pantauGame.
 
   KENAPA TEKS ASLINYA TETAP DITULIS DI HTML
 
@@ -38,6 +42,7 @@
 
   var KUNCI_SIMPAN = 'kafbe_situs';
   var KUNCI_ELEMEN = 'kafbe_elemen';
+  var KUNCI_GAME   = 'kafbe_game';
 
   /* ---------- Lencana status ---------- */
 
@@ -49,6 +54,13 @@
 
   function statusSah(s){
     return (s === 'aktif' || s === 'pengembangan' || s === 'maintenance') ? s : 'aktif';
+  }
+
+  // Status yang lebih membatasi di antara dua status.
+  function terketat(a, b){
+    if(a === 'maintenance' || b === 'maintenance') return 'maintenance';
+    if(a === 'pengembangan' || b === 'pengembangan') return 'pengembangan';
+    return 'aktif';
   }
 
   function pilihBahasa(teksId, teksEn){
@@ -217,6 +229,66 @@
 
   terapkanElemen(elemenTersimpan());
 
+  /* ---------- 1C. Status game ---------- */
+
+  /*
+    Isinya { idGame: { status, tutup: [idStage] } }. Yang tidak disebut berarti
+    aktif dan semua stage-nya terbuka.
+
+    Salinan terakhir disimpan di device, supaya menu game bisa langsung tampil
+    benar pada kunjungan berikutnya dan stage yang ditutup tidak mendadak
+    terbuka saat Firestore sedang tidak terjangkau.
+  */
+  var pendengarGame = [];
+  var gameKini = null;
+
+  function gameTersimpan(){
+    try { return JSON.parse(localStorage.getItem(KUNCI_GAME)) || null; } catch(e){ return null; }
+  }
+  function statusGame(game, id){
+    return statusSah(game && game[id] && game[id].status);
+  }
+  function ringkasGame(game, id){
+    var tutup = game && game[id] && game[id].tutup;
+    return { status: statusGame(game, id), tutup: Array.isArray(tutup) ? tutup.map(String) : [] };
+  }
+
+  function kabarkanGame(game){
+    gameKini = game || {};
+    for(var i = 0; i < pendengarGame.length; i++){
+      pendengarGame[i].fn(ringkasGame(gameKini, pendengarGame[i].id));
+    }
+  }
+
+  /*
+    Dipanggil game yang punya stage. fn dijalankan begitu statusnya diketahui,
+    lalu dijalankan lagi kalau jawaban Firestore berbeda dari salinan di device.
+    Kunjungan pertama menunggu jawaban paling lama 3,5 detik.
+  */
+  function pantauGame(id, fn){
+    pendengarGame.push({ id: id, fn: fn });
+    var lama = gameKini || gameTersimpan();
+    if(lama){ fn(ringkasGame(lama, id)); return; }
+    setTimeout(function(){ if(!gameKini) fn(ringkasGame({}, id)); }, 3500);
+  }
+
+  /*
+    Mode uji dinyalakan pengurus dari /adminkafbe dan hanya berlaku di browser
+    itu, supaya game yang ditutup tetap bisa diperiksa sebelum dibuka lagi.
+  */
+  function modeUjiGame(){
+    try { return localStorage.getItem(document.body.dataset.gameUji) === 'true'; } catch(e){ return false; }
+  }
+  function pasangPitaUji(){
+    if(document.querySelector('.situs-pita-uji')) return;
+    var pita = document.createElement('p');
+    pita.className = 'situs-pita-uji';
+    pita.textContent = 'Game ini sedang ditutup untuk pemain. Anda bisa membukanya karena mode uji menyala di browser ini.';
+    var kepala = document.getElementById('kafbeNav');
+    if(kepala) kepala.insertAdjacentElement('afterend', pita);
+    else document.body.insertBefore(pita, document.body.firstChild);
+  }
+
   /* ---------- 2. Status fitur ---------- */
 
   /*
@@ -236,13 +308,14 @@
     return 'aktif';
   }
 
-  function terapkanFitur(fitur){
+  function terapkanFitur(fitur, game){
     var kartu = document.querySelectorAll('[data-fitur]');
 
     for(var i = 0; i < kartu.length; i++){
       var el = kartu[i];
       var catatan = fitur[el.dataset.fitur];
       var s = (catatan && catatan.status) ? statusSah(catatan.status) : statusBawaan(el);
+      if(el.dataset.game) s = terketat(s, statusGame(game, el.dataset.game));
       var l = LENCANA[s];
 
       var lencana = el.querySelector('.badge');
@@ -293,16 +366,26 @@
     return hasil;
   }
 
-  function tutupHalamanFitur(fitur){
+  function tutupHalamanFitur(fitur, game){
     var kunci = document.body.dataset.fiturHalaman;
-    if(!kunci) return false;
+    var idGame = document.body.dataset.gameHalaman;
+    if(!kunci && !idGame) return false;
 
-    var s = statusHalaman(fitur, kunci.split(/\s+/).filter(Boolean));
+    var s = statusHalaman(fitur, (kunci || '').split(/\s+/).filter(Boolean));
+    var sg = idGame ? statusGame(game, idGame) : 'aktif';
+    if(s === 'aktif' && sg !== 'aktif' && modeUjiGame()){
+      pasangPitaUji();
+      return false;
+    }
+
+    var karenaGame = (s === 'aktif');
+    s = terketat(s, sg);
     if(s === 'aktif') return false;
 
+    var apa = karenaGame ? 'Game' : 'Halaman', what = karenaGame ? 'game' : 'page';
     var judul = (s === 'maintenance')
-      ? pilihBahasa('Halaman ini sedang dalam maintenance', 'This page is under maintenance')
-      : pilihBahasa('Halaman ini sedang dikerjakan', 'This page is still being built');
+      ? pilihBahasa(apa + ' ini sedang dalam maintenance', 'This ' + what + ' is under maintenance')
+      : pilihBahasa(apa + ' ini sedang dikerjakan', 'This ' + what + ' is still being built');
 
     var isi = (s === 'maintenance')
       ? pilihBahasa('Silakan kembali beberapa saat lagi.', 'Please check back shortly.')
@@ -401,6 +484,9 @@
 
     simpanElemen(terapkanElemen(cfg.elemen));
 
+    var game = cfg.game || {};
+    try { localStorage.setItem(KUNCI_GAME, JSON.stringify(game)); } catch(e){}
+
     if(statusSah(cfg.statusSitus) === 'maintenance'){
       simpanStatus('maintenance');
       layarPemeliharaan(cfg.pesanMaintenance);
@@ -410,10 +496,11 @@
     simpanStatus('aktif');
     var fitur = cfg.fitur || {};
 
-    if(tutupHalamanFitur(fitur)) return;
+    if(tutupHalamanFitur(fitur, game)) return;
+    kabarkanGame(game);
 
     terapkanUrutan(cfg.urutan || {});
-    terapkanFitur(fitur);
+    terapkanFitur(fitur, game);
     terapkanTeks(cfg.teks || {});
     bukaTirai();
   }
@@ -424,13 +511,14 @@
 
         KafbeSitus.terapkan({ statusSitus: 'maintenance' })
         KafbeSitus.terapkan({ fitur: { jadwal: { status: 'maintenance' } } })
+        KafbeSitus.terapkan({ game: { 'flappy-owl': { status: 'maintenance' } } })
 
     Efeknya hanya di layar yang memanggilnya dan hilang begitu halaman dimuat
     ulang. Ini bukan lubang keamanan: seluruh isi situs memang terbuka untuk
     umum, dan status pemeliharaan adalah pemberitahuan, bukan penguncian data.
     Yang menjaga data tetap aturan Firestore.
   */
-  window.KafbeSitus = { terapkan: terapkanSemua };
+  window.KafbeSitus = { terapkan: terapkanSemua, pantauGame: pantauGame };
 
   function siap(fn){
     if(document.readyState === 'loading'){
@@ -469,6 +557,7 @@
         // kunjungan sebelumnya, tirainya dibuka supaya halaman tidak terkunci
         // kosong hanya karena jaringan sedang buruk.
         simpanStatus('aktif');
+        kabarkanGame(gameTersimpan());
         bukaTirai();
       }
     });

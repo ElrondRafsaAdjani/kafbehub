@@ -8,7 +8,7 @@ Ada dua wewenang pengurus yang terpisah:
 |---|---|---|
 | `/operasional` | Jadwal, perubahan sementara, pengajar, pengumuman | koleksi `admins` |
 | `/agenda-asisten` | Ruang terkunci game Agenda Tersembunyi | koleksi `admins` |
-| `/adminkafbe` | Naskah situs, status fitur, status situs, catatan versi | koleksi `adminutama` |
+| `/adminkafbe` | Naskah situs, status fitur, status situs, status game dan stage, catatan versi | koleksi `adminutama` |
 
 Kedua wewenang itu tidak saling mewarisi. Akun operasional tidak bisa membuka
 `/adminkafbe`. Semua halaman di atas juga tidak ditautkan dari halaman publik
@@ -797,6 +797,32 @@ Nomor versi yang tampil di kaki halaman publik tidak diambil dari sini. Itu
 naskah biasa bernama `penutup.versi` di tab **Tampilan Situs**, jadi ubah di
 sana kalau ingin ikut berganti.
 
+### Tab Game
+
+Di sini satu game bisa ditutup tanpa menutup seluruh situs, dan tiap stage bisa
+diubah menjadi Coming Soon. Tidak seperti naskah, setiap perubahan di tab ini
+**langsung tersimpan dan tayang**, termasuk saat situs sedang aktif.
+
+| Pengaturan | Akibatnya bagi pemain |
+|---|---|
+| Status game **Maintenance** atau **Dalam Pengembangan** | Tombol di kartu beranda hilang, dan halaman gamenya diganti layar pemberitahuan |
+| Stage **Coming Soon** | Stage tetap terlihat di daftar, tetapi tidak bisa dimainkan dan dilewati saat menentukan stage berikutnya |
+
+Tekan **Atur stage** untuk masuk ke daftar stage milik satu game. Tombol
+**Coming Soon semua** dan **Buka semua stage** mengubah semuanya sekaligus.
+Flappy Owl dan Agenda Tersembunyi tidak punya stage, jadi hanya bisa ditutup
+seluruhnya. Skor pemain di stage yang ditutup tetap tersimpan.
+
+Saklar **Mode uji di browser ini** membuat game dan stage yang ditutup tetap
+bisa dibuka dari browser yang menyalakannya. Pakai ini untuk memeriksa stage
+sebelum membukanya untuk semua orang. Saklar yang sama ada di tab Kunci Jawaban.
+
+Status game tidak lagi diatur dari jendela **Ubah** di tab Tampilan Situs,
+supaya tidak ada dua tempat yang mengatur hal yang sama.
+
+> Tab ini butuh `firestore.rules` versi terbaru. Kalau penyimpanannya ditolak
+> server, tempel ulang isinya lewat langkah **1.4**.
+
 ### Tab Kunci Jawaban
 
 Jawaban game **Dit, Auditin Dit** untuk semua stage: anomalinya, semua bukti yang
@@ -1029,6 +1055,9 @@ hadir.
 ---
 
 ## Bagian 2F - Thumbnail game di beranda
+
+Game baru juga perlu didaftarkan di tab **Game**. Langkahnya ada di komentar
+bagian atas `shared/atur-game.js`.
 
 Aturan ini berlaku untuk Dit, Auditin Dit, Serve Please!, dan setiap game baru
 di bagian Belajar Sambil Bermain. Kartunya memakai gambar diam dari scene game

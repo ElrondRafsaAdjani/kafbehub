@@ -89,6 +89,7 @@
 .ok-level.medium{background:var(--gold); color:var(--owl-dark2);} .ok-level.hard{background:var(--bahaya);}
 .ok-gembok{position:absolute; inset:0; display:grid; place-items:center; font-size:2.2rem; color:var(--surface);}
 .ok-gambar .ok-bintang{position:absolute; right:8px; bottom:8px; padding:4px 8px; font-size:1.05rem; background:var(--surface); border-radius:10px;}
+.ok-stage-isi > .ok-lencana-nanti{align-self:flex-start; margin-top:10px;}
 .ok-stage-isi{display:flex; flex-direction:column; flex:1; padding:14px 16px 18px;}
 .ok-nomor{margin:0; font-size:0.84rem; font-weight:700; color:var(--biru);}
 .ok-stage h3{margin-top:2px; font-size:1.08rem;}

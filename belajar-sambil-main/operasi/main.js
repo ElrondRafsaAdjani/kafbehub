@@ -47,25 +47,35 @@ let ikonAlat = new Map(), ikonBarang = new Map(), tanda = new Map(), lama = 0, j
    ============================================================ */
 
 const nilaiBintang = (s) => KafbeStorage.getBest(idBintang(s));
+/*
+  Stage yang ditutup pengurus dari tab Game di /adminkafbe. Bagi pemain stage
+  itu Coming Soon dan dilewati saat menentukan stage berikutnya.
+*/
+let ditutup = [];
+const comingSoon = (s) => ditutup.includes(s.id) && baca(KUNCI_UJI) !== true;
+const tersedia = () => STAGE.filter(s => !comingSoon(s));
 async function terbuka(s){
-  const i = STAGE.indexOf(s);
-  return i === 0 || baca(KUNCI_UJI) === true || await nilaiBintang(s) > 0 || await nilaiBintang(STAGE[i - 1]) > 0;
+  const daftar = tersedia(), i = daftar.indexOf(s);
+  if(i < 0) return false;
+  return i === 0 || baca(KUNCI_UJI) === true || await nilaiBintang(s) > 0 || await nilaiBintang(daftar[i - 1]) > 0;
 }
 
 async function gambarMenu(){
   $('modeUji').hidden = baca(KUNCI_UJI) !== true;
   const data = [];
   for(const s of STAGE) data.push({ s, buka: await terbuka(s), n: Math.min(3, await nilaiBintang(s)), waktu: await KafbeStorage.getBest(idWaktu(s)) / 10 });
-  const total = data.reduce((a, d) => a + d.n, 0), selesai = data.filter(d => d.n).length;
-  $('rekapStage').textContent = `${selesai} dari ${STAGE.length} stage selesai, ${total} dari ${STAGE.length * 3} bintang`;
+  const siap = data.filter(d => !comingSoon(d.s)), nanti = STAGE.length - siap.length, total = siap.reduce((a, d) => a + d.n, 0), selesai = siap.filter(d => d.n).length;
+  $('rekapStage').textContent = `${selesai} dari ${siap.length} stage selesai, ${total} dari ${siap.length * 3} bintang` + (nanti ? `. ${nanti} stage Coming Soon` : '');
   $('daftarStage').replaceChildren(...data.map(({ s, buka, n, waktu }) => {
-    const gambar = el('div', { kelas: 'ok-gambar' }, el('img', { src: `operasi/gambar/stage-${s.nomor}.webp`, alt: '', width: 640, height: 360, loading: 'lazy' }), el('span', { kelas: 'ok-level ' + s.tingkat }, TINGKAT[s.tingkat].nama), buka ? bintang(n) : el('span', { kelas: 'ok-gembok' }, ikon('ik-kunci')));
+    const gambar = el('div', { kelas: 'ok-gambar' }, el('img', { src: `operasi/gambar/stage-${s.nomor}.webp`, alt: '', width: 640, height: 360, loading: 'lazy' }), el('span', { kelas: 'ok-level ' + s.tingkat }, TINGKAT[s.tingkat].nama), buka ? bintang(n) : comingSoon(s) ? null : el('span', { kelas: 'ok-gembok' }, ikon('ik-kunci')));
+    if(comingSoon(s)) return el('li', { kelas: 'ok-stage kunci' }, gambar, el('div', { kelas: 'ok-stage-isi' }, el('p', { kelas: 'ok-nomor' }, `Stage ${s.nomor}`), el('h3', {}, s.judul), el('span', { kelas: 'ok-lencana-nanti' }, 'Coming Soon')));
+    const sebelum = siap[siap.findIndex(d => d.s === s) - 1];
     return el('li', { kelas: 'ok-stage ' + (buka ? 'buka' : 'kunci') }, gambar, el('div', { kelas: 'ok-stage-isi' }, el('p', { kelas: 'ok-nomor' }, `Stage ${s.nomor}`), el('h3', {}, s.judul),
-      el('p', { kelas: 'ok-rekor' }, !buka ? `Selesaikan Stage ${s.nomor - 1} untuk membuka` : waktu ? `Rekor Anda ${desimal(waktu)} detik` : `${s.aktivitas.length} aktivitas`),
+      el('p', { kelas: 'ok-rekor' }, !buka ? `Selesaikan Stage ${sebelum.s.nomor} untuk membuka` : waktu ? `Rekor Anda ${desimal(waktu)} detik` : `${s.aktivitas.length} aktivitas`),
       buka ? el('button', { type: 'button', kelas: 'ok-tombol' + (n ? '' : ' emas'), 'aria-label': `${n ? 'Main lagi' : 'Mulai'} Stage ${s.nomor}, ${s.judul}`, saat: { click: () => bukaStage(s) } }, ikon('ik-main'), n ? 'Main lagi' : 'Mulai') : null));
   }));
   const berikut = data.find(d => d.buka && !d.n) || data.find(d => d.buka && d.n < 3);
-  $('aksiUtama').replaceChildren(berikut ? el('button', { type: 'button', kelas: 'ok-tombol emas besar', saat: { click: () => bukaStage(berikut.s) } }, ikon('ik-main'), berikut.n ? `Kejar tiga bintang di Stage ${berikut.s.nomor}` : `Mulai Stage ${berikut.s.nomor}`) : el('p', { kelas: 'ok-tamat' }, 'Semua stage sudah tiga bintang. Kejar rekor waktu Anda sendiri.'));
+  $('aksiUtama').replaceChildren(berikut ? el('button', { type: 'button', kelas: 'ok-tombol emas besar', saat: { click: () => bukaStage(berikut.s) } }, ikon('ik-main'), berikut.n ? `Kejar tiga bintang di Stage ${berikut.s.nomor}` : `Mulai Stage ${berikut.s.nomor}`) : el('p', { kelas: 'ok-tamat' }, !siap.length ? 'Semua stage masih Coming Soon. Silakan kembali beberapa saat lagi.' : nanti ? 'Semua stage yang tersedia sudah tiga bintang. Stage lainnya Coming Soon.' : 'Semua stage sudah tiga bintang. Kejar rekor waktu Anda sendiri.'));
 }
 
 /* ============================================================
@@ -642,7 +652,7 @@ async function selesai(){
   if(rekorBaru) await KafbeStorage.setBest(idWaktu(s), Math.ceil(sim.waktu * 10 - 1e-6));
   await jeda(['roket', 'pitstop', 'mobil', 'gudang'].includes(s.id) ? 3300 : 2300);
   if(putaran !== tangga || G.fase !== 'usai') return;
-  const berikut = STAGE[STAGE.indexOf(s) + 1];
+  const berikut = STAGE.slice(STAGE.indexOf(s) + 1).find(x => !comingSoon(x));
   const aksi = [
     el('button', { type: 'button', kelas: 'ok-tombol' + (n < 3 ? ' emas' : ''), saat: { click: () => { Suara.bunyi('klik'); mulaiSusun(); } } }, 'Atur layout lagi'),
     el('button', { type: 'button', kelas: 'ok-tombol', saat: { click: () => { Suara.bunyi('klik'); mulaiMain(); } } }, 'Main lagi'),
@@ -780,7 +790,10 @@ function putar(kini){
    9. Memulai
    ============================================================ */
 
-pasangSusun(); pasangPengaturan(); gambarMenu();
+pasangSusun(); pasangPengaturan();
+// Tanpa pengaturan situs, misalnya karena filenya gagal dimuat, semua stage terbuka.
+if(window.KafbeSitus && window.KafbeSitus.pantauGame) window.KafbeSitus.pantauGame('serve-please', ({ tutup }) => { ditutup = tutup; if($('daftarStage') && G.fase === 'menu') gambarMenu(); });
+else gambarMenu();
 $('panduTutup').addEventListener('click', () => { G.pandu = false; pandu(); });
 $('modeUjiMati').addEventListener('click', () => { simpan(KUNCI_UJI, null); gambarMenu(); });
 $('hapusProgres').addEventListener('click', async () => {
