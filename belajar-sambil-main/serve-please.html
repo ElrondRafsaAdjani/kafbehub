@@ -74,7 +74,7 @@
     <section class="ok-cara" aria-labelledby="judulCara">
       <h2 id="judulCara">Cara bermain</h2>
       <ol>
-        <li><h3>Baca aktivitasnya</h3><p>Setiap aktivitas punya syarat. Tanda "-" berarti aktivitas itu bisa langsung dimulai. Aktivitas mesin berjalan sendiri, sedangkan aktivitas tangan harus ditunggui.</p></li>
+        <li><h3>Baca aktivitasnya</h3><p>Setiap aktivitas punya syarat. Tanda "-" berarti aktivitas itu bisa langsung dimulai. Tanda <span class="ok-cara-tanda tangan" aria-hidden="true"><svg class="ikon"><use href="/shared/ikon.svg#ik-tangan"/></svg></span> berarti harus ditunggui sampai selesai, sedangkan <span class="ok-cara-tanda mesin" aria-hidden="true"><svg class="ikon"><use href="/shared/ikon.svg#ik-robot"/></svg></span> berarti berjalan sendiri dan bisa ditinggal.</p></li>
         <li><h3>Atur layout sepuasnya</h3><p>Waktunya belum berjalan selama Anda menata alat. Dekatkan alat yang saling bertukar barang supaya langkahnya pendek. Alat hanya bisa dipakai dari depan, yaitu sisi yang diberi anak panah. Putar alatnya kalau depannya tertutup.</p></li>
         <li><h3>Kerjakan secepat mungkin</h3><p>Hadapkan karakter ke alat yang ingin dipakai. Barang yang sudah jadi harus diambil dulu, lalu diantar ke alat berikutnya. Alatnya bergetar dan bertanda Ambil begitu barangnya siap. Tiga bintang didapat jika waktunya paling lama 10 detik di atas critical path, dan dua bintang jika paling lama 20 detik.</p></li>
       </ol>
@@ -113,7 +113,7 @@
     </div>
     <div class="ok-panel-isi">
       <div id="isiAlat" role="tabpanel" aria-labelledby="tabAlat"><h2>Rak alat</h2><div class="ok-rak" id="rak"></div><p class="ok-rak-kosong" id="rakKosong" hidden>Semua alat sudah terpasang. Klik alat di lantai untuk memindahkannya.</p></div>
-      <div id="isiAktivitas" role="tabpanel" aria-labelledby="tabAktivitas"><h2>Aktivitas</h2><table class="ok-tabel"><thead><tr><th scope="col"><span class="sr-only">Kode</span></th><th scope="col">Aktivitas</th><th scope="col">Syarat</th><th scope="col">Detik</th></tr></thead><tbody id="tabelAktivitas"></tbody></table></div>
+      <div id="isiAktivitas" role="tabpanel" aria-labelledby="tabAktivitas"><h2>Aktivitas</h2><p class="ok-legenda-cara" id="legendaTabel"></p><table class="ok-tabel"><thead><tr><th scope="col"><span class="sr-only">Kode</span></th><th scope="col">Aktivitas</th><th scope="col">Syarat</th><th scope="col">Detik</th></tr></thead><tbody id="tabelAktivitas"></tbody></table></div>
     </div>
     <div class="ok-panel-bawah">
       <p class="ok-angkut" id="angkut" aria-live="polite"></p>
