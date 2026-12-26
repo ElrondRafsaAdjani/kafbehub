@@ -9,7 +9,8 @@ import { ASAL, geser, putarX, putarY, putarZ } from './panggung.js';
 const KULIT = { terang: '#e8b98f', sawo: '#c98f62', gelap: '#a86f47' };
 
 export const TOKOH = {
-  anda: { nama: 'Anda', jabatan: '', nada: 235, kulit: KULIT.sawo, rambut: ['pendek', '#241a16'], baju: { jas: '#20598a', kemeja: '#eef7f9', kartu: true }, celana: '#22304a' },
+  // Tokoh utama. Jabatannya naik mengikuti level stage, lihat main.js.
+  adit: { nama: 'Adit', jabatan: 'Audit Intern', nada: 235, kulit: KULIT.sawo, rambut: ['pendek', '#241a16'], baju: { jas: '#20598a', kemeja: '#eef7f9', kartu: true }, celana: '#22304a' },
   ratna: { nama: 'Ratna', jabatan: 'Audit Manager', nada: 300, kulit: KULIT.sawo, rambut: ['kerudung', '#1f6f78'], baju: { jas: '#16294a', kemeja: '#e6f0f7', kartu: true }, celana: '#16294a' },
   bimo: { nama: 'Bimo', jabatan: 'Senior Auditor', nada: 175, kulit: KULIT.sawo, rambut: ['belah', '#2b1d17'], kacamata: true, baju: { kemeja: '#b7dae8', dasi: '#a5322d', kartu: true }, celana: '#3a3f4b' },
   surya: { nama: 'Surya', jabatan: 'Partner', nada: 125, kulit: KULIT.sawo, rambut: ['belah', '#b9bec6'], kumis: '#a9aeb6', baju: { jas: '#2b2f3a', kemeja: '#ffffff', dasi: '#20598a' }, celana: '#2b2f3a' },

@@ -33,7 +33,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Junior Auditor' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Junior Auditor' },
       blok: [
         meta(['klien', 'Klien', 'PT Beton Cakra Persada'], ['jenis', 'Penugasan', 'Audit laporan keuangan tahun 2025'], ['guna', 'Dipakai untuk', 'Syarat tender jembatan nasional']),
         butir('Arahan dari Ratna, Audit Manager',
@@ -170,33 +170,33 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'proyek', opsi: { papan: 'JEMBATAN SARI' }, lokasi: 'Lokasi proyek Jembatan Sari, pukul 10.00',
-        tokoh: { teguh: { di: 'kiri' }, ratna: { di: 'kanan' }, anda: { di: 'jauh' } },
+        tokoh: { teguh: { di: 'kiri' }, ratna: { di: 'kanan' }, adit: { di: 'jauh' } },
         langkah: [
           { k: 'lebar', siapa: 'teguh', teks: 'Hati-hati, tanahnya masih becek. Nah, itu jembatannya. Gagah, kan?', gerak: 'tunjuk', wajah: 'senyum' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Gagah, Pak. Bagian tengahnya memang belum tersambung, ya?', wajah: 'heran' },
           { k: 'dekat:teguh', siapa: 'teguh', teks: 'Tinggal sedikit lagi. Di kantor hitungannya sudah delapan puluh persen.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Pak, tender jembatan nasional itu pengumumannya kapan?', wajah: 'diam' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Pak, tender jembatan nasional itu pengumumannya kapan?', wajah: 'diam' },
           { k: 'dekat:teguh', siapa: 'teguh', teks: 'Akhir bulan ini. Makanya laporan auditnya kami tunggu sekali. Kalau menang, itu proyek terbesar seumur hidup saya.', wajah: 'cemas' },
         ] },
       { latar: 'rapat', opsi: { layar: 'naik', papan: 'BETON CAKRA PERSADA', judul: 'PENDAPATAN', angka: '+25,4%' }, lokasi: 'Kantor PT Beton Cakra Persada, siang harinya',
-        tokoh: { intan: { di: 'ujung' }, ratna: { di: 'kiri1' }, anda: { di: 'kanan1' } },
+        tokoh: { intan: { di: 'ujung' }, ratna: { di: 'kiri1' }, adit: { di: 'kanan1' } },
         langkah: [
           { k: 'lebar', siapa: 'intan', teks: 'Ini dokumen semua proyek. Kalau butuh laporan konsultan pengawas, ada di map paling bawah.', gerak: 'jelaskan' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Terima kasih, Bu. Angka kemajuan proyeknya dihitung siapa?', wajah: 'diam' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Terima kasih, Bu. Angka kemajuan proyeknya dihitung siapa?', wajah: 'diam' },
           { k: 'dekat:intan', siapa: 'intan', teks: 'Kalau itu, dari manajer proyek masing-masing. Saya hanya memasukkan ke sistem.', wajah: 'cemas' },
-          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Catat itu baik-baik. Di proyek, angka paling jujur biasanya ada di lapangan, bukan di kantor.', gerak: 'tunjuk' },
+          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Catat itu baik-baik, Dit. Di proyek, angka paling jujur biasanya ada di lapangan, bukan di kantor.', gerak: 'tunjuk' },
         ] },
     ],
     sukses: [
       { latar: 'rapat', opsi: { layar: 'turun', papan: 'BETON CAKRA PERSADA', judul: 'PENDAPATAN', angka: '-23,4%' }, lokasi: 'Kantor PT Beton Cakra Persada, minggu berikutnya',
-        tokoh: { anda: { di: 'ujung' }, teguh: { di: 'kiri1', wajah: 'cemas' }, intan: { di: 'kanan1' } },
+        tokoh: { adit: { di: 'ujung' }, teguh: { di: 'kiri1', wajah: 'cemas' }, intan: { di: 'kanan1' } },
         langkah: [
-          { k: 'lebar', siapa: 'anda', teks: 'Kalau dihitung menurut pengawas, pendapatannya sekitar seratus tiga belas miliar. Syarat tendernya belum terpenuhi, Pak.', gerak: 'jelaskan' },
+          { k: 'lebar', siapa: 'adit', teks: 'Kalau dihitung menurut pengawas, pendapatannya sekitar seratus tiga belas miliar. Syarat tendernya belum terpenuhi, Pak.', gerak: 'jelaskan' },
           { k: 'dekat:teguh', siapa: 'teguh', teks: 'Berarti kami gugur sebelum bertanding.', gerak: 'lesu', wajah: 'cemas' },
           { k: 'dekat:intan', siapa: 'intan', teks: 'Mungkin lebih baik begitu, Pak. Jembatan yang ini saja belum selesai, dan kita baru tahu Teddy memakai perusahaan istrinya.', gerak: 'jelaskan' },
         ] },
       { latar: 'proyek', opsi: { papan: 'JEMBATAN SARI', selesai: true, pesta: true }, lokasi: 'Peresmian Jembatan Sari, setahun kemudian',
-        tokoh: { teguh: { di: 'tengah' }, marlina: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { teguh: { di: 'tengah' }, marlina: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'teguh', teks: 'Jembatan Sari resmi dibuka! Kali ini benar-benar seratus persen.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
           { k: 'dekat:marlina', siapa: 'marlina', teks: 'Tender berikutnya saya tunggu, Pak Teguh. Kontraktor yang berani jujur soal laporannya tidak banyak.', wajah: 'senyum' },

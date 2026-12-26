@@ -59,7 +59,7 @@ const DAFTAR_HALAMAN = [
   { nama: 'Manajemen Operasi',              berkas: '/materi/mo.html' },
   { nama: 'Manajemen Keuangan & Investasi', berkas: '/materi/mki.html' },
   { nama: 'Flappy Owl',                     berkas: '/game-santai/flappy-owl.html' },
-  { nama: 'Menjadi Auditor',                berkas: '/belajar-sambil-main/menjadi-auditor.html' },
+  { nama: 'Dit, Auditin Dit',               berkas: '/belajar-sambil-main/dit-auditin-dit.html' },
   { nama: 'Serve Please!',                  berkas: '/belajar-sambil-main/serve-please.html' },
 ];
 

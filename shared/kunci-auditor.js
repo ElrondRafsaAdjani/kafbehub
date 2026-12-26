@@ -1,6 +1,6 @@
 /*
   Tab "Kunci Jawaban" di /adminkafbe, untuk memeriksa dan menguji game
-  Menjadi Auditor.
+  Dit, Auditin Dit.
 
   Tidak ada jawaban yang ditulis ulang di sini. Semuanya dibaca dari file kasus
   yang dipakai game itu sendiri, jadi yang tampil selalu sama dengan yang

@@ -36,7 +36,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Latihan untuk Audit Intern baru' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Latihan untuk Adit, Audit Intern baru' },
       blok: [
         meta(['klien', 'Klien', 'Kedai Kopi Senja'], ['periode', 'Periode', 'Desember 2025'], ['lingkup', 'Lingkup', 'Pencatatan kas satu bulan']),
         butir('Yang perlu dilakukan',
@@ -94,29 +94,29 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'kantor', opsi: { waktu: 'siang', burung: true }, lokasi: 'KAP Hantu Biru dan Rekan, Senin pukul 08.00',
-        tokoh: { ratna: { di: 'depan' }, anda: { di: 'samping' } },
+        tokoh: { ratna: { di: 'depan' }, adit: { di: 'samping' } },
         langkah: [
-          { k: 'lebar', siapa: 'ratna', teks: 'Selamat pagi, dan selamat datang di KAP Hantu Biru dan Rekan. Saya Ratna, manajer Anda.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Selamat pagi, Bu. Saya siap belajar.', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'ratna', teks: 'Selamat pagi, Adit. Selamat datang di KAP Hantu Biru dan Rekan. Saya Ratna, manajermu di sini.', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Selamat pagi, Bu Ratna. Saya siap belajar.', wajah: 'senyum' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Tugas pertamanya kecil saja. Pemilik Kedai Kopi Senja merasa uang kasnya lebih tipis dari seharusnya.', gerak: 'pikir' },
-          { k: 'burung', siapa: 'burung', teks: 'Tenang, saya temani. Kita cocokkan catatannya dengan bukti, satu baris demi satu baris.' },
+          { k: 'burung', siapa: 'burung', teks: 'Tenang, Dit, saya temani. Kita cocokkan catatannya dengan bukti, satu baris demi satu baris.' },
         ] },
     ],
     sukses: [
       { latar: 'toko', opsi: { jenis: 'kopi', papan: 'KEDAI KOPI SENJA', waktu: 'siang' }, lokasi: 'Kedai Kopi Senja, dua hari kemudian',
-        tokoh: { laras: { di: 'kasir' }, anda: { di: 'pelanggan' } },
+        tokoh: { laras: { di: 'kasir' }, adit: { di: 'pelanggan' } },
         langkah: [
           { k: 'lebar', siapa: 'laras', teks: 'Jadi kopinya salah catat, dan servis mesin itu memang tidak pernah terjadi?', wajah: 'kaget' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Betul, Bu. Setelah dikoreksi, saldo buku kas sama persis dengan saldo di bank.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:laras', siapa: 'laras', teks: 'Sekarang saya berani mengajak rekan usaha. Kopi hari ini gratis untuk Anda.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Betul, Bu. Setelah dikoreksi, saldo buku kas sama persis dengan saldo di bank.', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:laras', siapa: 'laras', teks: 'Sekarang saya berani mengajak rekan usaha. Kopi hari ini gratis untuk Mas Adit.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
     ],
     gagal: [
       { latar: 'toko', opsi: { jenis: 'kopi', papan: 'KEDAI KOPI SENJA', waktu: 'siang' }, lokasi: 'Kedai Kopi Senja, dua hari kemudian',
-        tokoh: { laras: { di: 'kasir' }, anda: { di: 'pelanggan' } },
+        tokoh: { laras: { di: 'kasir' }, adit: { di: 'pelanggan' } },
         langkah: [
-          { k: 'lebar', siapa: 'laras', teks: 'Saldo buku kasnya masih belum sama dengan bank. Berarti ada yang terlewat, ya?', wajah: 'cemas', gerak: 'pikir' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Maaf, Bu. Saya periksa ulang dari awal.', gerak: 'lesu', wajah: 'cemas' },
+          { k: 'lebar', siapa: 'laras', teks: 'Mas Adit, saldo buku kasnya masih belum sama dengan bank. Berarti ada yang terlewat, ya?', wajah: 'cemas', gerak: 'pikir' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Maaf, Bu. Saya periksa ulang dari awal.', gerak: 'lesu', wajah: 'cemas' },
         ] },
     ],
   },

@@ -89,12 +89,12 @@ export default {
   id: 'farma', nomor: 8, tingkat: 'senior',
   klien: 'PT Lumbung Farma Sentosa', judul: 'Harga Sebuah Kepercayaan', jenis: 'Financial due diligence untuk akuisisi',
   ringkas: 'Grup Bahari Utama siap membeli distributor obat ini seharga Rp390 miliar. Laporannya rapi. Terlalu rapi.',
-  tujuan: 'Kali ini Anda bekerja untuk calon pembeli. Setiap masalah yang ditemukan akan mengubah harga, atau membatalkan pembeliannya.',
+  tujuan: 'Kali ini Adit bekerja untuk calon pembeli. Setiap masalah yang ditemukan akan mengubah harga, atau membatalkan pembeliannya.',
   suasana: 'hujan',
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Senior Auditor, diperbantukan ke tim Transaction Advisory' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Senior Auditor, diperbantukan ke tim Transaction Advisory' },
       blok: [
         meta(['pembeli', 'Bekerja untuk', 'Grup Bahari Utama, calon pembeli'], ['target', 'Perusahaan target', 'PT Lumbung Farma Sentosa'], ['harga', 'Harga penawaran', 'Rp390 miliar, sekitar 7 kali EBITDA dinormalisasi'], ['waktu', 'Waktu pemeriksaan', 'Februari 2026']),
         butir('Arahan dari Surya, Partner',
@@ -299,50 +299,50 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'kantor', opsi: { waktu: 'malam', hujan: true }, lokasi: 'KAP Hantu Biru dan Rekan, pukul 21.15',
-        tokoh: { surya: { di: 'depan' }, anda: { di: 'meja', gerak: 'ketik' } },
+        tokoh: { surya: { di: 'depan' }, adit: { di: 'meja', gerak: 'ketik' } },
         langkah: [
           { k: 'lebar', siapa: 'surya', teks: 'Grup Bahari mau membeli PT Lumbung Farma Sentosa. Harganya tiga ratus sembilan puluh miliar.', bunyi: 'petir' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Berarti ini bukan audit, Pak. Ini due diligence.', gerak: 'diam', wajah: 'heran' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Berarti ini bukan audit, Pak. Ini due diligence.', gerak: 'diam', wajah: 'heran' },
           { k: 'dekat:surya', siapa: 'surya', teks: 'Betul. Klien kita pembelinya. Kalau ada yang disembunyikan, kita harus menemukannya sebelum uangnya berpindah.', gerak: 'tunjuk' },
-          { k: 'lebar', siapa: 'surya', teks: 'Kamu Senior Auditor sekarang. Kasus ini saya serahkan ke kamu.', gerak: 'lipat', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'surya', teks: 'Kamu Senior Auditor sekarang, Dit. Kasus ini saya serahkan ke kamu.', gerak: 'lipat', wajah: 'senyum' },
         ] },
       { latar: 'rapat', opsi: { layar: 'naik', papan: 'LUMBUNG FARMA SENTOSA', waktu: 'malam', angka: '+25,2%' }, lokasi: 'Kantor PT Lumbung Farma Sentosa',
-        tokoh: { wiratama: { di: 'ujung' }, felicia: { di: 'kiri1' }, nadine: { di: 'kanan1' }, anda: { di: 'kanan2' } },
+        tokoh: { wiratama: { di: 'ujung' }, felicia: { di: 'kiri1' }, nadine: { di: 'kanan1' }, adit: { di: 'kanan2' } },
         langkah: [
           { k: 'lebar', siapa: 'wiratama', teks: 'Laba kami naik dua kali lipat. Jujur saja, tiga ratus sembilan puluh miliar itu murah.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:nadine', siapa: 'nadine', teks: 'Karena itu kami membawa tim pemeriksa, Pak Wiratama.', wajah: 'diam' },
+          { k: 'dekat:nadine', siapa: 'nadine', teks: 'Karena itu kami membawa Adit dan timnya, Pak Wiratama.', wajah: 'diam' },
           { k: 'dekat:felicia', siapa: 'felicia', teks: 'Semua dokumen sudah kami siapkan. Kalau ada yang kurang, langsung tanya saya. Jangan tanya staf.', wajah: 'cemas' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Baik, Bu. Saya mulai malam ini.', wajah: 'heran' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Baik, Bu. Saya mulai malam ini.', wajah: 'heran' },
         ] },
     ],
     sukses: [
       { latar: 'rapat', opsi: { layar: 'turun', papan: 'GRUP BAHARI UTAMA', judul: 'EBITDA', angka: '-32,4%' }, lokasi: 'Kantor Grup Bahari Utama, seminggu kemudian',
-        tokoh: { anda: { di: 'ujung' }, nadine: { di: 'kiri1' }, surya: { di: 'kanan1' } },
+        tokoh: { adit: { di: 'ujung' }, nadine: { di: 'kiri1' }, surya: { di: 'kanan1' } },
         langkah: [
-          { k: 'lebar', siapa: 'anda', teks: 'Penjualannya sebagian berputar, sebagian titipan, dan dua belas miliar tidak pernah ada.', gerak: 'tunjuk' },
+          { k: 'lebar', siapa: 'adit', teks: 'Penjualannya sebagian berputar, sebagian titipan, dan dua belas miliar tidak pernah ada.', gerak: 'tunjuk' },
           { k: 'dekat:nadine', siapa: 'nadine', teks: 'Kami hampir membayar lebih seratus dua puluh miliar. Laporkan ini ke pihak berwajib.', gerak: 'pikir', wajah: 'kaget' },
         ] },
       { latar: 'luar', opsi: { polisi: true, hujan: true, papan: 'LUMBUNG FARMA' }, lokasi: 'Kantor PT Lumbung Farma Sentosa, pukul 22.30',
-        tokoh: { wiratama: { di: 'tengah', gerak: 'borgol', wajah: 'cemas' }, polisi: { di: 'polisi1' }, felicia: { di: 'kiri', gerak: 'lesu', wajah: 'cemas' }, anda: { di: 'kanan' } },
+        tokoh: { wiratama: { di: 'tengah', gerak: 'borgol', wajah: 'cemas' }, polisi: { di: 'polisi1' }, felicia: { di: 'kiri', gerak: 'lesu', wajah: 'cemas' }, adit: { di: 'kanan' } },
         langkah: [
           { k: 'lebar', siapa: 'polisi', teks: 'Bapak Wiratama, Anda ditahan atas dugaan pemalsuan laporan keuangan.', gerak: 'jelaskan', bunyi: 'sirine' },
           { k: 'dekat:wiratama', siapa: 'wiratama', teks: 'Siapa yang menemukan jurnal itu?', gerak: 'borgol', wajah: 'marah' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Pukul dua puluh tiga lewat empat puluh tujuh, Pak. Jam itu terlalu sepi untuk menjual barang.', gerak: 'lipat', wajah: 'diam', bunyi: 'petir' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Pukul dua puluh tiga lewat empat puluh tujuh, Pak. Jam itu terlalu sepi untuk menjual barang.', gerak: 'lipat', wajah: 'diam', bunyi: 'petir' },
         ] },
       { latar: 'rapat', opsi: { layar: 'naik', papan: 'PENANDATANGANAN AKUISISI', pesta: true, angka: '+25,2%' }, lokasi: 'Dua bulan kemudian',
-        tokoh: { nadine: { di: 'ujung' }, surya: { di: 'kiri1', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'kanan1', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { nadine: { di: 'ujung' }, surya: { di: 'kiri1', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'kanan1', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'nadine', teks: 'Akuisisi kami lanjutkan dengan direksi baru, dan harganya dua ratus enam puluh lima miliar. Terima kasih.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
     ],
     gagal: [
       { latar: 'sidang', opsi: {}, lokasi: 'Ruang sidang, setahun setelah akuisisi',
-        tokoh: { hakim: { di: 'hakim' }, anda: { di: 'saksi', wajah: 'cemas' }, nadine: { di: 'penggugat', wajah: 'marah' }, surya: { di: 'tergugat', wajah: 'cemas' } },
+        tokoh: { hakim: { di: 'hakim' }, adit: { di: 'saksi', wajah: 'cemas' }, nadine: { di: 'penggugat', wajah: 'marah' }, surya: { di: 'tergugat', wajah: 'cemas' } },
         langkah: [
           { k: 'lebar', siapa: 'hakim', teks: 'Sidang gugatan Grup Bahari Utama terhadap KAP Hantu Biru dan Rekan dibuka.', bunyi: 'palu' },
           { k: 'dekat:nadine', siapa: 'nadine', teks: 'Kami membayar tiga ratus sembilan puluh miliar untuk perusahaan yang labanya karangan.', gerak: 'tunjuk', wajah: 'marah' },
-          { k: 'dekat:hakim', siapa: 'hakim', teks: 'Saudara saksi, jurnal itu ada di dokumen Anda. Mengapa tidak dilaporkan?', gerak: 'tunjuk' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Saya melihatnya, Yang Mulia. Saya mengira itu hal biasa.', gerak: 'lesu', wajah: 'cemas' },
+          { k: 'dekat:hakim', siapa: 'hakim', teks: 'Saudara Adit, jurnal itu ada di dokumen Anda. Mengapa tidak dilaporkan?', gerak: 'tunjuk' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Saya melihatnya, Yang Mulia. Saya mengira itu hal biasa.', gerak: 'lesu', wajah: 'cemas' },
         ] },
       { latar: 'luar', opsi: { hujan: true, papan: 'LUMBUNG FARMA' }, lokasi: 'Kantor PT Lumbung Farma Sentosa, malam itu',
         tokoh: { nadine: { di: 'tengah', gerak: 'lesu', wajah: 'cemas' } },
@@ -353,6 +353,6 @@ export default {
   },
   akhir: {
     sukses: { judul: 'Akuisisi dilanjutkan dengan harga yang benar', isi: 'Direksi lama ditahan atas dugaan pemalsuan laporan keuangan. Grup Bahari Utama membeli perusahaan itu seharga Rp265 miliar, bukan Rp390 miliar.' },
-    gagal: { judul: 'Pembeli menggugat kantor audit Anda', isi: 'Grup Bahari Utama membayar Rp390 miliar untuk laba yang ternyata karangan. Pemilik lama menghilang, dan kantor Anda berhadapan dengan gugatan di pengadilan.' },
+    gagal: { judul: 'Pembeli menggugat kantor audit Adit', isi: 'Grup Bahari Utama membayar Rp390 miliar untuk laba yang ternyata karangan. Pemilik lama menghilang, dan kantor Adit berhadapan dengan gugatan di pengadilan.' },
   },
 };

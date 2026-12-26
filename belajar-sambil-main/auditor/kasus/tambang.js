@@ -20,7 +20,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Senior Auditor, tim Transaction Advisory' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Senior Auditor, tim Transaction Advisory' },
       blok: [
         meta(['pembeli', 'Bekerja untuk', 'PT Bumi Selaras Energi'], ['target', 'Yang diperiksa', 'PT Tambang Arunika Sejahtera'], ['jenis', 'Penugasan', 'Due diligence untuk merger'], ['waktu', 'Waktu pemeriksaan', 'Februari 2026']),
         butir('Arahan dari Surya, Partner',
@@ -182,7 +182,7 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'tambang', opsi: { papan: 'TAMBANG ARUNIKA' }, lokasi: 'Lokasi tambang Arunika Utara, pukul 11.00',
-        tokoh: { bastian: { di: 'tengah' }, kirana: { di: 'kiri' }, surya: { di: 'kanan' }, anda: { di: 'jauh' } },
+        tokoh: { bastian: { di: 'tengah' }, kirana: { di: 'kiri' }, surya: { di: 'kanan' }, adit: { di: 'jauh' } },
         langkah: [
           { k: 'lebar', siapa: 'bastian', teks: 'Maaf jalannya berdebu. Tetapi lihat, dua puluh empat truk bekerja siang malam. Tidak pernah berhenti.', gerak: 'jelaskan', wajah: 'senyum' },
           { k: 'dekat:kirana', siapa: 'kirana', teks: 'Mengesankan, Pak Bastian. Kira-kira masih berapa lama tambang ini bisa berjalan?', wajah: 'senyum' },
@@ -191,44 +191,44 @@ export default {
           { k: 'dekat:bastian', siapa: 'bastian', teks: 'Oh, itu. Nanti juga jadi danau wisata. Mari, makan siangnya sudah siap.', gerak: 'jelaskan', wajah: 'kaget' },
         ] },
       { latar: 'kantor', opsi: { waktu: 'malam', hujan: true }, lokasi: 'KAP Hantu Biru dan Rekan, pukul 20.50',
-        tokoh: { surya: { di: 'depan' }, anda: { di: 'meja' } },
+        tokoh: { surya: { di: 'depan' }, adit: { di: 'meja' } },
         langkah: [
           { k: 'lebar', siapa: 'surya', teks: 'Bu Kirana menelepon tadi. Ia suka tambangnya, tetapi ada yang membuatnya gelisah.', bunyi: 'petir' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Saya juga, Pak. Setiap ditanya, jawabannya selalu cepat, tetapi tidak pernah menjawab.', gerak: 'pikir', wajah: 'heran' },
-          { k: 'dekat:surya', siapa: 'surya', teks: 'Kalau begitu jangan tanya orangnya. Tanya truknya, solarnya, dan tanggal di dokumennya.', gerak: 'tunjuk' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Saya juga, Pak. Setiap ditanya, jawabannya selalu cepat, tetapi tidak pernah menjawab.', gerak: 'pikir', wajah: 'heran' },
+          { k: 'dekat:surya', siapa: 'surya', teks: 'Kalau begitu jangan tanya orangnya, Dit. Tanya truknya, solarnya, dan tanggal di dokumennya.', gerak: 'tunjuk' },
           { k: 'lebar', siapa: 'surya', teks: 'Setelah merger ditandatangani, semua masalah di sana jadi masalah klien kita. Pelan-pelan saja, yang penting tuntas.', gerak: 'lipat' },
         ] },
     ],
     sukses: [
       { latar: 'rapat', opsi: { layar: 'turun', papan: 'BUMI SELARAS ENERGI', judul: 'CADANGAN', angka: '-56%' }, lokasi: 'Kantor PT Bumi Selaras Energi, tiga minggu kemudian',
-        tokoh: { anda: { di: 'ujung' }, kirana: { di: 'kiri1' }, surya: { di: 'kanan1' } },
+        tokoh: { adit: { di: 'ujung' }, kirana: { di: 'kiri1' }, surya: { di: 'kanan1' } },
         langkah: [
-          { k: 'lebar', siapa: 'anda', teks: 'Batu baranya tinggal separuh dari yang dijanjikan, dan setengah hasilnya dijual murah ke perusahaan Pak Bastian sendiri.', gerak: 'jelaskan' },
+          { k: 'lebar', siapa: 'adit', teks: 'Batu baranya tinggal separuh dari yang dijanjikan, dan setengah hasilnya dijual murah ke perusahaan Pak Bastian sendiri.', gerak: 'jelaskan' },
           { k: 'dekat:kirana', siapa: 'kirana', teks: 'Lalu izin yang terbit empat hari itu?', wajah: 'heran' },
           { k: 'dekat:surya', siapa: 'surya', teks: 'Itu bukan wewenang kami untuk memutuskan, Bu. Tetapi buktinya sudah kami susun rapi untuk penyidik.', gerak: 'tunjuk' },
           { k: 'dekat:kirana', siapa: 'kirana', teks: 'Mergernya saya tunda. Tolong serahkan semuanya malam ini juga.', gerak: 'lipat' },
         ] },
       { latar: 'luar', opsi: { polisi: true, papan: 'TAMBANG ARUNIKA' }, lokasi: 'Kantor PT Tambang Arunika Sejahtera, dini hari',
-        tokoh: { bastian: { di: 'tengah', gerak: 'borgol', wajah: 'cemas' }, polisi: { di: 'polisi1' }, anda: { di: 'kanan' } },
+        tokoh: { bastian: { di: 'tengah', gerak: 'borgol', wajah: 'cemas' }, polisi: { di: 'polisi1' }, adit: { di: 'kanan' } },
         langkah: [
           { k: 'lebar', siapa: 'polisi', teks: 'Bapak Bastian, silakan ikut kami. Pak Harun dari Dinas Pertambangan sudah lebih dulu di kantor.', gerak: 'jelaskan', bunyi: 'sirine' },
           { k: 'dekat:bastian', siapa: 'bastian', teks: 'Semua dokumennya lengkap! Perjanjiannya saya tanda tangani sendiri bulan Januari!', wajah: 'marah' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Bapak baru diangkat bulan Juni, Pak.', gerak: 'lipat', wajah: 'diam' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Bapak baru diangkat bulan Juni, Pak.', gerak: 'lipat', wajah: 'diam' },
         ] },
       { latar: 'tambang', opsi: { papan: 'BUMI SELARAS ARUNIKA', waktu: 'senja', pesta: true }, lokasi: 'Setahun kemudian, penanaman pohon pertama',
-        tokoh: { kirana: { di: 'tengah' }, surya: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { kirana: { di: 'tengah' }, surya: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
-          { k: 'lebar', siapa: 'kirana', teks: 'Kami bergabung dengan harga yang wajar, dan lubang pertama mulai kami tutup hari ini. Pohon pertama untuk tim audit!', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
+          { k: 'lebar', siapa: 'kirana', teks: 'Kami bergabung dengan harga yang wajar, dan lubang pertama mulai kami tutup hari ini. Pohon pertama untuk Adit dan timnya!', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
     ],
     gagal: [
       { latar: 'tambang', opsi: { papan: 'BUMI SELARAS ARUNIKA', waktu: 'senja' }, lokasi: 'Lokasi tambang, dua tahun setelah merger',
-        tokoh: { kirana: { di: 'kiri', wajah: 'marah' }, surya: { di: 'kanan', wajah: 'cemas' }, anda: { di: 'jauh', gerak: 'lesu', wajah: 'cemas' } },
+        tokoh: { kirana: { di: 'kiri', wajah: 'marah' }, surya: { di: 'kanan', wajah: 'cemas' }, adit: { di: 'jauh', gerak: 'lesu', wajah: 'cemas' } },
         langkah: [
           { k: 'lebar', siapa: 'kirana', teks: 'Batu baranya tinggal cukup untuk tiga tahun, bukan sepuluh. Warga desa juga menuntut kami karena lubang-lubang itu.', gerak: 'tunjuk', wajah: 'marah' },
           { k: 'dekat:surya', siapa: 'surya', teks: 'Pak Bastian di mana sekarang, Bu?', wajah: 'cemas' },
           { k: 'dekat:kirana', siapa: 'kirana', teks: 'Di Singapura, dengan dua ratus miliar yang seharusnya milik kami. Izin tambangnya juga dibekukan karena kasus suap.', gerak: 'lipat', wajah: 'marah', bunyi: 'gagal' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Surat Dinas Lingkungan itu saya baca, Bu. Saya kira itu urusan bagian hukum.', gerak: 'lesu', wajah: 'cemas' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Surat Dinas Lingkungan itu saya baca, Bu. Saya kira itu urusan bagian hukum.', gerak: 'lesu', wajah: 'cemas' },
         ] },
     ],
   },

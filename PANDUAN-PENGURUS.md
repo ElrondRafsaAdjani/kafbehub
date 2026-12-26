@@ -799,7 +799,7 @@ sana kalau ingin ikut berganti.
 
 ### Tab Kunci Jawaban
 
-Jawaban game **Menjadi Auditor** untuk semua stage: anomalinya, semua bukti yang
+Jawaban game **Dit, Auditin Dit** untuk semua stage: anomalinya, semua bukti yang
 diterima, pengecoh yang sebenarnya wajar, dan baris terkait yang tidak dinilai.
 Isinya dibaca langsung dari file kasus, jadi tidak perlu diperbarui terpisah.
 
@@ -873,10 +873,10 @@ kodenya.
 
 ---
 
-## Bagian 2D - Game Menjadi Auditor
+## Bagian 2D - Game Dit, Auditin Dit
 
 Game cerita tentang audit dan due diligence. Halamannya ada di
-`/belajar-sambil-main/menjadi-auditor`, dan kartunya tampil di bagian Belajar
+`/belajar-sambil-main/dit-auditin-dit`, dan kartunya tampil di bagian Belajar
 Sambil Bermain pada beranda. Tidak ada yang perlu dipasang: skor dan progres
 disimpan di device masing-masing pemain, dan tidak ada data yang dikirim ke
 Firestore.
@@ -1030,7 +1030,7 @@ hadir.
 
 ## Bagian 2F - Thumbnail game di beranda
 
-Aturan ini berlaku untuk Menjadi Auditor, Serve Please!, dan setiap game baru
+Aturan ini berlaku untuk Dit, Auditin Dit, Serve Please!, dan setiap game baru
 di bagian Belajar Sambil Bermain. Kartunya memakai gambar diam dari scene game
 itu sendiri, dengan gaya yang sama seperti sampul di halaman gamenya. Bukan
 ikon dan bukan gambar bergerak.

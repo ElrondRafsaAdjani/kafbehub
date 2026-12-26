@@ -23,7 +23,7 @@ export default {
 
   dokumen: [
     { id: 'tugas', nama: 'Surat Tugas', kelompok: 'Penugasan', rupa: 'surat', hanyaBaca: true,
-      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Audit Intern' },
+      kop: { atas: 'KAP Hantu Biru dan Rekan', judul: 'Surat Tugas', sub: 'Ditujukan kepada Adit, Audit Intern' },
       blok: [
         meta(['klien', 'Bekerja untuk', 'Kedai Kopi Senja'], ['target', 'Yang diperiksa', 'PT Kopi Fajar Abadi'], ['jenis', 'Penugasan', 'Due diligence untuk penggabungan usaha']),
         butir('Arahan dari Ratna, Audit Manager',
@@ -125,32 +125,32 @@ export default {
   adegan: {
     pembuka: [
       { latar: 'toko', opsi: { jenis: 'kopi', papan: 'KEDAI KOPI SENJA', waktu: 'siang' }, lokasi: 'Kedai Kopi Senja, Sabtu sore',
-        tokoh: { laras: { di: 'kasir' }, anda: { di: 'pelanggan' }, ratna: { di: 'kiri' } },
+        tokoh: { laras: { di: 'kasir' }, adit: { di: 'pelanggan' }, ratna: { di: 'kiri' } },
         langkah: [
-          { k: 'lebar', siapa: 'laras', teks: 'Nah, ini dia yang dulu menyelamatkan buku kas saya! Kopi susu seperti biasa?', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Boleh, Bu. Tetapi Bu Ratna bilang, kali ini urusannya lebih besar dari kopi.', wajah: 'senyum' },
+          { k: 'lebar', siapa: 'laras', teks: 'Nah, ini dia Mas Adit, yang dulu menyelamatkan buku kas saya! Kopi susu seperti biasa?', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Boleh, Bu. Tetapi Bu Ratna bilang, kali ini urusannya lebih besar dari kopi.', wajah: 'senyum' },
           { k: 'dekat:laras', siapa: 'laras', teks: 'Damar, pemilik Kopi Fajar, mengajak kami bergabung. Tiga kedainya ramai terus, dan labanya naik dua kali lipat.', gerak: 'jelaskan' },
           { k: 'dekat:ratna', siapa: 'ratna', teks: 'Dan pembagian sahamnya dihitung dari laba itu. Jadi wajar kalau Bu Laras ingin angkanya dilihat dulu.', wajah: 'diam' },
         ] },
       { latar: 'toko', opsi: { jenis: 'kopi', papan: 'KOPI FAJAR', waktu: 'siang' }, lokasi: 'Kopi Fajar, hari Senin',
-        tokoh: { damar: { di: 'kasir' }, ratna: { di: 'pelanggan' }, anda: { di: 'kiri' } },
+        tokoh: { damar: { di: 'kasir' }, ratna: { di: 'pelanggan' }, adit: { di: 'kiri' } },
         langkah: [
           { k: 'lebar', siapa: 'damar', teks: 'Silakan duduk. Maaf berisik, voucher langganan kami baru habis terjual. Empat ratus lembar!', gerak: 'angkat', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Wah, laris. Sudah banyak yang dipakai, Mas?', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Wah, laris. Sudah banyak yang dipakai, Mas?', wajah: 'senyum' },
           { k: 'dekat:damar', siapa: 'damar', teks: 'Belum, kan baru berlaku tahun depan. Pokoknya uangnya sudah masuk, sudah saya catat semua.', gerak: 'jelaskan', wajah: 'senyum' },
-          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Catatannya kami pinjam sebentar, ya. Tolong periksa yang teliti. Saya menghitung ada tiga hal yang perlu dibereskan.', gerak: 'tunjuk' },
+          { k: 'dekat:ratna', siapa: 'ratna', teks: 'Catatannya kami pinjam sebentar, ya. Dit, tolong periksa yang teliti. Saya menghitung ada tiga hal yang perlu dibereskan.', gerak: 'tunjuk' },
         ] },
     ],
     sukses: [
       { latar: 'toko', opsi: { jenis: 'kopi', papan: 'KOPI FAJAR', waktu: 'siang' }, lokasi: 'Kopi Fajar, seminggu kemudian',
-        tokoh: { damar: { di: 'kasir' }, laras: { di: 'pelanggan' }, anda: { di: 'kiri' } },
+        tokoh: { damar: { di: 'kasir' }, laras: { di: 'pelanggan' }, adit: { di: 'kiri' } },
         langkah: [
           { k: 'lebar', siapa: 'damar', teks: 'Jadi uang voucher itu sebenarnya utang kopi? Aduh, saya kira itu sudah untung.', gerak: 'pikir', wajah: 'kaget' },
           { k: 'dekat:laras', siapa: 'laras', teks: 'Tenang, saya dulu juga salah mencatat. Yang penting sekarang kita sama-sama tahu angkanya.', wajah: 'senyum' },
-          { k: 'dekat:anda', siapa: 'anda', teks: 'Setelah dikoreksi, Kopi Fajar tetap untung. Pembagian sahamnya saja yang perlu dihitung ulang.', gerak: 'jelaskan', wajah: 'senyum' },
+          { k: 'dekat:adit', siapa: 'adit', teks: 'Setelah dikoreksi, Kopi Fajar tetap untung. Pembagian sahamnya saja yang perlu dihitung ulang.', gerak: 'jelaskan', wajah: 'senyum' },
         ] },
       { latar: 'toko', opsi: { jenis: 'kopi', papan: 'SENJA DAN FAJAR', waktu: 'siang', pesta: true }, lokasi: 'Hari pertama dengan papan nama baru',
-        tokoh: { laras: { di: 'pelanggan' }, damar: { di: 'kasir', gerak: 'tepuk', wajah: 'senyum' }, anda: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, ratna: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
+        tokoh: { laras: { di: 'pelanggan' }, damar: { di: 'kasir', gerak: 'tepuk', wajah: 'senyum' }, adit: { di: 'kiri', gerak: 'tepuk', wajah: 'senyum' }, ratna: { di: 'kanan', gerak: 'tepuk', wajah: 'senyum' } },
         langkah: [
           { k: 'lebar', siapa: 'laras', teks: 'Senja dan Fajar resmi buka! Yang membawa voucher silakan antre di sebelah kiri.', gerak: 'angkat', wajah: 'senyum', bunyi: 'tepuk' },
         ] },
